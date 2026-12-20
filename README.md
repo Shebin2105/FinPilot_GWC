@@ -262,7 +262,7 @@ Verify the server is running by visiting:
 ## Sample Output Highlights
 
 Every completed workflow produces two synchronized artifacts:
-1. **Human-Readable Markdown Report** — Executive brief covering business performance, trading, news, valuation, risks, and overall assessment, followed by deduplicated financial tables, dated observations, limitations, and clickable source citations.
+1. **Human-Readable PDF** — Executive brief covering business performance, trading, news, valuation, risks, and overall assessment, followed by deduplicated financial tables, dated observations, limitations, and clickable source citations.
 2. **Structured JSON Companion** — Retains exact `Decimal` precision, full evidence registry, execution vs. research coverage metrics, token usage metadata, and supervisor decision logs for downstream API/UI rendering.
 
 ---
