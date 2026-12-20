@@ -1,0 +1,3196 @@
+{
+  "request": {
+    "query": "Perform a comprehensive 12-month equity research review of Apple Inc. (AAPL) for educational purposes. Cover fundamentals and earnings, technical price and volume trends, recent news, valuation, and key risks. Use standard methods and the latest available data, with cited sources and clear missing-data flags.",
+    "company": null,
+    "ticker": "AAPL",
+    "as_of": null
+  },
+  "status": "partial",
+  "research": {
+    "research_id": "aapl-live-output",
+    "brief": {
+      "company": "Apple Inc.",
+      "ticker": "AAPL",
+      "objectives": [
+        "Perform comprehensive 12-month equity research review",
+        "Cover fundamentals and earnings",
+        "Analyze technical price and volume trends",
+        "Summarize recent news",
+        "Provide valuation analysis",
+        "Identify key risks"
+      ],
+      "as_of": "2026-12-20",
+      "context": null,
+      "assumptions": [],
+      "status": "complete",
+      "exchange": "NasdaqGS",
+      "currency": "USD",
+      "investment_horizon": "12 months",
+      "requirements": [],
+      "constraints": [
+        "educational purposes",
+        "latest available data",
+        "standard methods",
+        "cited sources",
+        "clear missing-data flags"
+      ],
+      "specialist_tasks": [
+        {
+          "specialist": "fundamental",
+          "objective": "Analyze financial statements, growth, margins, earnings, and balance-sheet ratios for Apple Inc. (AAPL).",
+          "required_evidence": [
+            "income statement",
+            "balance sheet",
+            "cash flow statement",
+            "key ratios"
+          ],
+          "key_questions": [
+            "How are revenue, margins, and cash flow trending?"
+          ],
+          "priority": "high"
+        },
+        {
+          "specialist": "technical",
+          "objective": "Evaluate price trend, volume, momentum, and moving averages for AAPL over horizon: 12 months.",
+          "required_evidence": [
+            "daily OHLCV history",
+            "SMA/EMA/RSI/MACD indicators"
+          ],
+          "key_questions": [
+            "What is the prevailing trend and momentum profile?"
+          ],
+          "priority": "medium"
+        },
+        {
+          "specialist": "news",
+          "objective": "Gather recent news, catalysts, sentiment, and material announcements for Apple Inc. (AAPL).",
+          "required_evidence": [
+            "recent dated news items with source URLs"
+          ],
+          "key_questions": [
+            "What near-term catalysts or headwinds affect the thesis?"
+          ],
+          "priority": "medium"
+        },
+        {
+          "specialist": "valuation",
+          "objective": "Assess valuation multiples and intrinsic value assumptions for Apple Inc. (AAPL).",
+          "required_evidence": [
+            "market cap",
+            "current quote",
+            "earnings/cash flow multiples",
+            "explicit DCF assumptions"
+          ],
+          "key_questions": [
+            "How does current valuation compare with fundamentals and explicit assumptions?"
+          ],
+          "priority": "high"
+        },
+        {
+          "specialist": "risk",
+          "objective": "Identify financial, operational, market, and regulatory risks for Apple Inc. (AAPL).",
+          "required_evidence": [
+            "leverage and liquidity metrics",
+            "volatility/drawdown",
+            "news risk factors"
+          ],
+          "key_questions": [
+            "What are the principal downside risks and data uncertainties?"
+          ],
+          "priority": "high"
+        }
+      ],
+      "required_evidence": [],
+      "unresolved": [],
+      "candidate_matches": [
+        {
+          "ticker": "AAPL",
+          "company": "Apple Inc.",
+          "exchange": "NasdaqGS",
+          "currency": "USD",
+          "quote_type": null,
+          "source": "Yahoo Finance"
+        }
+      ],
+      "clarification_questions": {},
+      "evidence": [
+        {
+          "evidence_id": "42df428168a84efda2497c9995c24748",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:13.972853Z",
+            "published_at": null
+          },
+          "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        }
+      ],
+      "evidence_ids": [
+        "42df428168a84efda2497c9995c24748"
+      ],
+      "errors": []
+    },
+    "status": "partial",
+    "findings": [
+      {
+        "specialist": "fundamental",
+        "task_id": "fundamental:2",
+        "attempt": 2,
+        "status": "partial",
+        "completed_at": "2026-12-19T19:45:33.913701Z",
+        "claims": [
+          {
+            "claim_id": "fundamental:2:fundamental-c1",
+            "statement": "Revenue grew ~6.4% YoY from FY2024 ($391.0 B) to FY2025 ($416.2 B) and accelerated to ~15.1% YoY to FY2026 ($478.8 B), indicating accelerating top‑line growth.",
+            "evidence_ids": [
+              "1cf55cb60b0b49e0bf019716b451e12a",
+              "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "87cbb06afc4544e498201c7871612de0"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "fundamental:2:fundamental-c2",
+            "statement": "Net profit margin improved from 23.97% in FY2024 to 26.92% in FY2025 and 27.60% in FY2026, showing expanding profitability.",
+            "evidence_ids": [
+              "1cf55cb60b0b49e0bf019716b451e12a",
+              "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "87cbb06afc4544e498201c7871612de0"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "fundamental:2:fundamental-c3",
+            "statement": "Operating cash flow fell to $111.5 B in FY2025 but rebounded to $145.1 B in FY2026, surpassing the FY2024 level of $118.3 B, indicating improving cash generation.",
+            "evidence_ids": [
+              "1cf55cb60b0b49e0bf019716b451e12a",
+              "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "87cbb06afc4544e498201c7871612de0"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "fundamental:2:fundamental-c4",
+            "statement": "Total debt declined from $106.6 B in FY2024 to $98.7 B in FY2025 and further to $80.1 B in FY2026, reflecting a strengthening balance sheet.",
+            "evidence_ids": [
+              "1cf55cb60b0b49e0bf019716b451e12a",
+              "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "87cbb06afc4544e498201c7871612de0"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "fundamental:2:fundamental-c5",
+            "statement": "Current ratio improved from 0.87 in FY2024 to 0.89 in FY2025 and to 1.02 in FY2026, indicating better short‑term liquidity.",
+            "evidence_ids": [
+              "1cf55cb60b0b49e0bf019716b451e12a",
+              "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "87cbb06afc4544e498201c7871612de0"
+            ],
+            "assumptions": []
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "42df428168a84efda2497c9995c24748",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:13.972853Z",
+              "published_at": null
+            },
+            "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+            "period": null,
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "87cbb06afc4544e498201c7871612de0",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:14.765164Z",
+              "published_at": null
+            },
+            "observation": "AAPL annual financial statements",
+            "period": {
+              "start": null,
+              "end": "2026-09-30",
+              "label": "annual"
+            },
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:14.766169Z",
+              "published_at": null
+            },
+            "observation": "AAPL annual financial statements",
+            "period": {
+              "start": null,
+              "end": "2025-09-30",
+              "label": "annual"
+            },
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:14.766169Z",
+              "published_at": null
+            },
+            "observation": "AAPL annual financial statements",
+            "period": {
+              "start": null,
+              "end": "2024-09-30",
+              "label": "annual"
+            },
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "ea712e66e87f4302a2871e0c86dc2584",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:14.766169Z",
+              "published_at": null
+            },
+            "observation": "AAPL annual financial statements",
+            "period": {
+              "start": null,
+              "end": "2023-09-30",
+              "label": "annual"
+            },
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "3fac94beba7644e6803537f947c294b4",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:14.766169Z",
+              "published_at": null
+            },
+            "observation": "AAPL annual financial statements",
+            "period": {
+              "start": null,
+              "end": "2022-09-30",
+              "label": "annual"
+            },
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          }
+        ],
+        "assumptions": [
+          "Fiscal year ends September 30; annual data represent FY2024‑FY2026."
+        ],
+        "unavailable_data": [
+          {
+            "item": "2022-09-30 revenue",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 net_income",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 debt",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 net_margin",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 debt_to_equity",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 current_ratio",
+            "reason": "Provider returned no usable value"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "specialist": "valuation",
+        "task_id": "valuation:1",
+        "attempt": 1,
+        "status": "partial",
+        "completed_at": "2026-12-19T19:43:27.981446Z",
+        "claims": [
+          {
+            "claim_id": "valuation:1:valuation-c1",
+            "statement": "Current market price is $337.76 per share.",
+            "evidence_ids": [
+              "42df428168a84efda2497c9995c24748"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "valuation:1:valuation-c2",
+            "statement": "Diluted EPS for FY2026 is $8.98.",
+            "evidence_ids": [
+              "87cbb06afc4544e498201c7871612de0"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "valuation:1:valuation-c3",
+            "statement": "Free cash flow for FY2026 is $136.056 B.",
+            "evidence_ids": [
+              "87cbb06afc4544e498201c7871612de0"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "valuation:1:valuation-c4",
+            "statement": "Total debt is $80.111 B and cash is $36.305 B.",
+            "evidence_ids": [
+              "87cbb06afc4544e498201c7871612de0"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "valuation:1:valuation-c5",
+            "statement": "Enterprise value (EV) = market cap + debt – cash = $4.952 T.",
+            "evidence_ids": [
+              "42df428168a84efda2497c9995c24748"
+            ],
+            "assumptions": []
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "42df428168a84efda2497c9995c24748",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:13.972853Z",
+              "published_at": null
+            },
+            "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+            "period": null,
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "87cbb06afc4544e498201c7871612de0",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:14.765164Z",
+              "published_at": null
+            },
+            "observation": "AAPL annual financial statements",
+            "period": {
+              "start": null,
+              "end": "2026-09-30",
+              "label": "annual"
+            },
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:14.766169Z",
+              "published_at": null
+            },
+            "observation": "AAPL annual financial statements",
+            "period": {
+              "start": null,
+              "end": "2025-09-30",
+              "label": "annual"
+            },
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:14.766169Z",
+              "published_at": null
+            },
+            "observation": "AAPL annual financial statements",
+            "period": {
+              "start": null,
+              "end": "2024-09-30",
+              "label": "annual"
+            },
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "ea712e66e87f4302a2871e0c86dc2584",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:14.766169Z",
+              "published_at": null
+            },
+            "observation": "AAPL annual financial statements",
+            "period": {
+              "start": null,
+              "end": "2023-09-30",
+              "label": "annual"
+            },
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "3fac94beba7644e6803537f947c294b4",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:14.766169Z",
+              "published_at": null
+            },
+            "observation": "AAPL annual financial statements",
+            "period": {
+              "start": null,
+              "end": "2022-09-30",
+              "label": "annual"
+            },
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          }
+        ],
+        "assumptions": [
+          "Discount rate (WACC) = 8%",
+          "Forecast free cash flow growth = 15% YoY (based on FY2025‑FY2026 revenue growth)",
+          "Terminal growth rate = 2.5% per annum",
+          "Projection horizon = 5 years"
+        ],
+        "unavailable_data": [
+          {
+            "item": "2022-09-30 revenue",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 net_income",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 debt",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 net_margin",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 debt_to_equity",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 current_ratio",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "Projected free cash flows for years 1‑5",
+            "reason": "Not provided; will be generated by DCF tool using growth assumption."
+          }
+        ],
+        "errors": []
+      },
+      {
+        "specialist": "risk",
+        "task_id": "risk:1",
+        "attempt": 1,
+        "status": "failed",
+        "completed_at": "2026-12-19T19:43:54.763363Z",
+        "claims": [],
+        "evidence": [
+          {
+            "evidence_id": "42df428168a84efda2497c9995c24748",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:13.972853Z",
+              "published_at": null
+            },
+            "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+            "period": null,
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          }
+        ],
+        "assumptions": [],
+        "unavailable_data": [
+          {
+            "item": "2022-09-30 revenue",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 net_income",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 debt",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 net_margin",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 debt_to_equity",
+            "reason": "Provider returned no usable value"
+          },
+          {
+            "item": "2022-09-30 current_ratio",
+            "reason": "Provider returned no usable value"
+          }
+        ],
+        "errors": [
+          {
+            "stage": "risk",
+            "code": "provider_error",
+            "message": "Model 'openai/gpt-oss-20b' failed: provider_error",
+            "occurred_at": "2026-12-19T19:43:54.763363Z",
+            "retryable": false
+          }
+        ]
+      },
+      {
+        "specialist": "technical",
+        "task_id": "technical:1",
+        "attempt": 1,
+        "status": "complete",
+        "completed_at": "2026-12-19T19:44:09.223992Z",
+        "claims": [
+          {
+            "claim_id": "technical:1:technical-c1",
+            "statement": "Over the past 12 months, AAPL’s closing price has risen from $270.97 to $337.76, indicating an overall uptrend.",
+            "evidence_ids": [
+              "2fd6bf252eba42d4b1e47ce869be3720"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "technical:1:technical-c2",
+            "statement": "The current price of $337.76 sits below both the 20‑day SMA ($344.90) and EMA ($341.55), suggesting a short‑term pullback within the broader uptrend.",
+            "evidence_ids": [
+              "42df428168a84efda2497c9995c24748",
+              "ca2b462a3069415397de4c812437b50b"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "technical:1:technical-c3",
+            "statement": "RSI14 of 45.36 and a negative MACD histogram of –2.20 indicate that momentum is currently weak or slightly bearish, despite the price rise.",
+            "evidence_ids": [
+              "ca2b462a3069415397de4c812437b50b"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "technical:1:technical-c4",
+            "statement": "Volume has increased by 3.68% relative to the 20‑day average, supporting the recent price gains but not indicating a strong surge.",
+            "evidence_ids": [
+              "ca2b462a3069415397de4c812437b50b"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "technical:1:technical-c5",
+            "statement": "The price remains above the 20‑day support level of $323.20 and below the resistance of $359.50, positioning it in a consolidation zone within the uptrend.",
+            "evidence_ids": [
+              "ca2b462a3069415397de4c812437b50b"
+            ],
+            "assumptions": []
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "42df428168a84efda2497c9995c24748",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:13.972853Z",
+              "published_at": null
+            },
+            "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+            "period": null,
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "2fd6bf252eba42d4b1e47ce869be3720",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:15.054343Z",
+              "published_at": null
+            },
+            "observation": "AAPL daily OHLCV",
+            "period": {
+              "start": "2025-12-22",
+              "end": "2026-12-18",
+              "label": null
+            },
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "ca2b462a3069415397de4c812437b50b",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:28.236297Z",
+              "published_at": null
+            },
+            "observation": "AAPL daily technical indicators",
+            "period": {
+              "start": "2025-12-22",
+              "end": "2026-12-18",
+              "label": null
+            },
+            "value": null,
+            "unit": null,
+            "assumptions": [
+              "Unadjusted daily bars, 252 sessions per year, MACD 12/26/9",
+              "Volume change compares consecutive 20-session means. Levels use 20-session extrema.",
+              "Bollinger 20 sessions, 2 population standard deviations. ATR 14 and stochastic 14/3 use the stated smoothing. Price-level fields (bands, ATR) are in the price currency.",
+              "OBV starts at 0 on the first bar of the requested range. Drawdowns are measured from the running peak inside the requested range."
+            ]
+          }
+        ],
+        "assumptions": [],
+        "unavailable_data": [],
+        "errors": []
+      },
+      {
+        "specialist": "news",
+        "task_id": "news:1",
+        "attempt": 1,
+        "status": "partial",
+        "completed_at": "2026-12-19T19:44:50.734338Z",
+        "claims": [
+          {
+            "claim_id": "news:1:news-c1",
+            "statement": "Apple’s recent strategy of not investing heavily in AI could act as a near‑term headwind to its growth prospects.",
+            "evidence_ids": [
+              "2ec5284ea20a4841bffdf9a68d6ab618",
+              "c17eadf228c94538a6be72e9dc6db528"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "news:1:news-c2",
+            "statement": "Apple’s continued leadership in big‑tech earnings suggests short‑term upside potential for investors.",
+            "evidence_ids": [
+              "2ec5284ea20a4841bffdf9a68d6ab618",
+              "c17eadf228c94538a6be72e9dc6db528"
+            ],
+            "assumptions": []
+          },
+          {
+            "claim_id": "news:1:news-c3",
+            "statement": "Apple’s current share price of $337.76 indicates a strong valuation relative to its market cap.",
+            "evidence_ids": [
+              "42df428168a84efda2497c9995c24748"
+            ],
+            "assumptions": []
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "42df428168a84efda2497c9995c24748",
+            "source": {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "reference": null,
+              "retrieved_at": "2026-12-19T19:43:13.972853Z",
+              "published_at": null
+            },
+            "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+            "period": null,
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "2ec5284ea20a4841bffdf9a68d6ab618",
+            "source": {
+              "name": "TIKR",
+              "url": "https://www.tikr.com/blog/apple-is-doing-nothing-in-ai-and-still-led-big-tech-this-year-microsofts-capex-has-some-explaining-to-do?ref=yahoofinance&tlnk=yf-261219-8rfjrhcq",
+              "reference": "Yahoo Finance",
+              "retrieved_at": "2026-12-19T19:43:17.243689Z",
+              "published_at": "2026-12-19T15:20:53Z"
+            },
+            "observation": "Apple Is “Doing Nothing in AI” and Still Led Big Tech This Year. Microsoft’s Capex Has Some Explaining to Do",
+            "period": null,
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          },
+          {
+            "evidence_id": "c17eadf228c94538a6be72e9dc6db528",
+            "source": {
+              "name": "Yahoo",
+              "url": "https://finnhub.io/api/news?id=5bab757c722f701dd42c73011076e803c2d715464334f128ffb4cf3637c720b9",
+              "reference": "Finnhub",
+              "retrieved_at": "2026-12-19T19:43:17.247697Z",
+              "published_at": "2026-12-19T15:20:53Z"
+            },
+            "observation": "Apple Is “Doing Nothing in AI” and Still Led Big Tech This Year. Microsoft’s Capex Has Some Explaining to Do",
+            "period": null,
+            "value": null,
+            "unit": null,
+            "assumptions": []
+          }
+        ],
+        "assumptions": [],
+        "unavailable_data": [
+          {
+            "item": "Upcoming earnings release date for Apple",
+            "reason": "No recent news item provided."
+          },
+          {
+            "item": "Schedule of new product launches (e.g., iPhone, Mac, services)",
+            "reason": "No recent news item provided."
+          },
+          {
+            "item": "Supply chain or manufacturing disruptions affecting Apple",
+            "reason": "No recent news item provided."
+          }
+        ],
+        "errors": [
+          {
+            "stage": "news",
+            "code": "malformed_output",
+            "message": "Model 'openai/gpt-oss-20b' failed: malformed_output",
+            "occurred_at": "2026-12-19T19:44:37.722695Z",
+            "retryable": true
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "42df428168a84efda2497c9995c24748",
+        "source": {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AAPL/",
+          "reference": null,
+          "retrieved_at": "2026-12-19T19:43:13.972853Z",
+          "published_at": null
+        },
+        "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+        "period": null,
+        "value": null,
+        "unit": null,
+        "assumptions": []
+      },
+      {
+        "evidence_id": "87cbb06afc4544e498201c7871612de0",
+        "source": {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AAPL/",
+          "reference": null,
+          "retrieved_at": "2026-12-19T19:43:14.765164Z",
+          "published_at": null
+        },
+        "observation": "AAPL annual financial statements",
+        "period": {
+          "start": null,
+          "end": "2026-09-30",
+          "label": "annual"
+        },
+        "value": null,
+        "unit": null,
+        "assumptions": []
+      },
+      {
+        "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+        "source": {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AAPL/",
+          "reference": null,
+          "retrieved_at": "2026-12-19T19:43:14.766169Z",
+          "published_at": null
+        },
+        "observation": "AAPL annual financial statements",
+        "period": {
+          "start": null,
+          "end": "2025-09-30",
+          "label": "annual"
+        },
+        "value": null,
+        "unit": null,
+        "assumptions": []
+      },
+      {
+        "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+        "source": {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AAPL/",
+          "reference": null,
+          "retrieved_at": "2026-12-19T19:43:14.766169Z",
+          "published_at": null
+        },
+        "observation": "AAPL annual financial statements",
+        "period": {
+          "start": null,
+          "end": "2024-09-30",
+          "label": "annual"
+        },
+        "value": null,
+        "unit": null,
+        "assumptions": []
+      },
+      {
+        "evidence_id": "2fd6bf252eba42d4b1e47ce869be3720",
+        "source": {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AAPL/",
+          "reference": null,
+          "retrieved_at": "2026-12-19T19:43:15.054343Z",
+          "published_at": null
+        },
+        "observation": "AAPL daily OHLCV",
+        "period": {
+          "start": "2025-12-22",
+          "end": "2026-12-18",
+          "label": null
+        },
+        "value": null,
+        "unit": null,
+        "assumptions": []
+      },
+      {
+        "evidence_id": "ca2b462a3069415397de4c812437b50b",
+        "source": {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AAPL/",
+          "reference": null,
+          "retrieved_at": "2026-12-19T19:43:28.236297Z",
+          "published_at": null
+        },
+        "observation": "AAPL daily technical indicators",
+        "period": {
+          "start": "2025-12-22",
+          "end": "2026-12-18",
+          "label": null
+        },
+        "value": null,
+        "unit": null,
+        "assumptions": [
+          "Unadjusted daily bars, 252 sessions per year, MACD 12/26/9",
+          "Volume change compares consecutive 20-session means. Levels use 20-session extrema.",
+          "Bollinger 20 sessions, 2 population standard deviations. ATR 14 and stochastic 14/3 use the stated smoothing. Price-level fields (bands, ATR) are in the price currency.",
+          "OBV starts at 0 on the first bar of the requested range. Drawdowns are measured from the running peak inside the requested range."
+        ]
+      },
+      {
+        "evidence_id": "2ec5284ea20a4841bffdf9a68d6ab618",
+        "source": {
+          "name": "TIKR",
+          "url": "https://www.tikr.com/blog/apple-is-doing-nothing-in-ai-and-still-led-big-tech-this-year-microsofts-capex-has-some-explaining-to-do?ref=yahoofinance&tlnk=yf-261219-8rfjrhcq",
+          "reference": "Yahoo Finance",
+          "retrieved_at": "2026-12-19T19:43:17.243689Z",
+          "published_at": "2026-12-19T15:20:53Z"
+        },
+        "observation": "Apple Is “Doing Nothing in AI” and Still Led Big Tech This Year. Microsoft’s Capex Has Some Explaining to Do",
+        "period": null,
+        "value": null,
+        "unit": null,
+        "assumptions": []
+      },
+      {
+        "evidence_id": "c17eadf228c94538a6be72e9dc6db528",
+        "source": {
+          "name": "Yahoo",
+          "url": "https://finnhub.io/api/news?id=5bab757c722f701dd42c73011076e803c2d715464334f128ffb4cf3637c720b9",
+          "reference": "Finnhub",
+          "retrieved_at": "2026-12-19T19:43:17.247697Z",
+          "published_at": "2026-12-19T15:20:53Z"
+        },
+        "observation": "Apple Is “Doing Nothing in AI” and Still Led Big Tech This Year. Microsoft’s Capex Has Some Explaining to Do",
+        "period": null,
+        "value": null,
+        "unit": null,
+        "assumptions": []
+      }
+    ],
+    "gaps": [
+      {
+        "specialist": "fundamental",
+        "code": "missing_evidence",
+        "detail": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt",
+        "evidence_ids": [
+          "1cf55cb60b0b49e0bf019716b451e12a",
+          "75ece0c5eb5f42bea41fdfd753fa9aff",
+          "87cbb06afc4544e498201c7871612de0"
+        ],
+        "actionable": true
+      },
+      {
+        "specialist": "news",
+        "code": "missing_evidence",
+        "detail": "Verify missing evidence for Upcoming earnings release date for Apple, Schedule of new product launches (e.g., iPhone, Mac, services), Supply chain or manufacturing disruptions affecting Apple",
+        "evidence_ids": [
+          "2ec5284ea20a4841bffdf9a68d6ab618",
+          "c17eadf228c94538a6be72e9dc6db528",
+          "42df428168a84efda2497c9995c24748"
+        ],
+        "actionable": true
+      },
+      {
+        "specialist": "valuation",
+        "code": "missing_evidence",
+        "detail": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt",
+        "evidence_ids": [
+          "42df428168a84efda2497c9995c24748",
+          "87cbb06afc4544e498201c7871612de0"
+        ],
+        "actionable": true
+      },
+      {
+        "specialist": "risk",
+        "code": "missing_evidence",
+        "detail": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt",
+        "evidence_ids": [],
+        "actionable": false
+      },
+      {
+        "specialist": "fundamental",
+        "code": "missing_evidence_2022_financials",
+        "detail": "Revenue, net income, and debt figures for FY2022 (period ending 2022-09-30) are not provided; fundamental analysis relies on FY2024‑FY2026 only.",
+        "evidence_ids": [],
+        "actionable": true
+      },
+      {
+        "specialist": "news",
+        "code": "missing_news_catalysts",
+        "detail": "Upcoming earnings release date, schedule of new product launches, and any supply‑chain or manufacturing disruption information are absent.",
+        "evidence_ids": [],
+        "actionable": true
+      },
+      {
+        "specialist": "valuation",
+        "code": "missing_valuation_eps",
+        "detail": "Diluted EPS figure for FY2026 ($8.98) is asserted without supporting evidence from the financial statements.",
+        "evidence_ids": [],
+        "actionable": true
+      },
+      {
+        "specialist": "risk",
+        "code": "missing_risk_metrics",
+        "detail": "Key risk metrics such as leverage ratios, liquidity measures, and volatility/drawdown statistics are not supplied; risk assessment failed.",
+        "evidence_ids": [],
+        "actionable": true
+      },
+      {
+        "specialist": "valuation",
+        "code": "missing_valuation_market_cap",
+        "detail": "Current market capitalization needed to compute valuation multiples is not cited alongside the quoted share price.",
+        "evidence_ids": [],
+        "actionable": true
+      },
+      {
+        "specialist": "fundamental",
+        "code": "conflicting_evidence",
+        "detail": "Fundamental analysis projects accelerating revenue growth (15.1% YoY FY2026) while news commentary suggests a near‑term AI‑related headwind that could dampen growth.",
+        "evidence_ids": [
+          "1cf55cb60b0b49e0bf019716b451e12a",
+          "75ece0c5eb5f42bea41fdfd753fa9aff",
+          "2ec5284ea20a4841bffdf9a68d6ab618"
+        ],
+        "actionable": true
+      },
+      {
+        "specialist": "valuation",
+        "code": "conflicting_evidence",
+        "detail": "Technical assessment indicates an overall 12‑month uptrend, yet also notes the current price sits below the 20‑day SMA and EMA, implying a short‑term pullback; the two signals conflict on the immediate price direction.",
+        "evidence_ids": [
+          "2fd6bf252eba42d4b1e47ce869be3720",
+          "42df428168a84efda2497c9995c24748"
+        ],
+        "actionable": true
+      }
+    ],
+    "conflicts": [
+      {
+        "description": "Fundamental analysis projects accelerating revenue growth (15.1% YoY FY2026) while news commentary suggests a near‑term AI‑related headwind that could dampen growth.",
+        "evidence_ids": [
+          "1cf55cb60b0b49e0bf019716b451e12a",
+          "75ece0c5eb5f42bea41fdfd753fa9aff",
+          "2ec5284ea20a4841bffdf9a68d6ab618"
+        ]
+      },
+      {
+        "description": "Technical assessment indicates an overall 12‑month uptrend, yet also notes the current price sits below the 20‑day SMA and EMA, implying a short‑term pullback; the two signals conflict on the immediate price direction.",
+        "evidence_ids": [
+          "2fd6bf252eba42d4b1e47ce869be3720",
+          "42df428168a84efda2497c9995c24748"
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "stage": "fundamental",
+        "code": "malformed_output",
+        "message": "Model 'openai/gpt-oss-120b' failed: malformed_output",
+        "occurred_at": "2026-12-19T19:43:41.020459Z",
+        "retryable": true
+      },
+      {
+        "stage": "risk",
+        "code": "provider_error",
+        "message": "Model 'openai/gpt-oss-20b' failed: provider_error",
+        "occurred_at": "2026-12-19T19:43:54.763363Z",
+        "retryable": false
+      },
+      {
+        "stage": "news",
+        "code": "malformed_output",
+        "message": "Model 'openai/gpt-oss-20b' failed: malformed_output",
+        "occurred_at": "2026-12-19T19:44:37.722695Z",
+        "retryable": true
+      },
+      {
+        "stage": "supervisor",
+        "code": "malformed_output",
+        "message": "Model 'openai/gpt-oss-120b' failed: malformed_output",
+        "occurred_at": "2026-12-19T19:45:06.642414Z",
+        "retryable": true
+      },
+      {
+        "stage": "supervisor",
+        "code": "malformed_output",
+        "message": "Model 'openai/gpt-oss-120b' failed: malformed_output",
+        "occurred_at": "2026-12-19T19:45:20.095306Z",
+        "retryable": true
+      },
+      {
+        "stage": "valuation",
+        "code": "rate_limit",
+        "message": "Model 'openai/gpt-oss-120b' failed: rate_limit",
+        "occurred_at": "2026-12-19T19:45:45.450214Z",
+        "retryable": true
+      }
+    ]
+  },
+  "assignments": [
+    {
+      "task_id": "fundamental:1",
+      "task": {
+        "specialist": "fundamental",
+        "objective": "Analyze financial statements, growth, margins, earnings, and balance-sheet ratios for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "income statement",
+          "balance sheet",
+          "cash flow statement",
+          "key ratios"
+        ],
+        "key_questions": [
+          "How are revenue, margins, and cash flow trending?"
+        ],
+        "priority": "high",
+        "depends_on": []
+      },
+      "attempt": 1,
+      "iteration": 0,
+      "depends_on": [],
+      "gap": null,
+      "peers": []
+    },
+    {
+      "task_id": "valuation:1",
+      "task": {
+        "specialist": "valuation",
+        "objective": "Assess valuation multiples and intrinsic value assumptions for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "market cap",
+          "current quote",
+          "earnings/cash flow multiples",
+          "explicit DCF assumptions"
+        ],
+        "key_questions": [
+          "How does current valuation compare with fundamentals and explicit assumptions?"
+        ],
+        "priority": "high",
+        "depends_on": []
+      },
+      "attempt": 1,
+      "iteration": 0,
+      "depends_on": [],
+      "gap": null,
+      "peers": []
+    },
+    {
+      "task_id": "risk:1",
+      "task": {
+        "specialist": "risk",
+        "objective": "Identify financial, operational, market, and regulatory risks for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "leverage and liquidity metrics",
+          "volatility/drawdown",
+          "news risk factors"
+        ],
+        "key_questions": [
+          "What are the principal downside risks and data uncertainties?"
+        ],
+        "priority": "high",
+        "depends_on": []
+      },
+      "attempt": 1,
+      "iteration": 0,
+      "depends_on": [],
+      "gap": null,
+      "peers": []
+    },
+    {
+      "task_id": "technical:1",
+      "task": {
+        "specialist": "technical",
+        "objective": "Evaluate price trend, volume, momentum, and moving averages for AAPL over horizon: 12 months.",
+        "required_evidence": [
+          "daily OHLCV history",
+          "SMA/EMA/RSI/MACD indicators"
+        ],
+        "key_questions": [
+          "What is the prevailing trend and momentum profile?"
+        ],
+        "priority": "medium",
+        "depends_on": []
+      },
+      "attempt": 1,
+      "iteration": 0,
+      "depends_on": [],
+      "gap": null,
+      "peers": []
+    },
+    {
+      "task_id": "news:1",
+      "task": {
+        "specialist": "news",
+        "objective": "Gather recent news, catalysts, sentiment, and material announcements for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "recent dated news items with source URLs"
+        ],
+        "key_questions": [
+          "What near-term catalysts or headwinds affect the thesis?"
+        ],
+        "priority": "medium",
+        "depends_on": []
+      },
+      "attempt": 1,
+      "iteration": 0,
+      "depends_on": [],
+      "gap": null,
+      "peers": []
+    },
+    {
+      "task_id": "fundamental:2",
+      "task": {
+        "specialist": "fundamental",
+        "objective": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt",
+        "required_evidence": [
+          "income statement",
+          "balance sheet",
+          "cash flow statement",
+          "key ratios"
+        ],
+        "key_questions": [
+          "How are revenue, margins, and cash flow trending?"
+        ],
+        "priority": "high",
+        "depends_on": []
+      },
+      "attempt": 2,
+      "iteration": 1,
+      "depends_on": [
+        "fundamental:1",
+        "valuation:1"
+      ],
+      "gap": {
+        "specialist": "fundamental",
+        "code": "missing_evidence",
+        "detail": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt",
+        "evidence_ids": [
+          "87cbb06afc4544e498201c7871612de0",
+          "75ece0c5eb5f42bea41fdfd753fa9aff",
+          "1cf55cb60b0b49e0bf019716b451e12a"
+        ],
+        "actionable": true
+      },
+      "peers": [
+        {
+          "task_id": "fundamental:1",
+          "specialist": "fundamental",
+          "claim": {
+            "claim_id": "fundamental:1:fundamental-c1",
+            "statement": "Apple's total revenue has risen each year, from $391.0 B in FY2024 to $416.2 B in FY2025 and $478.8 B in FY2026, indicating strong top‑line growth.",
+            "evidence_ids": [
+              "87cbb06afc4544e498201c7871612de0",
+              "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "1cf55cb60b0b49e0bf019716b451e12a"
+            ],
+            "assumptions": [
+              "Fiscal year ends September 30; using annual figures as proxy for 12‑month trend."
+            ]
+          },
+          "evidence": [
+            {
+              "evidence_id": "87cbb06afc4544e498201c7871612de0",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.765164Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2026-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.766169Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2025-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.766169Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2024-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            }
+          ]
+        },
+        {
+          "task_id": "fundamental:1",
+          "specialist": "fundamental",
+          "claim": {
+            "claim_id": "fundamental:1:fundamental-c2",
+            "statement": "Net profit margin improved from 23.97 % in FY2024 to 26.92 % in FY2025 and 27.60 % in FY2026, showing increasing profitability.",
+            "evidence_ids": [
+              "87cbb06afc4544e498201c7871612de0",
+              "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "1cf55cb60b0b49e0bf019716b451e12a"
+            ],
+            "assumptions": [
+              "Margins are calculated from reported net income and revenue."
+            ]
+          },
+          "evidence": [
+            {
+              "evidence_id": "87cbb06afc4544e498201c7871612de0",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.765164Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2026-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.766169Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2025-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.766169Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2024-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            }
+          ]
+        },
+        {
+          "task_id": "fundamental:1",
+          "specialist": "fundamental",
+          "claim": {
+            "claim_id": "fundamental:1:fundamental-c3",
+            "statement": "Operating cash flow fell to $111.5 B in FY2025 but rebounded to $145.1 B in FY2026, surpassing the FY2024 level of $118.3 B; free cash flow follows a similar pattern.",
+            "evidence_ids": [
+              "87cbb06afc4544e498201c7871612de0",
+              "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "1cf55cb60b0b49e0bf019716b451e12a"
+            ],
+            "assumptions": [
+              "Cash‑flow figures are taken from the operating and free cash flow line items."
+            ]
+          },
+          "evidence": [
+            {
+              "evidence_id": "87cbb06afc4544e498201c7871612de0",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.765164Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2026-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.766169Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2025-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.766169Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2024-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            }
+          ]
+        },
+        {
+          "task_id": "valuation:1",
+          "specialist": "valuation",
+          "claim": {
+            "claim_id": "valuation:1:valuation-c2",
+            "statement": "Diluted EPS for FY2026 is $8.98.",
+            "evidence_ids": [
+              "87cbb06afc4544e498201c7871612de0"
+            ],
+            "assumptions": []
+          },
+          "evidence": [
+            {
+              "evidence_id": "87cbb06afc4544e498201c7871612de0",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.765164Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2026-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "news:2",
+      "task": {
+        "specialist": "news",
+        "objective": "Verify missing evidence for Upcoming earnings release date for Apple, Schedule of new product launches (e.g., iPhone, Mac, services), Supply chain or manufacturing disruptions affecting Apple",
+        "required_evidence": [
+          "recent dated news items with source URLs"
+        ],
+        "key_questions": [
+          "What near-term catalysts or headwinds affect the thesis?"
+        ],
+        "priority": "high",
+        "depends_on": []
+      },
+      "attempt": 2,
+      "iteration": 1,
+      "depends_on": [
+        "news:1",
+        "valuation:1",
+        "technical:1"
+      ],
+      "gap": {
+        "specialist": "news",
+        "code": "missing_evidence",
+        "detail": "Verify missing evidence for Upcoming earnings release date for Apple, Schedule of new product launches (e.g., iPhone, Mac, services), Supply chain or manufacturing disruptions affecting Apple",
+        "evidence_ids": [
+          "2ec5284ea20a4841bffdf9a68d6ab618",
+          "c17eadf228c94538a6be72e9dc6db528",
+          "42df428168a84efda2497c9995c24748"
+        ],
+        "actionable": true
+      },
+      "peers": [
+        {
+          "task_id": "valuation:1",
+          "specialist": "valuation",
+          "claim": {
+            "claim_id": "valuation:1:valuation-c1",
+            "statement": "Current market price is $337.76 per share.",
+            "evidence_ids": [
+              "42df428168a84efda2497c9995c24748"
+            ],
+            "assumptions": []
+          },
+          "evidence": [
+            {
+              "evidence_id": "42df428168a84efda2497c9995c24748",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:13.972853Z",
+                "published_at": null
+              },
+              "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+              "period": null,
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            }
+          ]
+        },
+        {
+          "task_id": "valuation:1",
+          "specialist": "valuation",
+          "claim": {
+            "claim_id": "valuation:1:valuation-c5",
+            "statement": "Enterprise value (EV) = market cap + debt – cash = $4.952 T.",
+            "evidence_ids": [
+              "42df428168a84efda2497c9995c24748"
+            ],
+            "assumptions": []
+          },
+          "evidence": [
+            {
+              "evidence_id": "42df428168a84efda2497c9995c24748",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:13.972853Z",
+                "published_at": null
+              },
+              "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+              "period": null,
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            }
+          ]
+        },
+        {
+          "task_id": "technical:1",
+          "specialist": "technical",
+          "claim": {
+            "claim_id": "technical:1:technical-c2",
+            "statement": "The current price of $337.76 sits below both the 20‑day SMA ($344.90) and EMA ($341.55), suggesting a short‑term pullback within the broader uptrend.",
+            "evidence_ids": [
+              "42df428168a84efda2497c9995c24748",
+              "ca2b462a3069415397de4c812437b50b"
+            ],
+            "assumptions": []
+          },
+          "evidence": [
+            {
+              "evidence_id": "42df428168a84efda2497c9995c24748",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:13.972853Z",
+                "published_at": null
+              },
+              "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+              "period": null,
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "ca2b462a3069415397de4c812437b50b",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:28.236297Z",
+                "published_at": null
+              },
+              "observation": "AAPL daily technical indicators",
+              "period": {
+                "start": "2025-12-22",
+                "end": "2026-12-18",
+                "label": null
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": [
+                "Unadjusted daily bars, 252 sessions per year, MACD 12/26/9",
+                "Volume change compares consecutive 20-session means. Levels use 20-session extrema.",
+                "Bollinger 20 sessions, 2 population standard deviations. ATR 14 and stochastic 14/3 use the stated smoothing. Price-level fields (bands, ATR) are in the price currency.",
+                "OBV starts at 0 on the first bar of the requested range. Drawdowns are measured from the running peak inside the requested range."
+              ]
+            }
+          ]
+        },
+        {
+          "task_id": "news:1",
+          "specialist": "news",
+          "claim": {
+            "claim_id": "news:1:news-c1",
+            "statement": "Apple’s recent strategy of not investing heavily in AI could act as a near‑term headwind to its growth prospects.",
+            "evidence_ids": [
+              "2ec5284ea20a4841bffdf9a68d6ab618",
+              "c17eadf228c94538a6be72e9dc6db528"
+            ],
+            "assumptions": []
+          },
+          "evidence": [
+            {
+              "evidence_id": "2ec5284ea20a4841bffdf9a68d6ab618",
+              "source": {
+                "name": "TIKR",
+                "url": "https://www.tikr.com/blog/apple-is-doing-nothing-in-ai-and-still-led-big-tech-this-year-microsofts-capex-has-some-explaining-to-do?ref=yahoofinance&tlnk=yf-261219-8rfjrhcq",
+                "reference": "Yahoo Finance",
+                "retrieved_at": "2026-12-19T19:43:17.243689Z",
+                "published_at": "2026-12-19T15:20:53Z"
+              },
+              "observation": "Apple Is “Doing Nothing in AI” and Still Led Big Tech This Year. Microsoft’s Capex Has Some Explaining to Do",
+              "period": null,
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "c17eadf228c94538a6be72e9dc6db528",
+              "source": {
+                "name": "Yahoo",
+                "url": "https://finnhub.io/api/news?id=5bab757c722f701dd42c73011076e803c2d715464334f128ffb4cf3637c720b9",
+                "reference": "Finnhub",
+                "retrieved_at": "2026-12-19T19:43:17.247697Z",
+                "published_at": "2026-12-19T15:20:53Z"
+              },
+              "observation": "Apple Is “Doing Nothing in AI” and Still Led Big Tech This Year. Microsoft’s Capex Has Some Explaining to Do",
+              "period": null,
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "valuation:2",
+      "task": {
+        "specialist": "valuation",
+        "objective": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt",
+        "required_evidence": [
+          "market cap",
+          "current quote",
+          "earnings/cash flow multiples",
+          "explicit DCF assumptions"
+        ],
+        "key_questions": [
+          "How does current valuation compare with fundamentals and explicit assumptions?"
+        ],
+        "priority": "high",
+        "depends_on": []
+      },
+      "attempt": 2,
+      "iteration": 1,
+      "depends_on": [
+        "valuation:1",
+        "fundamental:1"
+      ],
+      "gap": {
+        "specialist": "valuation",
+        "code": "missing_evidence",
+        "detail": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt",
+        "evidence_ids": [
+          "42df428168a84efda2497c9995c24748",
+          "87cbb06afc4544e498201c7871612de0"
+        ],
+        "actionable": true
+      },
+      "peers": [
+        {
+          "task_id": "fundamental:1",
+          "specialist": "fundamental",
+          "claim": {
+            "claim_id": "fundamental:1:fundamental-c1",
+            "statement": "Apple's total revenue has risen each year, from $391.0 B in FY2024 to $416.2 B in FY2025 and $478.8 B in FY2026, indicating strong top‑line growth.",
+            "evidence_ids": [
+              "87cbb06afc4544e498201c7871612de0",
+              "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "1cf55cb60b0b49e0bf019716b451e12a"
+            ],
+            "assumptions": [
+              "Fiscal year ends September 30; using annual figures as proxy for 12‑month trend."
+            ]
+          },
+          "evidence": [
+            {
+              "evidence_id": "87cbb06afc4544e498201c7871612de0",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.765164Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2026-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.766169Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2025-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.766169Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2024-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            }
+          ]
+        },
+        {
+          "task_id": "fundamental:1",
+          "specialist": "fundamental",
+          "claim": {
+            "claim_id": "fundamental:1:fundamental-c2",
+            "statement": "Net profit margin improved from 23.97 % in FY2024 to 26.92 % in FY2025 and 27.60 % in FY2026, showing increasing profitability.",
+            "evidence_ids": [
+              "87cbb06afc4544e498201c7871612de0",
+              "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "1cf55cb60b0b49e0bf019716b451e12a"
+            ],
+            "assumptions": [
+              "Margins are calculated from reported net income and revenue."
+            ]
+          },
+          "evidence": [
+            {
+              "evidence_id": "87cbb06afc4544e498201c7871612de0",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.765164Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2026-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.766169Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2025-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.766169Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2024-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            }
+          ]
+        },
+        {
+          "task_id": "fundamental:1",
+          "specialist": "fundamental",
+          "claim": {
+            "claim_id": "fundamental:1:fundamental-c3",
+            "statement": "Operating cash flow fell to $111.5 B in FY2025 but rebounded to $145.1 B in FY2026, surpassing the FY2024 level of $118.3 B; free cash flow follows a similar pattern.",
+            "evidence_ids": [
+              "87cbb06afc4544e498201c7871612de0",
+              "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "1cf55cb60b0b49e0bf019716b451e12a"
+            ],
+            "assumptions": [
+              "Cash‑flow figures are taken from the operating and free cash flow line items."
+            ]
+          },
+          "evidence": [
+            {
+              "evidence_id": "87cbb06afc4544e498201c7871612de0",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.765164Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2026-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.766169Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2025-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            },
+            {
+              "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:14.766169Z",
+                "published_at": null
+              },
+              "observation": "AAPL annual financial statements",
+              "period": {
+                "start": null,
+                "end": "2024-09-30",
+                "label": "annual"
+              },
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            }
+          ]
+        },
+        {
+          "task_id": "valuation:1",
+          "specialist": "valuation",
+          "claim": {
+            "claim_id": "valuation:1:valuation-c1",
+            "statement": "Current market price is $337.76 per share.",
+            "evidence_ids": [
+              "42df428168a84efda2497c9995c24748"
+            ],
+            "assumptions": []
+          },
+          "evidence": [
+            {
+              "evidence_id": "42df428168a84efda2497c9995c24748",
+              "source": {
+                "name": "Yahoo Finance",
+                "url": "https://finance.yahoo.com/quote/AAPL/",
+                "reference": null,
+                "retrieved_at": "2026-12-19T19:43:13.972853Z",
+                "published_at": null
+              },
+              "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+              "period": null,
+              "value": null,
+              "unit": null,
+              "assumptions": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "specialist_attempts": [
+    {
+      "specialist": "fundamental",
+      "task_id": "fundamental:1",
+      "attempt": 1,
+      "status": "partial",
+      "completed_at": "2026-12-19T19:44:23.562207Z",
+      "claims": [
+        {
+          "claim_id": "fundamental:1:fundamental-c1",
+          "statement": "Apple's total revenue has risen each year, from $391.0 B in FY2024 to $416.2 B in FY2025 and $478.8 B in FY2026, indicating strong top‑line growth.",
+          "evidence_ids": [
+            "87cbb06afc4544e498201c7871612de0",
+            "75ece0c5eb5f42bea41fdfd753fa9aff",
+            "1cf55cb60b0b49e0bf019716b451e12a"
+          ],
+          "assumptions": [
+            "Fiscal year ends September 30; using annual figures as proxy for 12‑month trend."
+          ]
+        },
+        {
+          "claim_id": "fundamental:1:fundamental-c2",
+          "statement": "Net profit margin improved from 23.97 % in FY2024 to 26.92 % in FY2025 and 27.60 % in FY2026, showing increasing profitability.",
+          "evidence_ids": [
+            "87cbb06afc4544e498201c7871612de0",
+            "75ece0c5eb5f42bea41fdfd753fa9aff",
+            "1cf55cb60b0b49e0bf019716b451e12a"
+          ],
+          "assumptions": [
+            "Margins are calculated from reported net income and revenue."
+          ]
+        },
+        {
+          "claim_id": "fundamental:1:fundamental-c3",
+          "statement": "Operating cash flow fell to $111.5 B in FY2025 but rebounded to $145.1 B in FY2026, surpassing the FY2024 level of $118.3 B; free cash flow follows a similar pattern.",
+          "evidence_ids": [
+            "87cbb06afc4544e498201c7871612de0",
+            "75ece0c5eb5f42bea41fdfd753fa9aff",
+            "1cf55cb60b0b49e0bf019716b451e12a"
+          ],
+          "assumptions": [
+            "Cash‑flow figures are taken from the operating and free cash flow line items."
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "42df428168a84efda2497c9995c24748",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:13.972853Z",
+            "published_at": null
+          },
+          "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "87cbb06afc4544e498201c7871612de0",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.765164Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "ea712e66e87f4302a2871e0c86dc2584",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "3fac94beba7644e6803537f947c294b4",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2022-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        }
+      ],
+      "assumptions": [
+        "All figures are in USD and represent Apple’s fiscal year ending September 30.",
+        "No quarterly data beyond the latest annual report is available."
+      ],
+      "unavailable_data": [
+        {
+          "item": "2022-09-30 revenue",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 net_income",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 debt",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 net_margin",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 debt_to_equity",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 current_ratio",
+          "reason": "Provider returned no usable value"
+        }
+      ],
+      "errors": [
+        {
+          "stage": "fundamental",
+          "code": "malformed_output",
+          "message": "Model 'openai/gpt-oss-120b' failed: malformed_output",
+          "occurred_at": "2026-12-19T19:43:41.020459Z",
+          "retryable": true
+        }
+      ]
+    },
+    {
+      "specialist": "valuation",
+      "task_id": "valuation:1",
+      "attempt": 1,
+      "status": "partial",
+      "completed_at": "2026-12-19T19:43:27.981446Z",
+      "claims": [
+        {
+          "claim_id": "valuation:1:valuation-c1",
+          "statement": "Current market price is $337.76 per share.",
+          "evidence_ids": [
+            "42df428168a84efda2497c9995c24748"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "valuation:1:valuation-c2",
+          "statement": "Diluted EPS for FY2026 is $8.98.",
+          "evidence_ids": [
+            "87cbb06afc4544e498201c7871612de0"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "valuation:1:valuation-c3",
+          "statement": "Free cash flow for FY2026 is $136.056 B.",
+          "evidence_ids": [
+            "87cbb06afc4544e498201c7871612de0"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "valuation:1:valuation-c4",
+          "statement": "Total debt is $80.111 B and cash is $36.305 B.",
+          "evidence_ids": [
+            "87cbb06afc4544e498201c7871612de0"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "valuation:1:valuation-c5",
+          "statement": "Enterprise value (EV) = market cap + debt – cash = $4.952 T.",
+          "evidence_ids": [
+            "42df428168a84efda2497c9995c24748"
+          ],
+          "assumptions": []
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "42df428168a84efda2497c9995c24748",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:13.972853Z",
+            "published_at": null
+          },
+          "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "87cbb06afc4544e498201c7871612de0",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.765164Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "ea712e66e87f4302a2871e0c86dc2584",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "3fac94beba7644e6803537f947c294b4",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2022-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        }
+      ],
+      "assumptions": [
+        "Discount rate (WACC) = 8%",
+        "Forecast free cash flow growth = 15% YoY (based on FY2025‑FY2026 revenue growth)",
+        "Terminal growth rate = 2.5% per annum",
+        "Projection horizon = 5 years"
+      ],
+      "unavailable_data": [
+        {
+          "item": "2022-09-30 revenue",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 net_income",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 debt",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 net_margin",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 debt_to_equity",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 current_ratio",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "Projected free cash flows for years 1‑5",
+          "reason": "Not provided; will be generated by DCF tool using growth assumption."
+        }
+      ],
+      "errors": []
+    },
+    {
+      "specialist": "risk",
+      "task_id": "risk:1",
+      "attempt": 1,
+      "status": "failed",
+      "completed_at": "2026-12-19T19:43:54.763363Z",
+      "claims": [],
+      "evidence": [
+        {
+          "evidence_id": "42df428168a84efda2497c9995c24748",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:13.972853Z",
+            "published_at": null
+          },
+          "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        }
+      ],
+      "assumptions": [],
+      "unavailable_data": [
+        {
+          "item": "2022-09-30 revenue",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 net_income",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 debt",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 net_margin",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 debt_to_equity",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 current_ratio",
+          "reason": "Provider returned no usable value"
+        }
+      ],
+      "errors": [
+        {
+          "stage": "risk",
+          "code": "provider_error",
+          "message": "Model 'openai/gpt-oss-20b' failed: provider_error",
+          "occurred_at": "2026-12-19T19:43:54.763363Z",
+          "retryable": false
+        }
+      ]
+    },
+    {
+      "specialist": "technical",
+      "task_id": "technical:1",
+      "attempt": 1,
+      "status": "complete",
+      "completed_at": "2026-12-19T19:44:09.223992Z",
+      "claims": [
+        {
+          "claim_id": "technical:1:technical-c1",
+          "statement": "Over the past 12 months, AAPL’s closing price has risen from $270.97 to $337.76, indicating an overall uptrend.",
+          "evidence_ids": [
+            "2fd6bf252eba42d4b1e47ce869be3720"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "technical:1:technical-c2",
+          "statement": "The current price of $337.76 sits below both the 20‑day SMA ($344.90) and EMA ($341.55), suggesting a short‑term pullback within the broader uptrend.",
+          "evidence_ids": [
+            "42df428168a84efda2497c9995c24748",
+            "ca2b462a3069415397de4c812437b50b"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "technical:1:technical-c3",
+          "statement": "RSI14 of 45.36 and a negative MACD histogram of –2.20 indicate that momentum is currently weak or slightly bearish, despite the price rise.",
+          "evidence_ids": [
+            "ca2b462a3069415397de4c812437b50b"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "technical:1:technical-c4",
+          "statement": "Volume has increased by 3.68% relative to the 20‑day average, supporting the recent price gains but not indicating a strong surge.",
+          "evidence_ids": [
+            "ca2b462a3069415397de4c812437b50b"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "technical:1:technical-c5",
+          "statement": "The price remains above the 20‑day support level of $323.20 and below the resistance of $359.50, positioning it in a consolidation zone within the uptrend.",
+          "evidence_ids": [
+            "ca2b462a3069415397de4c812437b50b"
+          ],
+          "assumptions": []
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "42df428168a84efda2497c9995c24748",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:13.972853Z",
+            "published_at": null
+          },
+          "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "2fd6bf252eba42d4b1e47ce869be3720",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:15.054343Z",
+            "published_at": null
+          },
+          "observation": "AAPL daily OHLCV",
+          "period": {
+            "start": "2025-12-22",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "ca2b462a3069415397de4c812437b50b",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:28.236297Z",
+            "published_at": null
+          },
+          "observation": "AAPL daily technical indicators",
+          "period": {
+            "start": "2025-12-22",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": [
+            "Unadjusted daily bars, 252 sessions per year, MACD 12/26/9",
+            "Volume change compares consecutive 20-session means. Levels use 20-session extrema.",
+            "Bollinger 20 sessions, 2 population standard deviations. ATR 14 and stochastic 14/3 use the stated smoothing. Price-level fields (bands, ATR) are in the price currency.",
+            "OBV starts at 0 on the first bar of the requested range. Drawdowns are measured from the running peak inside the requested range."
+          ]
+        }
+      ],
+      "assumptions": [],
+      "unavailable_data": [],
+      "errors": []
+    },
+    {
+      "specialist": "news",
+      "task_id": "news:1",
+      "attempt": 1,
+      "status": "partial",
+      "completed_at": "2026-12-19T19:44:50.734338Z",
+      "claims": [
+        {
+          "claim_id": "news:1:news-c1",
+          "statement": "Apple’s recent strategy of not investing heavily in AI could act as a near‑term headwind to its growth prospects.",
+          "evidence_ids": [
+            "2ec5284ea20a4841bffdf9a68d6ab618",
+            "c17eadf228c94538a6be72e9dc6db528"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "news:1:news-c2",
+          "statement": "Apple’s continued leadership in big‑tech earnings suggests short‑term upside potential for investors.",
+          "evidence_ids": [
+            "2ec5284ea20a4841bffdf9a68d6ab618",
+            "c17eadf228c94538a6be72e9dc6db528"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "news:1:news-c3",
+          "statement": "Apple’s current share price of $337.76 indicates a strong valuation relative to its market cap.",
+          "evidence_ids": [
+            "42df428168a84efda2497c9995c24748"
+          ],
+          "assumptions": []
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "42df428168a84efda2497c9995c24748",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:13.972853Z",
+            "published_at": null
+          },
+          "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "2ec5284ea20a4841bffdf9a68d6ab618",
+          "source": {
+            "name": "TIKR",
+            "url": "https://www.tikr.com/blog/apple-is-doing-nothing-in-ai-and-still-led-big-tech-this-year-microsofts-capex-has-some-explaining-to-do?ref=yahoofinance&tlnk=yf-261219-8rfjrhcq",
+            "reference": "Yahoo Finance",
+            "retrieved_at": "2026-12-19T19:43:17.243689Z",
+            "published_at": "2026-12-19T15:20:53Z"
+          },
+          "observation": "Apple Is “Doing Nothing in AI” and Still Led Big Tech This Year. Microsoft’s Capex Has Some Explaining to Do",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "c17eadf228c94538a6be72e9dc6db528",
+          "source": {
+            "name": "Yahoo",
+            "url": "https://finnhub.io/api/news?id=5bab757c722f701dd42c73011076e803c2d715464334f128ffb4cf3637c720b9",
+            "reference": "Finnhub",
+            "retrieved_at": "2026-12-19T19:43:17.247697Z",
+            "published_at": "2026-12-19T15:20:53Z"
+          },
+          "observation": "Apple Is “Doing Nothing in AI” and Still Led Big Tech This Year. Microsoft’s Capex Has Some Explaining to Do",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        }
+      ],
+      "assumptions": [],
+      "unavailable_data": [
+        {
+          "item": "Upcoming earnings release date for Apple",
+          "reason": "No recent news item provided."
+        },
+        {
+          "item": "Schedule of new product launches (e.g., iPhone, Mac, services)",
+          "reason": "No recent news item provided."
+        },
+        {
+          "item": "Supply chain or manufacturing disruptions affecting Apple",
+          "reason": "No recent news item provided."
+        }
+      ],
+      "errors": [
+        {
+          "stage": "news",
+          "code": "malformed_output",
+          "message": "Model 'openai/gpt-oss-20b' failed: malformed_output",
+          "occurred_at": "2026-12-19T19:44:37.722695Z",
+          "retryable": true
+        }
+      ]
+    },
+    {
+      "specialist": "fundamental",
+      "task_id": "fundamental:2",
+      "attempt": 2,
+      "status": "partial",
+      "completed_at": "2026-12-19T19:45:33.913701Z",
+      "claims": [
+        {
+          "claim_id": "fundamental:2:fundamental-c1",
+          "statement": "Revenue grew ~6.4% YoY from FY2024 ($391.0 B) to FY2025 ($416.2 B) and accelerated to ~15.1% YoY to FY2026 ($478.8 B), indicating accelerating top‑line growth.",
+          "evidence_ids": [
+            "1cf55cb60b0b49e0bf019716b451e12a",
+            "75ece0c5eb5f42bea41fdfd753fa9aff",
+            "87cbb06afc4544e498201c7871612de0"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "fundamental:2:fundamental-c2",
+          "statement": "Net profit margin improved from 23.97% in FY2024 to 26.92% in FY2025 and 27.60% in FY2026, showing expanding profitability.",
+          "evidence_ids": [
+            "1cf55cb60b0b49e0bf019716b451e12a",
+            "75ece0c5eb5f42bea41fdfd753fa9aff",
+            "87cbb06afc4544e498201c7871612de0"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "fundamental:2:fundamental-c3",
+          "statement": "Operating cash flow fell to $111.5 B in FY2025 but rebounded to $145.1 B in FY2026, surpassing the FY2024 level of $118.3 B, indicating improving cash generation.",
+          "evidence_ids": [
+            "1cf55cb60b0b49e0bf019716b451e12a",
+            "75ece0c5eb5f42bea41fdfd753fa9aff",
+            "87cbb06afc4544e498201c7871612de0"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "fundamental:2:fundamental-c4",
+          "statement": "Total debt declined from $106.6 B in FY2024 to $98.7 B in FY2025 and further to $80.1 B in FY2026, reflecting a strengthening balance sheet.",
+          "evidence_ids": [
+            "1cf55cb60b0b49e0bf019716b451e12a",
+            "75ece0c5eb5f42bea41fdfd753fa9aff",
+            "87cbb06afc4544e498201c7871612de0"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "fundamental:2:fundamental-c5",
+          "statement": "Current ratio improved from 0.87 in FY2024 to 0.89 in FY2025 and to 1.02 in FY2026, indicating better short‑term liquidity.",
+          "evidence_ids": [
+            "1cf55cb60b0b49e0bf019716b451e12a",
+            "75ece0c5eb5f42bea41fdfd753fa9aff",
+            "87cbb06afc4544e498201c7871612de0"
+          ],
+          "assumptions": []
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "42df428168a84efda2497c9995c24748",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:13.972853Z",
+            "published_at": null
+          },
+          "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "87cbb06afc4544e498201c7871612de0",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.765164Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "ea712e66e87f4302a2871e0c86dc2584",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "3fac94beba7644e6803537f947c294b4",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2022-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        }
+      ],
+      "assumptions": [
+        "Fiscal year ends September 30; annual data represent FY2024‑FY2026."
+      ],
+      "unavailable_data": [
+        {
+          "item": "2022-09-30 revenue",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 net_income",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 debt",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 net_margin",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 debt_to_equity",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 current_ratio",
+          "reason": "Provider returned no usable value"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "specialist": "news",
+      "task_id": "news:2",
+      "attempt": 2,
+      "status": "partial",
+      "completed_at": "2026-12-19T19:46:01.135535Z",
+      "claims": [
+        {
+          "claim_id": "news:2:news-observed-1",
+          "statement": "Published headline (2026-12-19): Trump Says He’d “Like To” Fire Lisa Cook, the Fed’s Rate-Hike Hawk",
+          "evidence_ids": [
+            "da1c414c231a4c629c118c975cdc0901"
+          ],
+          "assumptions": []
+        },
+        {
+          "claim_id": "news:2:news-observed-2",
+          "statement": "Published headline (2026-12-19): Trump Says He’d “Like To” Fire Lisa Cook, the Fed’s Rate-Hike Hawk",
+          "evidence_ids": [
+            "356d756932a54b5ca947cf9541144cf7"
+          ],
+          "assumptions": []
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "42df428168a84efda2497c9995c24748",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:13.972853Z",
+            "published_at": null
+          },
+          "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "da1c414c231a4c629c118c975cdc0901",
+          "source": {
+            "name": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/19/trump-says-hed-like-to-fire-lisa-cook-the-feds-rate-hike-hawk/",
+            "reference": "Yahoo Finance",
+            "retrieved_at": "2026-12-19T19:43:17.243689Z",
+            "published_at": "2026-12-19T16:57:30Z"
+          },
+          "observation": "Trump Says He’d “Like To” Fire Lisa Cook, the Fed’s Rate-Hike Hawk",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "356d756932a54b5ca947cf9541144cf7",
+          "source": {
+            "name": "Yahoo",
+            "url": "https://finnhub.io/api/news?id=3d7bdaef473f027fc6356e8db92dce13167df13ec8f3aacbf792dbb009469993",
+            "reference": "Finnhub",
+            "retrieved_at": "2026-12-19T19:43:17.247697Z",
+            "published_at": "2026-12-19T16:57:30Z"
+          },
+          "observation": "Trump Says He’d “Like To” Fire Lisa Cook, the Fed’s Rate-Hike Hawk",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        }
+      ],
+      "assumptions": [],
+      "unavailable_data": [
+        {
+          "item": "Upcoming earnings release date for Apple",
+          "reason": "No recent news items in the retrieved data mention the earnings release date."
+        },
+        {
+          "item": "Schedule of new product launches (e.g., iPhone, Mac, services)",
+          "reason": "No recent news items in the retrieved data provide details on upcoming product launch dates."
+        },
+        {
+          "item": "Supply chain or manufacturing disruptions affecting Apple",
+          "reason": "No recent news items in the retrieved data report on supply chain or manufacturing issues."
+        },
+        {
+          "item": "structured_summary",
+          "reason": "Model synthesis produced no validated claims; only direct source observations were retained"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "specialist": "valuation",
+      "task_id": "valuation:2",
+      "attempt": 2,
+      "status": "failed",
+      "completed_at": "2026-12-19T19:45:45.450214Z",
+      "claims": [],
+      "evidence": [
+        {
+          "evidence_id": "42df428168a84efda2497c9995c24748",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:13.972853Z",
+            "published_at": null
+          },
+          "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+          "period": null,
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "87cbb06afc4544e498201c7871612de0",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.765164Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "ea712e66e87f4302a2871e0c86dc2584",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        },
+        {
+          "evidence_id": "3fac94beba7644e6803537f947c294b4",
+          "source": {
+            "name": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/quote/AAPL/",
+            "reference": null,
+            "retrieved_at": "2026-12-19T19:43:14.766169Z",
+            "published_at": null
+          },
+          "observation": "AAPL annual financial statements",
+          "period": {
+            "start": null,
+            "end": "2022-09-30",
+            "label": "annual"
+          },
+          "value": null,
+          "unit": null,
+          "assumptions": []
+        }
+      ],
+      "assumptions": [],
+      "unavailable_data": [
+        {
+          "item": "2022-09-30 revenue",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 net_income",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 debt",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 net_margin",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 debt_to_equity",
+          "reason": "Provider returned no usable value"
+        },
+        {
+          "item": "2022-09-30 current_ratio",
+          "reason": "Provider returned no usable value"
+        }
+      ],
+      "errors": [
+        {
+          "stage": "valuation",
+          "code": "rate_limit",
+          "message": "Model 'openai/gpt-oss-120b' failed: rate_limit",
+          "occurred_at": "2026-12-19T19:45:45.450214Z",
+          "retryable": true
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "llm_calls": 14,
+    "tool_calls": 5,
+    "measured_tokens": 23874,
+    "charged_tokens": 86953,
+    "remaining_llm_calls": 18,
+    "remaining_tool_calls": 43,
+    "remaining_tokens": 33047,
+    "remaining_seconds": 184.813
+  },
+  "reviews": 2,
+  "followups": 3,
+  "errors": [
+    {
+      "stage": "fundamental",
+      "code": "malformed_output",
+      "message": "Model 'openai/gpt-oss-120b' failed: malformed_output",
+      "occurred_at": "2026-12-19T19:43:41.020459Z",
+      "retryable": true
+    },
+    {
+      "stage": "risk",
+      "code": "provider_error",
+      "message": "Model 'openai/gpt-oss-20b' failed: provider_error",
+      "occurred_at": "2026-12-19T19:43:54.763363Z",
+      "retryable": false
+    },
+    {
+      "stage": "news",
+      "code": "malformed_output",
+      "message": "Model 'openai/gpt-oss-20b' failed: malformed_output",
+      "occurred_at": "2026-12-19T19:44:37.722695Z",
+      "retryable": true
+    },
+    {
+      "stage": "supervisor",
+      "code": "malformed_output",
+      "message": "Model 'openai/gpt-oss-120b' failed: malformed_output",
+      "occurred_at": "2026-12-19T19:45:06.642414Z",
+      "retryable": true
+    },
+    {
+      "stage": "supervisor",
+      "code": "malformed_output",
+      "message": "Model 'openai/gpt-oss-120b' failed: malformed_output",
+      "occurred_at": "2026-12-19T19:45:20.095306Z",
+      "retryable": true
+    },
+    {
+      "stage": "valuation",
+      "code": "rate_limit",
+      "message": "Model 'openai/gpt-oss-120b' failed: rate_limit",
+      "occurred_at": "2026-12-19T19:45:45.450214Z",
+      "retryable": true
+    }
+  ],
+  "questions": {}
+}

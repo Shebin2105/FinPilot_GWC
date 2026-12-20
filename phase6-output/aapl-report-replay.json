@@ -1,0 +1,1008 @@
+{
+  "report_id": "aapl-live-output:report",
+  "research_id": "aapl-live-output",
+  "brief": {
+    "company": "Apple Inc.",
+    "ticker": "AAPL",
+    "objectives": [
+      "Perform comprehensive 12-month equity research review",
+      "Cover fundamentals and earnings",
+      "Analyze technical price and volume trends",
+      "Summarize recent news",
+      "Provide valuation analysis",
+      "Identify key risks"
+    ],
+    "as_of": "2026-12-20",
+    "context": null,
+    "assumptions": [],
+    "status": "complete",
+    "exchange": "NasdaqGS",
+    "currency": "USD",
+    "investment_horizon": "12 months",
+    "requirements": [],
+    "constraints": [
+      "educational purposes",
+      "latest available data",
+      "standard methods",
+      "cited sources",
+      "clear missing-data flags"
+    ],
+    "specialist_tasks": [
+      {
+        "specialist": "fundamental",
+        "objective": "Analyze financial statements, growth, margins, earnings, and balance-sheet ratios for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "income statement",
+          "balance sheet",
+          "cash flow statement",
+          "key ratios"
+        ],
+        "key_questions": [
+          "How are revenue, margins, and cash flow trending?"
+        ],
+        "priority": "high"
+      },
+      {
+        "specialist": "technical",
+        "objective": "Evaluate price trend, volume, momentum, and moving averages for AAPL over horizon: 12 months.",
+        "required_evidence": [
+          "daily OHLCV history",
+          "SMA/EMA/RSI/MACD indicators"
+        ],
+        "key_questions": [
+          "What is the prevailing trend and momentum profile?"
+        ],
+        "priority": "medium"
+      },
+      {
+        "specialist": "news",
+        "objective": "Gather recent news, catalysts, sentiment, and material announcements for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "recent dated news items with source URLs"
+        ],
+        "key_questions": [
+          "What near-term catalysts or headwinds affect the thesis?"
+        ],
+        "priority": "medium"
+      },
+      {
+        "specialist": "valuation",
+        "objective": "Assess valuation multiples and intrinsic value assumptions for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "market cap",
+          "current quote",
+          "earnings/cash flow multiples",
+          "explicit DCF assumptions"
+        ],
+        "key_questions": [
+          "How does current valuation compare with fundamentals and explicit assumptions?"
+        ],
+        "priority": "high"
+      },
+      {
+        "specialist": "risk",
+        "objective": "Identify financial, operational, market, and regulatory risks for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "leverage and liquidity metrics",
+          "volatility/drawdown",
+          "news risk factors"
+        ],
+        "key_questions": [
+          "What are the principal downside risks and data uncertainties?"
+        ],
+        "priority": "high"
+      }
+    ],
+    "required_evidence": [],
+    "unresolved": [],
+    "candidate_matches": [
+      {
+        "ticker": "AAPL",
+        "company": "Apple Inc.",
+        "exchange": "NasdaqGS",
+        "currency": "USD",
+        "quote_type": null,
+        "source": "Yahoo Finance"
+      }
+    ],
+    "clarification_questions": {},
+    "evidence": [
+      {
+        "evidence_id": "42df428168a84efda2497c9995c24748",
+        "source": {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AAPL/",
+          "reference": null,
+          "retrieved_at": "2026-12-19T19:43:13.972853Z",
+          "published_at": null
+        },
+        "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+        "period": null,
+        "value": null,
+        "unit": null,
+        "assumptions": [],
+        "observations": []
+      }
+    ],
+    "evidence_ids": [
+      "42df428168a84efda2497c9995c24748"
+    ],
+    "errors": []
+  },
+  "generated_at": "2026-12-20T18:16:53.498878Z",
+  "summary": "Research on Apple Inc. as of 2026-12-20 contains usable findings in 1 of 5 requested areas. Open gaps and conflicts limit the conclusions.",
+  "claims": [
+    {
+      "claim_id": "news:1:news-c1",
+      "statement": "Apple’s recent strategy of not investing heavily in AI could act as a near‑term headwind to its growth prospects.",
+      "evidence_ids": [
+        "2ec5284ea20a4841bffdf9a68d6ab618",
+        "c17eadf228c94538a6be72e9dc6db528"
+      ],
+      "assumptions": []
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "42df428168a84efda2497c9995c24748",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "reference": null,
+        "retrieved_at": "2026-12-19T19:43:13.972853Z",
+        "published_at": null
+      },
+      "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": []
+    },
+    {
+      "evidence_id": "87cbb06afc4544e498201c7871612de0",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "reference": null,
+        "retrieved_at": "2026-12-19T19:43:14.765164Z",
+        "published_at": null
+      },
+      "observation": "AAPL annual financial statements",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": []
+    },
+    {
+      "evidence_id": "75ece0c5eb5f42bea41fdfd753fa9aff",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "reference": null,
+        "retrieved_at": "2026-12-19T19:43:14.766169Z",
+        "published_at": null
+      },
+      "observation": "AAPL annual financial statements",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": []
+    },
+    {
+      "evidence_id": "1cf55cb60b0b49e0bf019716b451e12a",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "reference": null,
+        "retrieved_at": "2026-12-19T19:43:14.766169Z",
+        "published_at": null
+      },
+      "observation": "AAPL annual financial statements",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": []
+    },
+    {
+      "evidence_id": "2fd6bf252eba42d4b1e47ce869be3720",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "reference": null,
+        "retrieved_at": "2026-12-19T19:43:15.054343Z",
+        "published_at": null
+      },
+      "observation": "AAPL daily OHLCV",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": []
+    },
+    {
+      "evidence_id": "ca2b462a3069415397de4c812437b50b",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "reference": null,
+        "retrieved_at": "2026-12-19T19:43:28.236297Z",
+        "published_at": null
+      },
+      "observation": "AAPL daily technical indicators",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [
+        "Unadjusted daily bars, 252 sessions per year, MACD 12/26/9",
+        "Volume change compares consecutive 20-session means. Levels use 20-session extrema.",
+        "Bollinger 20 sessions, 2 population standard deviations. ATR 14 and stochastic 14/3 use the stated smoothing. Price-level fields (bands, ATR) are in the price currency.",
+        "OBV starts at 0 on the first bar of the requested range. Drawdowns are measured from the running peak inside the requested range."
+      ],
+      "observations": []
+    },
+    {
+      "evidence_id": "2ec5284ea20a4841bffdf9a68d6ab618",
+      "source": {
+        "name": "TIKR",
+        "url": "https://www.tikr.com/blog/apple-is-doing-nothing-in-ai-and-still-led-big-tech-this-year-microsofts-capex-has-some-explaining-to-do?ref=yahoofinance&tlnk=yf-261219-8rfjrhcq",
+        "reference": "Yahoo Finance",
+        "retrieved_at": "2026-12-19T19:43:17.243689Z",
+        "published_at": "2026-12-19T15:20:53Z"
+      },
+      "observation": "Apple Is “Doing Nothing in AI” and Still Led Big Tech This Year. Microsoft’s Capex Has Some Explaining to Do",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": []
+    },
+    {
+      "evidence_id": "c17eadf228c94538a6be72e9dc6db528",
+      "source": {
+        "name": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=5bab757c722f701dd42c73011076e803c2d715464334f128ffb4cf3637c720b9",
+        "reference": "Finnhub",
+        "retrieved_at": "2026-12-19T19:43:17.247697Z",
+        "published_at": "2026-12-19T15:20:53Z"
+      },
+      "observation": "Apple Is “Doing Nothing in AI” and Still Led Big Tech This Year. Microsoft’s Capex Has Some Explaining to Do",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": []
+    }
+  ],
+  "conflicts": [
+    {
+      "description": "Fundamental analysis projects accelerating revenue growth (15.1% YoY FY2026) while news commentary suggests a near‑term AI‑related headwind that could dampen growth.",
+      "evidence_ids": [
+        "1cf55cb60b0b49e0bf019716b451e12a",
+        "75ece0c5eb5f42bea41fdfd753fa9aff",
+        "2ec5284ea20a4841bffdf9a68d6ab618"
+      ]
+    },
+    {
+      "description": "Technical assessment indicates an overall 12‑month uptrend, yet also notes the current price sits below the 20‑day SMA and EMA, implying a short‑term pullback; the two signals conflict on the immediate price direction.",
+      "evidence_ids": [
+        "2fd6bf252eba42d4b1e47ce869be3720",
+        "42df428168a84efda2497c9995c24748"
+      ]
+    }
+  ],
+  "assumptions": [
+    "Fiscal year ends September 30; annual data represent FY2024‑FY2026.",
+    "Discount rate (WACC) = 8%",
+    "Forecast free cash flow growth = 15% YoY (based on FY2025‑FY2026 revenue growth)",
+    "Terminal growth rate = 2.5% per annum",
+    "Projection horizon = 5 years"
+  ],
+  "unavailable_data": [
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt"
+    },
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for Upcoming earnings release date for Apple, Schedule of new product launches (e.g., iPhone, Mac, services), Supply chain or manufacturing disruptions affecting Apple"
+    },
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt"
+    },
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt"
+    },
+    {
+      "item": "missing_evidence_2022_financials",
+      "reason": "Revenue, net income, and debt figures for FY2022 (period ending 2022-09-30) are not provided; fundamental analysis relies on FY2024‑FY2026 only."
+    },
+    {
+      "item": "missing_news_catalysts",
+      "reason": "Upcoming earnings release date, schedule of new product launches, and any supply‑chain or manufacturing disruption information are absent."
+    },
+    {
+      "item": "missing_valuation_eps",
+      "reason": "Diluted EPS figure for FY2026 ($8.98) is asserted without supporting evidence from the financial statements."
+    },
+    {
+      "item": "missing_risk_metrics",
+      "reason": "Key risk metrics such as leverage ratios, liquidity measures, and volatility/drawdown statistics are not supplied; risk assessment failed."
+    },
+    {
+      "item": "missing_valuation_market_cap",
+      "reason": "Current market capitalization needed to compute valuation multiples is not cited alongside the quoted share price."
+    },
+    {
+      "item": "conflicting_evidence",
+      "reason": "Fundamental analysis projects accelerating revenue growth (15.1% YoY FY2026) while news commentary suggests a near‑term AI‑related headwind that could dampen growth."
+    },
+    {
+      "item": "conflicting_evidence",
+      "reason": "Technical assessment indicates an overall 12‑month uptrend, yet also notes the current price sits below the 20‑day SMA and EMA, implying a short‑term pullback; the two signals conflict on the immediate price direction."
+    },
+    {
+      "item": "2022-09-30 revenue",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 net_income",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 debt",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 net_margin",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 debt_to_equity",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 current_ratio",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "fundamental:2:fundamental-c1",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "fundamental:2:fundamental-c2",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "fundamental:2:fundamental-c3",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "fundamental:2:fundamental-c4",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "fundamental:2:fundamental-c5",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "2022-09-30 revenue",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 net_income",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 debt",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 net_margin",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 debt_to_equity",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 current_ratio",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "Projected free cash flows for years 1‑5",
+      "reason": "Not provided; will be generated by DCF tool using growth assumption."
+    },
+    {
+      "item": "valuation:1:valuation-c1",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "valuation:1:valuation-c2",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "valuation:1:valuation-c3",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "valuation:1:valuation-c4",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "valuation:1:valuation-c5",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "2022-09-30 revenue",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 net_income",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 debt",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 net_margin",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 debt_to_equity",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 current_ratio",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "technical:1:technical-c1",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "technical:1:technical-c2",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "technical:1:technical-c3",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "technical:1:technical-c4",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "technical:1:technical-c5",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "Upcoming earnings release date for Apple",
+      "reason": "No recent news item provided."
+    },
+    {
+      "item": "Schedule of new product launches (e.g., iPhone, Mac, services)",
+      "reason": "No recent news item provided."
+    },
+    {
+      "item": "Supply chain or manufacturing disruptions affecting Apple",
+      "reason": "No recent news item provided."
+    },
+    {
+      "item": "news:1:news-c2",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    },
+    {
+      "item": "news:1:news-c3",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "fundamental",
+      "code": "malformed_output",
+      "message": "Model 'openai/gpt-oss-120b' failed: malformed_output",
+      "occurred_at": "2026-12-19T19:43:41.020459Z",
+      "retryable": true
+    },
+    {
+      "stage": "risk",
+      "code": "provider_error",
+      "message": "Model 'openai/gpt-oss-20b' failed: provider_error",
+      "occurred_at": "2026-12-19T19:43:54.763363Z",
+      "retryable": false
+    },
+    {
+      "stage": "news",
+      "code": "malformed_output",
+      "message": "Model 'openai/gpt-oss-20b' failed: malformed_output",
+      "occurred_at": "2026-12-19T19:44:37.722695Z",
+      "retryable": true
+    },
+    {
+      "stage": "supervisor",
+      "code": "malformed_output",
+      "message": "Model 'openai/gpt-oss-120b' failed: malformed_output",
+      "occurred_at": "2026-12-19T19:45:06.642414Z",
+      "retryable": true
+    },
+    {
+      "stage": "supervisor",
+      "code": "malformed_output",
+      "message": "Model 'openai/gpt-oss-120b' failed: malformed_output",
+      "occurred_at": "2026-12-19T19:45:20.095306Z",
+      "retryable": true
+    },
+    {
+      "stage": "valuation",
+      "code": "rate_limit",
+      "message": "Model 'openai/gpt-oss-120b' failed: rate_limit",
+      "occurred_at": "2026-12-19T19:45:45.450214Z",
+      "retryable": true
+    },
+    {
+      "stage": "report_generator",
+      "code": "malformed_output",
+      "message": "Model 'openai/gpt-oss-120b' failed: malformed_output",
+      "occurred_at": "2026-12-20T18:16:51.553638Z",
+      "retryable": true
+    },
+    {
+      "stage": "report_validation",
+      "code": "unsupported_report_draft",
+      "message": "Use distinct finding IDs from the supplied context.",
+      "occurred_at": "2026-12-20T18:16:53.498878Z",
+      "retryable": false
+    }
+  ],
+  "status": "partial",
+  "executive_highlights": [
+    "news:1:news-c1"
+  ],
+  "sections": [
+    {
+      "specialist": "fundamental",
+      "objective": "Analyze financial statements, growth, margins, earnings, and balance-sheet ratios for Apple Inc. (AAPL).",
+      "status": "partial",
+      "references": []
+    },
+    {
+      "specialist": "valuation",
+      "objective": "Assess valuation multiples and intrinsic value assumptions for Apple Inc. (AAPL).",
+      "status": "partial",
+      "references": []
+    },
+    {
+      "specialist": "risk",
+      "objective": "Identify financial, operational, market, and regulatory risks for Apple Inc. (AAPL).",
+      "status": "failed",
+      "references": []
+    },
+    {
+      "specialist": "technical",
+      "objective": "Evaluate price trend, volume, momentum, and moving averages for AAPL over horizon: 12 months.",
+      "status": "partial",
+      "references": []
+    },
+    {
+      "specialist": "news",
+      "objective": "Gather recent news, catalysts, sentiment, and material announcements for Apple Inc. (AAPL).",
+      "status": "partial",
+      "references": [
+        "news:1:news-c1"
+      ]
+    }
+  ],
+  "insights": [],
+  "metrics": [],
+  "limitations": [
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "1cf55cb60b0b49e0bf019716b451e12a",
+        "75ece0c5eb5f42bea41fdfd753fa9aff",
+        "87cbb06afc4544e498201c7871612de0"
+      ]
+    },
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for Upcoming earnings release date for Apple, Schedule of new product launches (e.g., iPhone, Mac, services), Supply chain or manufacturing disruptions affecting Apple",
+      "specialist": "news",
+      "evidence_ids": [
+        "2ec5284ea20a4841bffdf9a68d6ab618",
+        "c17eadf228c94538a6be72e9dc6db528",
+        "42df428168a84efda2497c9995c24748"
+      ]
+    },
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "42df428168a84efda2497c9995c24748",
+        "87cbb06afc4544e498201c7871612de0"
+      ]
+    },
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for 2022-09-30 revenue, 2022-09-30 net_income, 2022-09-30 debt",
+      "specialist": "risk",
+      "evidence_ids": []
+    },
+    {
+      "item": "missing_evidence_2022_financials",
+      "reason": "Revenue, net income, and debt figures for FY2022 (period ending 2022-09-30) are not provided; fundamental analysis relies on FY2024‑FY2026 only.",
+      "specialist": "fundamental",
+      "evidence_ids": []
+    },
+    {
+      "item": "missing_news_catalysts",
+      "reason": "Upcoming earnings release date, schedule of new product launches, and any supply‑chain or manufacturing disruption information are absent.",
+      "specialist": "news",
+      "evidence_ids": []
+    },
+    {
+      "item": "missing_valuation_eps",
+      "reason": "Diluted EPS figure for FY2026 ($8.98) is asserted without supporting evidence from the financial statements.",
+      "specialist": "valuation",
+      "evidence_ids": []
+    },
+    {
+      "item": "missing_risk_metrics",
+      "reason": "Key risk metrics such as leverage ratios, liquidity measures, and volatility/drawdown statistics are not supplied; risk assessment failed.",
+      "specialist": "risk",
+      "evidence_ids": []
+    },
+    {
+      "item": "missing_valuation_market_cap",
+      "reason": "Current market capitalization needed to compute valuation multiples is not cited alongside the quoted share price.",
+      "specialist": "valuation",
+      "evidence_ids": []
+    },
+    {
+      "item": "conflicting_evidence",
+      "reason": "Fundamental analysis projects accelerating revenue growth (15.1% YoY FY2026) while news commentary suggests a near‑term AI‑related headwind that could dampen growth.",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "1cf55cb60b0b49e0bf019716b451e12a",
+        "75ece0c5eb5f42bea41fdfd753fa9aff",
+        "2ec5284ea20a4841bffdf9a68d6ab618"
+      ]
+    },
+    {
+      "item": "conflicting_evidence",
+      "reason": "Technical assessment indicates an overall 12‑month uptrend, yet also notes the current price sits below the 20‑day SMA and EMA, implying a short‑term pullback; the two signals conflict on the immediate price direction.",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "2fd6bf252eba42d4b1e47ce869be3720",
+        "42df428168a84efda2497c9995c24748"
+      ]
+    },
+    {
+      "item": "2022-09-30 revenue",
+      "reason": "Provider returned no usable value",
+      "specialist": "fundamental",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 net_income",
+      "reason": "Provider returned no usable value",
+      "specialist": "fundamental",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 debt",
+      "reason": "Provider returned no usable value",
+      "specialist": "fundamental",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 net_margin",
+      "reason": "Provider returned no usable value",
+      "specialist": "fundamental",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 debt_to_equity",
+      "reason": "Provider returned no usable value",
+      "specialist": "fundamental",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 current_ratio",
+      "reason": "Provider returned no usable value",
+      "specialist": "fundamental",
+      "evidence_ids": []
+    },
+    {
+      "item": "fundamental:2:fundamental-c1",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "1cf55cb60b0b49e0bf019716b451e12a",
+        "75ece0c5eb5f42bea41fdfd753fa9aff",
+        "87cbb06afc4544e498201c7871612de0"
+      ]
+    },
+    {
+      "item": "fundamental:2:fundamental-c2",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "1cf55cb60b0b49e0bf019716b451e12a",
+        "75ece0c5eb5f42bea41fdfd753fa9aff",
+        "87cbb06afc4544e498201c7871612de0"
+      ]
+    },
+    {
+      "item": "fundamental:2:fundamental-c3",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "1cf55cb60b0b49e0bf019716b451e12a",
+        "75ece0c5eb5f42bea41fdfd753fa9aff",
+        "87cbb06afc4544e498201c7871612de0"
+      ]
+    },
+    {
+      "item": "fundamental:2:fundamental-c4",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "1cf55cb60b0b49e0bf019716b451e12a",
+        "75ece0c5eb5f42bea41fdfd753fa9aff",
+        "87cbb06afc4544e498201c7871612de0"
+      ]
+    },
+    {
+      "item": "fundamental:2:fundamental-c5",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "1cf55cb60b0b49e0bf019716b451e12a",
+        "75ece0c5eb5f42bea41fdfd753fa9aff",
+        "87cbb06afc4544e498201c7871612de0"
+      ]
+    },
+    {
+      "item": "2022-09-30 revenue",
+      "reason": "Provider returned no usable value",
+      "specialist": "valuation",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 net_income",
+      "reason": "Provider returned no usable value",
+      "specialist": "valuation",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 debt",
+      "reason": "Provider returned no usable value",
+      "specialist": "valuation",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 net_margin",
+      "reason": "Provider returned no usable value",
+      "specialist": "valuation",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 debt_to_equity",
+      "reason": "Provider returned no usable value",
+      "specialist": "valuation",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 current_ratio",
+      "reason": "Provider returned no usable value",
+      "specialist": "valuation",
+      "evidence_ids": []
+    },
+    {
+      "item": "Projected free cash flows for years 1‑5",
+      "reason": "Not provided; will be generated by DCF tool using growth assumption.",
+      "specialist": "valuation",
+      "evidence_ids": []
+    },
+    {
+      "item": "valuation:1:valuation-c1",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "42df428168a84efda2497c9995c24748"
+      ]
+    },
+    {
+      "item": "valuation:1:valuation-c2",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "87cbb06afc4544e498201c7871612de0"
+      ]
+    },
+    {
+      "item": "valuation:1:valuation-c3",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "87cbb06afc4544e498201c7871612de0"
+      ]
+    },
+    {
+      "item": "valuation:1:valuation-c4",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "87cbb06afc4544e498201c7871612de0"
+      ]
+    },
+    {
+      "item": "valuation:1:valuation-c5",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "42df428168a84efda2497c9995c24748"
+      ]
+    },
+    {
+      "item": "2022-09-30 revenue",
+      "reason": "Provider returned no usable value",
+      "specialist": "risk",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 net_income",
+      "reason": "Provider returned no usable value",
+      "specialist": "risk",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 debt",
+      "reason": "Provider returned no usable value",
+      "specialist": "risk",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 net_margin",
+      "reason": "Provider returned no usable value",
+      "specialist": "risk",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 debt_to_equity",
+      "reason": "Provider returned no usable value",
+      "specialist": "risk",
+      "evidence_ids": []
+    },
+    {
+      "item": "2022-09-30 current_ratio",
+      "reason": "Provider returned no usable value",
+      "specialist": "risk",
+      "evidence_ids": []
+    },
+    {
+      "item": "technical:1:technical-c1",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "technical",
+      "evidence_ids": [
+        "2fd6bf252eba42d4b1e47ce869be3720"
+      ]
+    },
+    {
+      "item": "technical:1:technical-c2",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "technical",
+      "evidence_ids": [
+        "42df428168a84efda2497c9995c24748",
+        "ca2b462a3069415397de4c812437b50b"
+      ]
+    },
+    {
+      "item": "technical:1:technical-c3",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "technical",
+      "evidence_ids": [
+        "ca2b462a3069415397de4c812437b50b"
+      ]
+    },
+    {
+      "item": "technical:1:technical-c4",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "technical",
+      "evidence_ids": [
+        "ca2b462a3069415397de4c812437b50b"
+      ]
+    },
+    {
+      "item": "technical:1:technical-c5",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "technical",
+      "evidence_ids": [
+        "ca2b462a3069415397de4c812437b50b"
+      ]
+    },
+    {
+      "item": "Upcoming earnings release date for Apple",
+      "reason": "No recent news item provided.",
+      "specialist": "news",
+      "evidence_ids": []
+    },
+    {
+      "item": "Schedule of new product launches (e.g., iPhone, Mac, services)",
+      "reason": "No recent news item provided.",
+      "specialist": "news",
+      "evidence_ids": []
+    },
+    {
+      "item": "Supply chain or manufacturing disruptions affecting Apple",
+      "reason": "No recent news item provided.",
+      "specialist": "news",
+      "evidence_ids": []
+    },
+    {
+      "item": "news:1:news-c2",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "news",
+      "evidence_ids": [
+        "2ec5284ea20a4841bffdf9a68d6ab618",
+        "c17eadf228c94538a6be72e9dc6db528"
+      ]
+    },
+    {
+      "item": "news:1:news-c3",
+      "reason": "Claim omitted from narrative. Verified numerical observations appear in the data sections",
+      "specialist": "news",
+      "evidence_ids": [
+        "42df428168a84efda2497c9995c24748"
+      ]
+    }
+  ],
+  "chart_series": [],
+  "outlook": "The available findings support only a qualified research outlook. Unresolved items may change the assessment.",
+  "generation_mode": "deterministic",
+  "usage": {
+    "agent": "report_generator",
+    "models_used": [
+      "openai/gpt-oss-120b"
+    ],
+    "usage": {
+      "input_tokens": 971,
+      "output_tokens": 892,
+      "total_tokens": 1863,
+      "llm_calls": 2
+    },
+    "tool_calls": 0,
+    "latency_ms": 4375.0,
+    "status": "partial"
+  }
+}

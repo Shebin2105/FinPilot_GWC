@@ -1,0 +1,94 @@
+﻿"""Evidence contracts shared by research specialists and reports."""
+from datetime import date, timezone
+from decimal import Decimal
+from typing import Annotated, Literal
+
+from pydantic import AwareDatetime, BaseModel, Field, HttpUrl, StringConstraints, model_validator
+
+Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+class FinancialPeriod(BaseModel):
+    start: date | None = None
+    end: date
+    label: Text | None = None
+
+    @model_validator(mode="after")
+    def check_dates(self):
+        if self.start and self.start > self.end:
+            raise ValueError("Period start must precede its end")
+        return self
+
+
+class Source(BaseModel):
+    name: Text
+    url: HttpUrl | None = None
+    reference: Text | None = None
+    retrieved_at: AwareDatetime
+    published_at: AwareDatetime | None = None
+    related_urls: dict[Text, HttpUrl] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def check_locator(self):
+        if self.url is None and self.reference is None:
+            raise ValueError("A source URL or reference is required")
+        return self
+
+
+class FinancialObservation(BaseModel):
+    """A numeric value supplied by a data tool with its own reporting period."""
+
+    metric: Text
+    value: Decimal = Field(allow_inf_nan=False)
+    unit: Text
+    period: FinancialPeriod | None = None
+    method: Text | None = None
+    price_basis: Literal["session_close", "snapshot"] | None = None
+    as_of: AwareDatetime | None = None
+    operands: dict[Text, Decimal] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def dates_and_values(self):
+        if self.as_of and self.period and self.as_of.astimezone(timezone.utc).date() != self.period.end:
+            raise ValueError("Observation timestamp and period end disagree")
+        if self.price_basis and self.value <= 0:
+            raise ValueError("Trading prices must be positive")
+        if any(not value.is_finite() for value in self.operands.values()):
+            raise ValueError("Observation inputs must be finite")
+        ratio_fields = {
+            "Net margin": ("net income", "revenue"), "Gross margin": ("gross profit", "revenue"),
+            "Operating margin": ("operating income", "revenue"),
+            "Debt-to-equity": ("debt", "stockholders’ equity"),
+            "Current ratio": ("current assets", "current liabilities"),
+        }
+        if self.operands and self.metric in ratio_fields:
+            numerator, denominator = (self.operands.get(field) for field in ratio_fields[self.metric])
+            if numerator is None or not denominator:
+                raise ValueError("Derived ratio requires both inputs and a nonzero denominator")
+            expected = numerator / denominator
+            if abs(self.value - expected) > Decimal("1e-12") * max(1, abs(expected)):
+                raise ValueError("Derived ratio disagrees with its input values")
+        return self
+
+
+class Evidence(BaseModel):
+    evidence_id: Text
+    source: Source
+    observation: Text
+    period: FinancialPeriod | None = None
+    value: Decimal | None = Field(default=None, allow_inf_nan=False)
+    unit: Text | None = None
+    assumptions: list[Text] = Field(default_factory=list)
+    observations: list[FinancialObservation] = Field(default_factory=list)
+
+    def available_by(self, cutoff: date) -> bool:
+        return (
+            (self.period is None or self.period.end <= cutoff)
+            and (self.source.published_at is None or self.source.published_at.astimezone(timezone.utc).date() <= cutoff)
+        )
+
+    @model_validator(mode="after")
+    def check_unit(self):
+        if self.value is not None and self.unit is None:
+            raise ValueError("Numeric evidence requires a unit")
+        return self

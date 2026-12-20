@@ -1,0 +1,1380 @@
+{
+  "report_id": "phase6-synthetic-quality:report",
+  "research_id": "phase6-synthetic-quality",
+  "brief": {
+    "company": "Apple Inc.",
+    "ticker": "AAPL",
+    "objectives": [
+      "Research AAPL"
+    ],
+    "as_of": "2026-12-21",
+    "context": null,
+    "assumptions": [],
+    "status": "complete",
+    "exchange": null,
+    "currency": "USD",
+    "investment_horizon": null,
+    "requirements": [],
+    "constraints": [],
+    "specialist_tasks": [
+      {
+        "specialist": "fundamental",
+        "objective": "Analyze financial statements, growth, margins, earnings, and balance-sheet ratios for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "income statement",
+          "balance sheet",
+          "cash flow statement",
+          "key ratios"
+        ],
+        "key_questions": [
+          "How are revenue, margins, and cash flow trending?"
+        ],
+        "priority": "high"
+      },
+      {
+        "specialist": "technical",
+        "objective": "Evaluate price trend, volume, momentum, and moving averages for AAPL over horizon: unspecified (use standard multi-period research horizon).",
+        "required_evidence": [
+          "daily OHLCV history",
+          "SMA/EMA/RSI/MACD indicators"
+        ],
+        "key_questions": [
+          "What is the prevailing trend and momentum profile?"
+        ],
+        "priority": "medium"
+      },
+      {
+        "specialist": "news",
+        "objective": "Gather recent news, catalysts, sentiment, and material announcements for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "recent dated news items with source URLs"
+        ],
+        "key_questions": [
+          "What near-term catalysts or headwinds affect the thesis?"
+        ],
+        "priority": "medium"
+      },
+      {
+        "specialist": "valuation",
+        "objective": "Assess valuation multiples and intrinsic value assumptions for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "market cap",
+          "current quote",
+          "earnings/cash flow multiples",
+          "explicit DCF assumptions"
+        ],
+        "key_questions": [
+          "How does current valuation compare with fundamentals and explicit assumptions?"
+        ],
+        "priority": "high"
+      },
+      {
+        "specialist": "risk",
+        "objective": "Identify financial, operational, market, and regulatory risks for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "leverage and liquidity metrics",
+          "volatility/drawdown",
+          "news risk factors"
+        ],
+        "key_questions": [
+          "What are the principal downside risks and data uncertainties?"
+        ],
+        "priority": "high"
+      }
+    ],
+    "required_evidence": [],
+    "unresolved": [],
+    "candidate_matches": [
+      {
+        "ticker": "AAPL",
+        "company": "Apple Inc.",
+        "exchange": null,
+        "currency": "USD",
+        "quote_type": null,
+        "source": "Yahoo Finance"
+      }
+    ],
+    "clarification_questions": {},
+    "evidence": [
+      {
+        "evidence_id": "ev-mkt",
+        "source": {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AAPL/",
+          "reference": null,
+          "retrieved_at": "2026-12-21T12:00:00Z",
+          "published_at": null,
+          "related_urls": {}
+        },
+        "observation": "AAPL quote",
+        "period": null,
+        "value": null,
+        "unit": null,
+        "assumptions": [],
+        "observations": [
+          {
+            "metric": "Quote price",
+            "value": "212",
+            "unit": "USD",
+            "period": {
+              "start": null,
+              "end": "2026-12-18",
+              "label": "quote date"
+            },
+            "method": null,
+            "price_basis": "session_close",
+            "as_of": "2026-12-18T00:00:00Z",
+            "operands": {}
+          },
+          {
+            "metric": "Market capitalization",
+            "value": "325000000",
+            "unit": "USD",
+            "period": {
+              "start": null,
+              "end": "2026-12-18",
+              "label": "quote date"
+            },
+            "method": null,
+            "price_basis": null,
+            "as_of": "2026-12-18T00:00:00Z",
+            "operands": {}
+          }
+        ]
+      }
+    ],
+    "evidence_ids": [
+      "ev-mkt"
+    ],
+    "errors": []
+  },
+  "generated_at": "2026-12-20T19:11:12.740667Z",
+  "summary": "Research on Apple Inc. as of 2026-12-21 contains usable findings in 5 of 5 requested areas. The findings cover the requested areas.",
+  "claims": [
+    {
+      "claim_id": "fundamental:1:fundamental-c1",
+      "statement": "Reported annual revenue increased between the two illustrated periods",
+      "evidence_ids": [
+        "ev-fin-annual",
+        "ev-fin-annual-prior"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": null,
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "technical:1:technical-c1",
+      "statement": "Soft momentum accompanies the longer advance",
+      "evidence_ids": [
+        "ev-ind",
+        "ev-hist"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": null,
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "news:1:news-c1",
+      "statement": "The feed reported a company product announcement",
+      "evidence_ids": [
+        "ev-news"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": null,
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "headline:ev-news",
+      "statement": "Apple launches product",
+      "evidence_ids": [
+        "ev-news"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": null,
+      "severity": null,
+      "risk_category": null,
+      "kind": "source_observation"
+    },
+    {
+      "claim_id": "valuation:1:valuation-c1",
+      "statement": "The market quote provides a reference point for valuation",
+      "evidence_ids": [
+        "ev-mkt"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": null,
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "risk:1:risk-c1",
+      "statement": "Leverage remains a funding exposure even as debt falls",
+      "evidence_ids": [
+        "ev-fin-annual",
+        "ev-fin-annual-prior"
+      ],
+      "assumptions": [],
+      "implication": "The balance could limit flexibility if funding tightens",
+      "uncertainty": "The maturity schedule is unavailable",
+      "severity": "moderate",
+      "risk_category": "financial",
+      "kind": "interpretation"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-mkt",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "reference": null,
+        "retrieved_at": "2026-12-21T12:00:00Z",
+        "published_at": null,
+        "related_urls": {}
+      },
+      "observation": "AAPL quote",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": [
+        {
+          "metric": "Quote price",
+          "value": "212",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-12-18",
+            "label": "quote date"
+          },
+          "method": null,
+          "price_basis": "session_close",
+          "as_of": "2026-12-18T00:00:00Z",
+          "operands": {}
+        },
+        {
+          "metric": "Market capitalization",
+          "value": "325000000",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-12-18",
+            "label": "quote date"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": "2026-12-18T00:00:00Z",
+          "operands": {}
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev-fin-annual",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "reference": null,
+        "retrieved_at": "2026-12-21T12:00:00Z",
+        "published_at": null,
+        "related_urls": {}
+      },
+      "observation": "AAPL annual financials",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": [
+        {
+          "metric": "Revenue",
+          "value": "125000000",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Net margin",
+          "value": "0.22",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": "Net income ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Operating cash flow",
+          "value": "27000000",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Total debt",
+          "value": "56000000",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Current ratio",
+          "value": "1.15",
+          "unit": "x",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": "Current assets ÷ current liabilities",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Free cash flow",
+          "value": "21000000",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev-fin-annual-prior",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "reference": null,
+        "retrieved_at": "2026-12-21T12:00:00Z",
+        "published_at": null,
+        "related_urls": {}
+      },
+      "observation": "AAPL annual financials",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": [
+        {
+          "metric": "Revenue",
+          "value": "100000000",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Net margin",
+          "value": "0.18",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": "Net income ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Operating cash flow",
+          "value": "19000000",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Total debt",
+          "value": "61000000",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Current ratio",
+          "value": "1.05",
+          "unit": "x",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": "Current assets ÷ current liabilities",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Free cash flow",
+          "value": "13000000",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev-hist",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "reference": null,
+        "retrieved_at": "2026-12-21T12:00:00Z",
+        "published_at": null,
+        "related_urls": {}
+      },
+      "observation": "AAPL history",
+      "period": {
+        "start": "2026-07-31",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": [
+        {
+          "metric": "Unadjusted closing price",
+          "value": "202",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-07-31",
+            "label": "daily"
+          },
+          "method": null,
+          "price_basis": "session_close",
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Unadjusted closing price",
+          "value": "212",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-12-18",
+            "label": "daily"
+          },
+          "method": null,
+          "price_basis": "session_close",
+          "as_of": null,
+          "operands": {}
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev-news",
+      "source": {
+        "name": "Example",
+        "url": "https://example.org/a",
+        "reference": null,
+        "retrieved_at": "2026-12-21T12:00:00Z",
+        "published_at": "2026-12-21T12:00:00Z",
+        "related_urls": {}
+      },
+      "observation": "Apple launches product",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": []
+    },
+    {
+      "evidence_id": "ev-ind",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "reference": null,
+        "retrieved_at": "2026-12-21T12:00:00Z",
+        "published_at": null,
+        "related_urls": {}
+      },
+      "observation": "AAPL indicators",
+      "period": {
+        "start": "2026-09-19",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": [
+        {
+          "metric": "14-session RSI",
+          "value": "45",
+          "unit": "0–100",
+          "period": {
+            "start": "2026-09-19",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "method": "14-session RSI calculated from daily unadjusted OHLCV",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "MACD histogram",
+          "value": "-1.2",
+          "unit": "USD",
+          "period": {
+            "start": "2026-09-19",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "method": "MACD histogram calculated from daily unadjusted OHLCV",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Recent versus prior 20-session average volume",
+          "value": "0.12",
+          "unit": "fraction",
+          "period": {
+            "start": "2026-09-19",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "method": "Recent versus prior 20-session average volume calculated from daily unadjusted OHLCV",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        }
+      ]
+    },
+    {
+      "evidence_id": "1742b5c998a644a5b323a5089ffc754f",
+      "source": {
+        "name": "FinPilot calculator",
+        "url": null,
+        "reference": "DCF",
+        "retrieved_at": "2026-12-20T19:11:12.671288Z",
+        "published_at": null,
+        "related_urls": {}
+      },
+      "observation": "DCF",
+      "period": null,
+      "value": "296363636.36363626",
+      "unit": "USD",
+      "assumptions": [
+        "cash_flows=[21000000.0, 23000000.0, 25000000.0]",
+        "discount_rate=0.1",
+        "terminal_growth=0.02",
+        "cash_flow_basis=fcff"
+      ],
+      "observations": []
+    }
+  ],
+  "conflicts": [],
+  "assumptions": [],
+  "unavailable_data": [],
+  "errors": [],
+  "status": "complete",
+  "executive_highlights": [
+    "fundamental:1:fundamental-c1",
+    "technical:1:technical-c1",
+    "news:1:news-c1",
+    "valuation:1:valuation-c1",
+    "risk:1:risk-c1"
+  ],
+  "executive_summary": [
+    {
+      "topic": "Business performance",
+      "text": "Revenue rose to 125.00M USD, 25.00% higher (2025-09-30 versus 2024-09-30). Net margin rose to 22.00%, a change of 4.00 percentage points (2025-09-30 versus 2024-09-30). Operating cash flow rose to 27.00M USD, 42.11% higher (2025-09-30 versus 2024-09-30). Higher revenue alongside wider margins indicates stronger operating performance.",
+      "references": [
+        "metric:ev-fin-annual-prior:1",
+        "metric:ev-fin-annual:1",
+        "metric:ev-fin-annual-prior:2",
+        "metric:ev-fin-annual:2",
+        "metric:ev-fin-annual-prior:3",
+        "metric:ev-fin-annual:3",
+        "fundamental:1:fundamental-c1"
+      ]
+    },
+    {
+      "topic": "Price and trading",
+      "text": "The closing price went from 202.00 USD on 2026-07-31 to 212.00 USD on 2026-12-18 (+4.95% price change). The 14-session RSI was 45.0, within the conventional 30–70 band, on a momentum scale of 0 to 100. The MACD line was below its signal line. This describes recent momentum within the longer trend. Average volume over the latest 20 sessions changed +12.00% versus the preceding 20. That shows how trading activity changed across the two windows.",
+      "references": [
+        "metric:ev-hist:1",
+        "metric:ev-hist:2",
+        "metric:ev-ind:1",
+        "metric:ev-ind:2",
+        "metric:ev-ind:3"
+      ]
+    },
+    {
+      "topic": "Recent developments",
+      "text": "The feed reported “Apple launches product”. The announcement gives no sales guidance.",
+      "references": [
+        "headline:ev-news",
+        "news:1:news-c1"
+      ]
+    },
+    {
+      "topic": "Valuation",
+      "text": "The enterprise value scenario is 296.36M USD. It assumes projected cash flows and discount rates. A share-price comparison requires a compatible equity value and an appropriate share count.",
+      "references": [
+        "metric:1742b5c998a644a5b323a5089ffc754f:1"
+      ]
+    },
+    {
+      "topic": "Main risks",
+      "text": "Total debt was 56.00M USD as of 2025-09-30. Current ratio was 1.15× as of 2025-09-30. The current ratio compares near-term assets with near-term liabilities. Debt can limit funding flexibility when borrowing costs rise. Evidence is still needed for business, operational, regulatory risks.",
+      "references": [
+        "metric:ev-fin-annual:4",
+        "metric:ev-fin-annual:5"
+      ]
+    },
+    {
+      "topic": "Overall assessment",
+      "text": "The operating trend is encouraging, while softer momentum argues for a qualified near-term outlook. The evidence leaves the valuation conclusion open.",
+      "references": [
+        "fundamental:1:fundamental-c1",
+        "technical:1:technical-c1"
+      ]
+    }
+  ],
+  "execution_status": "completed",
+  "sections": [
+    {
+      "specialist": "fundamental",
+      "objective": "Analyze financial statements, growth, margins, earnings, and balance-sheet ratios for Apple Inc. (AAPL).",
+      "status": "complete",
+      "references": [
+        "fundamental:1:fundamental-c1",
+        "metric:ev-fin-annual:1",
+        "metric:ev-fin-annual:2",
+        "metric:ev-fin-annual:3",
+        "metric:ev-fin-annual:4",
+        "metric:ev-fin-annual:5",
+        "metric:ev-fin-annual:6",
+        "metric:ev-fin-annual-prior:1",
+        "metric:ev-fin-annual-prior:2",
+        "metric:ev-fin-annual-prior:3",
+        "metric:ev-fin-annual-prior:4",
+        "metric:ev-fin-annual-prior:5",
+        "metric:ev-fin-annual-prior:6"
+      ]
+    },
+    {
+      "specialist": "technical",
+      "objective": "Evaluate price trend, volume, momentum, and moving averages for AAPL over horizon: unspecified (use standard multi-period research horizon).",
+      "status": "complete",
+      "references": [
+        "technical:1:technical-c1",
+        "metric:ev-mkt:1",
+        "metric:ev-hist:1",
+        "metric:ev-hist:2",
+        "metric:ev-ind:1",
+        "metric:ev-ind:2",
+        "metric:ev-ind:3"
+      ]
+    },
+    {
+      "specialist": "news",
+      "objective": "Gather recent news, catalysts, sentiment, and material announcements for Apple Inc. (AAPL).",
+      "status": "complete",
+      "references": [
+        "news:1:news-c1",
+        "headline:ev-news"
+      ]
+    },
+    {
+      "specialist": "valuation",
+      "objective": "Assess valuation multiples and intrinsic value assumptions for Apple Inc. (AAPL).",
+      "status": "complete",
+      "references": [
+        "valuation:1:valuation-c1",
+        "metric:ev-mkt:1",
+        "metric:ev-mkt:2",
+        "metric:ev-fin-annual:6",
+        "metric:ev-fin-annual-prior:6",
+        "metric:1742b5c998a644a5b323a5089ffc754f:1"
+      ]
+    },
+    {
+      "specialist": "risk",
+      "objective": "Identify financial, operational, market, and regulatory risks for Apple Inc. (AAPL).",
+      "status": "complete",
+      "references": [
+        "risk:1:risk-c1",
+        "metric:ev-fin-annual:4",
+        "metric:ev-fin-annual:5",
+        "metric:ev-fin-annual-prior:4",
+        "metric:ev-fin-annual-prior:5"
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "kind": "risk_context",
+      "references": [
+        "fundamental:1:fundamental-c1",
+        "risk:1:risk-c1"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "metric": "Quote price",
+      "value": "212",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-12-18",
+        "label": "quote date"
+      },
+      "method": null,
+      "price_basis": "session_close",
+      "as_of": "2026-12-18T00:00:00Z",
+      "operands": {},
+      "metric_id": "metric:ev-mkt:1",
+      "evidence_id": "ev-mkt",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Market capitalization",
+      "value": "325000000",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-12-18",
+        "label": "quote date"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": "2026-12-18T00:00:00Z",
+      "operands": {},
+      "metric_id": "metric:ev-mkt:2",
+      "evidence_id": "ev-mkt",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Revenue",
+      "value": "125000000",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-fin-annual:1",
+      "evidence_id": "ev-fin-annual",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Net margin",
+      "value": "0.22",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": "Net income ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-fin-annual:2",
+      "evidence_id": "ev-fin-annual",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating cash flow",
+      "value": "27000000",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-fin-annual:3",
+      "evidence_id": "ev-fin-annual",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Total debt",
+      "value": "56000000",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-fin-annual:4",
+      "evidence_id": "ev-fin-annual",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Current ratio",
+      "value": "1.15",
+      "unit": "x",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": "Current assets ÷ current liabilities",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-fin-annual:5",
+      "evidence_id": "ev-fin-annual",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Free cash flow",
+      "value": "21000000",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-fin-annual:6",
+      "evidence_id": "ev-fin-annual",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Revenue",
+      "value": "100000000",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-fin-annual-prior:1",
+      "evidence_id": "ev-fin-annual-prior",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Net margin",
+      "value": "0.18",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": "Net income ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-fin-annual-prior:2",
+      "evidence_id": "ev-fin-annual-prior",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating cash flow",
+      "value": "19000000",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-fin-annual-prior:3",
+      "evidence_id": "ev-fin-annual-prior",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Total debt",
+      "value": "61000000",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-fin-annual-prior:4",
+      "evidence_id": "ev-fin-annual-prior",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Current ratio",
+      "value": "1.05",
+      "unit": "x",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": "Current assets ÷ current liabilities",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-fin-annual-prior:5",
+      "evidence_id": "ev-fin-annual-prior",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Free cash flow",
+      "value": "13000000",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-fin-annual-prior:6",
+      "evidence_id": "ev-fin-annual-prior",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Unadjusted closing price",
+      "value": "202",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-07-31",
+        "label": "daily"
+      },
+      "method": null,
+      "price_basis": "session_close",
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-hist:1",
+      "evidence_id": "ev-hist",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Unadjusted closing price",
+      "value": "212",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-12-18",
+        "label": "daily"
+      },
+      "method": null,
+      "price_basis": "session_close",
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-hist:2",
+      "evidence_id": "ev-hist",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "14-session RSI",
+      "value": "45",
+      "unit": "0–100",
+      "period": {
+        "start": "2026-09-19",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "method": "14-session RSI calculated from daily unadjusted OHLCV",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-ind:1",
+      "evidence_id": "ev-ind",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "MACD histogram",
+      "value": "-1.2",
+      "unit": "USD",
+      "period": {
+        "start": "2026-09-19",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "method": "MACD histogram calculated from daily unadjusted OHLCV",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-ind:2",
+      "evidence_id": "ev-ind",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Recent versus prior 20-session average volume",
+      "value": "0.12",
+      "unit": "fraction",
+      "period": {
+        "start": "2026-09-19",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "method": "Recent versus prior 20-session average volume calculated from daily unadjusted OHLCV",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ev-ind:3",
+      "evidence_id": "ev-ind",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "DCF",
+      "value": "296363636.36363626",
+      "unit": "USD",
+      "period": null,
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:1742b5c998a644a5b323a5089ffc754f:1",
+      "evidence_id": "1742b5c998a644a5b323a5089ffc754f",
+      "kind": "scenario",
+      "input_evidence_ids": [],
+      "assumptions": [
+        "cash_flows=[21000000.0, 23000000.0, 25000000.0]",
+        "discount_rate=0.1",
+        "terminal_growth=0.02",
+        "cash_flow_basis=fcff"
+      ]
+    }
+  ],
+  "limitations": [],
+  "evidence_aliases": {},
+  "chart_series": [
+    [
+      "metric:ev-fin-annual-prior:1",
+      "metric:ev-fin-annual:1"
+    ],
+    [
+      "metric:ev-fin-annual-prior:2",
+      "metric:ev-fin-annual:2"
+    ],
+    [
+      "metric:ev-fin-annual-prior:3",
+      "metric:ev-fin-annual:3"
+    ],
+    [
+      "metric:ev-fin-annual-prior:4",
+      "metric:ev-fin-annual:4"
+    ],
+    [
+      "metric:ev-fin-annual-prior:5",
+      "metric:ev-fin-annual:5"
+    ],
+    [
+      "metric:ev-fin-annual-prior:6",
+      "metric:ev-fin-annual:6"
+    ],
+    [
+      "metric:ev-hist:1",
+      "metric:ev-hist:2"
+    ]
+  ],
+  "comparisons": [
+    {
+      "references": [
+        "metric:ev-fin-annual-prior:1",
+        "metric:ev-fin-annual:1"
+      ],
+      "difference": "25000000",
+      "percent_change": "25.00"
+    },
+    {
+      "references": [
+        "metric:ev-fin-annual-prior:2",
+        "metric:ev-fin-annual:2"
+      ],
+      "difference": "0.04",
+      "percent_change": "22.22222222222222222222222222"
+    },
+    {
+      "references": [
+        "metric:ev-fin-annual-prior:3",
+        "metric:ev-fin-annual:3"
+      ],
+      "difference": "8000000",
+      "percent_change": "42.10526315789473684210526316"
+    },
+    {
+      "references": [
+        "metric:ev-fin-annual-prior:4",
+        "metric:ev-fin-annual:4"
+      ],
+      "difference": "-5000000",
+      "percent_change": "-8.196721311475409836065573770"
+    },
+    {
+      "references": [
+        "metric:ev-fin-annual-prior:5",
+        "metric:ev-fin-annual:5"
+      ],
+      "difference": "0.10",
+      "percent_change": "9.523809523809523809523809524"
+    },
+    {
+      "references": [
+        "metric:ev-fin-annual-prior:6",
+        "metric:ev-fin-annual:6"
+      ],
+      "difference": "8000000",
+      "percent_change": "61.53846153846153846153846154"
+    },
+    {
+      "references": [
+        "metric:ev-hist:1",
+        "metric:ev-hist:2"
+      ],
+      "difference": "10",
+      "percent_change": "4.950495049504950495049504950"
+    }
+  ],
+  "analysis": [
+    {
+      "scope": "fundamental",
+      "references": [
+        "fundamental:1:fundamental-c1"
+      ],
+      "interpretation": "Higher revenue alongside wider margins indicates stronger operating performance",
+      "uncertainty": "The filings do not isolate how much pricing and sales mix each contributed"
+    },
+    {
+      "scope": "technical",
+      "references": [
+        "technical:1:technical-c1"
+      ],
+      "interpretation": "Soft near-term momentum tempers the longer price advance",
+      "uncertainty": "The indicator window does not establish that the longer trend has reversed"
+    },
+    {
+      "scope": "news",
+      "references": [
+        "news:1:news-c1"
+      ],
+      "interpretation": "The product launch could support demand if customers adopt it",
+      "uncertainty": "The announcement gives no sales guidance"
+    },
+    {
+      "scope": "valuation",
+      "references": [
+        "metric:1742b5c998a644a5b323a5089ffc754f:1"
+      ],
+      "interpretation": "The cash flow scenario illustrates how much the valuation depends on future growth and discounting",
+      "uncertainty": "Projected cash flows are assumptions, and the scenario does not establish an earnings multiple"
+    },
+    {
+      "scope": "risk",
+      "references": [
+        "risk:1:risk-c1"
+      ],
+      "interpretation": "Falling debt and better liquidity could reduce refinancing pressure",
+      "uncertainty": "The funding maturity profile remains unverified"
+    },
+    {
+      "scope": "synthesis",
+      "references": [
+        "fundamental:1:fundamental-c1",
+        "technical:1:technical-c1"
+      ],
+      "interpretation": "Higher profitability provides a buffer to absorb a slowdown, while weaker momentum signals caution",
+      "uncertainty": "The price history does not show whether investors have priced in the operating improvement"
+    },
+    {
+      "scope": "outlook",
+      "references": [
+        "fundamental:1:fundamental-c1",
+        "technical:1:technical-c1"
+      ],
+      "interpretation": "The operating trend is encouraging, while softer momentum argues for a qualified near-term outlook",
+      "uncertainty": "The evidence leaves the valuation conclusion open"
+    }
+  ],
+  "coverage": {
+    "requested_objectives": [
+      "Research AAPL"
+    ],
+    "requested_areas": [
+      "fundamental",
+      "technical",
+      "news",
+      "valuation",
+      "risk"
+    ],
+    "covered_areas": [
+      "fundamental",
+      "technical",
+      "news",
+      "valuation",
+      "risk"
+    ],
+    "incomplete_areas": [],
+    "failed_areas": [],
+    "missing_metrics": [],
+    "rejected_claims": [],
+    "unresolved_conflicts": 0,
+    "validation": "validated",
+    "risk_categories": {
+      "financial": "evidence_available",
+      "business": "unassessed",
+      "market": "evidence_available",
+      "operational": "unassessed",
+      "regulatory": "unassessed"
+    }
+  },
+  "outlook": "Evaluate the findings in the context of the stated objectives and assumptions.",
+  "generation_mode": "model_assisted",
+  "usage": {
+    "agent": "report_generator",
+    "models_used": [
+      "small-model"
+    ],
+    "usage": {
+      "input_tokens": 40,
+      "output_tokens": 30,
+      "total_tokens": 70,
+      "llm_calls": 1
+    },
+    "tool_calls": 0,
+    "latency_ms": 0.0,
+    "status": "complete"
+  }
+}
