@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" role="img" aria-label="FinPilot v2 agent roster" xmlns:c2pa="http://c2pa.org/manifest">
+<title>FinPilot v2 agent roster</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060A18"/><stop offset="1" stop-color="#101B3D"/></linearGradient>
+<linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#F472B6"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+<linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#FB7185"/></linearGradient>
+<linearGradient id="gE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818CF8"/><stop offset="1" stop-color="#C084FC"/></linearGradient>
+<linearGradient id="gF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#34D399"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152046"/><stop offset="1" stop-color="#0D1430"/></linearGradient>
+<radialGradient id="halo1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".30"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo2"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".32"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".45"/></filter>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity=".045"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#7DD3FC"/></marker>
+</defs>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif}
+.t{fill:#F8FAFC;font-weight:700;font-size:17px}
+.t2{fill:#F8FAFC;font-weight:700;font-size:14px}
+.h{fill:#F8FAFC;font-weight:800;font-size:28px}
+.s{fill:#94A3B8;font-size:12.5px}
+.s2{fill:#94A3B8;font-size:11px}
+.w{fill:#E2E8F0;font-size:13px}
+.k{fill:#7DD3FC;font-size:11px;font-weight:700;letter-spacing:.16em}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#CBD5E1;font-size:11.5px}
+.flow{stroke-dasharray:7 7;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
+<rect width="1280" height="900" rx="24" fill="url(#bg)"/>
+<rect width="1280" height="900" rx="24" fill="url(#grid)"/>
+<text x="40" y="38" class="k">THE AGENT ROSTER</text>
+<text x="1240" y="38" class="s" text-anchor="end">nine agents · eight tools · one shared evidence ledger</text>
+<rect x="40" y="66" width="384" height="142" rx="16" fill="url(#card)" stroke="url(#gB)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(56,82)"><rect width="40" height="40" rx="11" fill="url(#gB)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4"/><circle cx="12" cy="18" r=".7" fill="#fff"/></g></g>
+<text x="108" y="108" class="t">Clarifier</text>
+<text x="108" y="126" class="s2">control plane</text>
+<text x="58" y="156" class="s">Turns a vague question into a researchable</text>
+<text x="58" y="173" class="s">request. Asks at most three targeted</text>
+<text x="58" y="190" class="s">questions per round and never repeats one.</text>
+<rect x="448" y="66" width="384" height="142" rx="16" fill="url(#card)" stroke="url(#gC)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(464,82)"><rect width="40" height="40" rx="11" fill="url(#gC)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></g></g>
+<text x="516" y="108" class="t">Briefing</text>
+<text x="516" y="126" class="s2">control plane</text>
+<text x="466" y="156" class="s">Verifies company, ticker and exchange with</text>
+<text x="466" y="173" class="s">tools only, then fixes the shared context</text>
+<text x="466" y="190" class="s">and tasks for all five specialists.</text>
+<rect x="856" y="66" width="384" height="142" rx="16" fill="url(#card)" stroke="url(#gE)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(872,82)"><rect width="40" height="40" rx="11" fill="url(#gE)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="1.8"/><circle cx="19.5" cy="5" r="1.8"/><circle cx="4.5" cy="19" r="1.8"/><circle cx="19.5" cy="19" r="1.8"/><path d="M9.8 10L6 6.3M14.2 10L18 6.3M9.8 14L6 17.7M14.2 14L18 17.7"/></g></g>
+<text x="924" y="108" class="t">Supervisor</text>
+<text x="924" y="126" class="s2">control plane</text>
+<text x="874" y="156" class="s">Plans waves, reviews figures and coverage,</text>
+<text x="874" y="173" class="s">keeps conflicts open and sends targeted</text>
+<text x="874" y="190" class="s">follow-ups inside hard limits.</text>
+<path d="M232,210 V250" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)" class="flow"/>
+<path d="M640,210 V250" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)" class="flow"/>
+<path d="M1048,210 V250" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)" class="flow"/>
+<rect x="40" y="252" width="224" height="392" rx="16" fill="url(#card)" stroke="url(#gA)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(56,268)"><rect width="40" height="40" rx="11" fill="url(#gA)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"/></g></g>
+<text x="108" y="294" class="t">Fundamental</text>
+<text x="56" y="336" class="s">Statements · earnings · growth</text><text x="56" y="352" class="s">· ratios</text>
+<path d="M56,376 H248" stroke="#fff" stroke-opacity=".1"/>
+<text x="56" y="398" class="k">TOOLS</text>
+<rect x="56" y="410" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="152.0" y="426.5" class="m" text-anchor="middle">market_data</text>
+<rect x="56" y="442" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="152.0" y="458.5" class="m" text-anchor="middle">financial_data</text>
+<rect x="56" y="474" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="152.0" y="490.5" class="m" text-anchor="middle">financial_metric</text>
+<path d="M56,584 H248" stroke="#fff" stroke-opacity=".1"/>
+<text x="56" y="606" class="s2">Grounded claims on margins,</text><text x="56" y="620" class="s2">cash flow and leverage</text>
+<rect x="280" y="252" width="224" height="392" rx="16" fill="url(#card)" stroke="url(#gE)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(296,268)"><rect width="40" height="40" rx="11" fill="url(#gE)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></g></g>
+<text x="348" y="294" class="t">Technical</text>
+<text x="296" y="336" class="s">Trend · momentum · volume</text>
+<path d="M296,376 H488" stroke="#fff" stroke-opacity=".1"/>
+<text x="296" y="398" class="k">TOOLS</text>
+<rect x="296" y="410" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="392.0" y="426.5" class="m" text-anchor="middle">market_data</text>
+<rect x="296" y="442" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="392.0" y="458.5" class="m" text-anchor="middle">historical_prices</text>
+<rect x="296" y="474" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="392.0" y="490.5" class="m" text-anchor="middle">technical_indicators</text>
+<rect x="296" y="506" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="392.0" y="522.5" class="m" text-anchor="middle">financial_metric</text>
+<path d="M296,584 H488" stroke="#fff" stroke-opacity=".1"/>
+<text x="296" y="606" class="s2">SMA, EMA, RSI, MACD,</text><text x="296" y="620" class="s2">volatility, levels</text>
+<rect x="520" y="252" width="224" height="392" rx="16" fill="url(#card)" stroke="url(#gC)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(536,268)"><rect width="40" height="40" rx="11" fill="url(#gC)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></g></g>
+<text x="588" y="294" class="t">News</text>
+<text x="536" y="336" class="s">Developments · sentiment ·</text><text x="536" y="352" class="s">catalysts</text>
+<path d="M536,376 H728" stroke="#fff" stroke-opacity=".1"/>
+<text x="536" y="398" class="k">TOOLS</text>
+<rect x="536" y="410" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="632.0" y="426.5" class="m" text-anchor="middle">market_data</text>
+<rect x="536" y="442" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="632.0" y="458.5" class="m" text-anchor="middle">news_search</text>
+<path d="M536,584 H728" stroke="#fff" stroke-opacity=".1"/>
+<text x="536" y="606" class="s2">Dated, de-duplicated, source-</text><text x="536" y="620" class="s2">linked items</text>
+<rect x="760" y="252" width="224" height="392" rx="16" fill="url(#card)" stroke="url(#gD)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(776,268)"><rect width="40" height="40" rx="11" fill="url(#gD)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M5 8h14"/><path d="M5 8l-3 7h6zM19 8l-3 7h6z"/></g></g>
+<text x="828" y="294" class="t">Valuation</text>
+<text x="776" y="336" class="s">Multiples · DCF scenarios</text>
+<path d="M776,376 H968" stroke="#fff" stroke-opacity=".1"/>
+<text x="776" y="398" class="k">TOOLS</text>
+<rect x="776" y="410" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="872.0" y="426.5" class="m" text-anchor="middle">market_data</text>
+<rect x="776" y="442" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="872.0" y="458.5" class="m" text-anchor="middle">financial_data</text>
+<rect x="776" y="474" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="872.0" y="490.5" class="m" text-anchor="middle">financial_metric</text>
+<rect x="776" y="506" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="872.0" y="522.5" class="m" text-anchor="middle">dcf</text>
+<path d="M776,584 H968" stroke="#fff" stroke-opacity=".1"/>
+<text x="776" y="606" class="s2">Explicit, basis-checked</text><text x="776" y="620" class="s2">assumptions</text>
+<rect x="1000" y="252" width="224" height="392" rx="16" fill="url(#card)" stroke="url(#gB)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(1016,268)"><rect width="40" height="40" rx="11" fill="url(#gB)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></g></g>
+<text x="1068" y="294" class="t">Risk</text>
+<text x="1016" y="336" class="s">Financial · operational ·</text><text x="1016" y="352" class="s">market · regulatory</text>
+<path d="M1016,376 H1208" stroke="#fff" stroke-opacity=".1"/>
+<text x="1016" y="398" class="k">TOOLS</text>
+<rect x="1016" y="410" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="1112.0" y="426.5" class="m" text-anchor="middle">market_data</text>
+<rect x="1016" y="442" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="1112.0" y="458.5" class="m" text-anchor="middle">financial_data</text>
+<rect x="1016" y="474" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="1112.0" y="490.5" class="m" text-anchor="middle">historical_prices</text>
+<rect x="1016" y="506" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="1112.0" y="522.5" class="m" text-anchor="middle">news_search</text>
+<rect x="1016" y="538" width="192" height="25" rx="12.5" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".55"/><text x="1112.0" y="554.5" class="m" text-anchor="middle">financial_metric</text>
+<path d="M1016,584 H1208" stroke="#fff" stroke-opacity=".1"/>
+<text x="1016" y="606" class="s2">Severity-rated risks with</text><text x="1016" y="620" class="s2">coverage gaps</text>
+<text x="640" y="664" class="s" text-anchor="middle">independent tool-selecting loops · shared session cache · evidence IDs on every claim</text>
+<path d="M152,646 V700" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)" class="flow"/>
+<path d="M392,646 V700" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)" class="flow"/>
+<path d="M632,646 V700" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)" class="flow"/>
+<path d="M872,646 V700" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)" class="flow"/>
+<path d="M1112,646 V700" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ah)" class="flow"/>
+<rect x="40" y="702" width="1200" height="170" rx="16" fill="url(#card)" stroke="url(#gA)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(60,720)"><rect width="40" height="40" rx="11" fill="url(#gA)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g></g>
+<text x="112" y="746" class="t">Report generator</text>
+<text x="112" y="764" class="s2">aggregation → synthesis → validation</text>
+<rect x="60" y="790" width="176" height="62" rx="12" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".5"/>
+<text x="148" y="816" class="t2" text-anchor="middle">Aggregate</text>
+<text x="148" y="836" class="s2" text-anchor="middle">evidence registry</text>
+<path d="M238,821 h12" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
+<rect x="252" y="790" width="176" height="62" rx="12" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".5"/>
+<text x="340" y="816" class="t2" text-anchor="middle">Select</text>
+<text x="340" y="836" class="s2" text-anchor="middle">model picks highlights</text>
+<path d="M430,821 h12" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
+<rect x="444" y="790" width="176" height="62" rx="12" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".5"/>
+<text x="532" y="816" class="t2" text-anchor="middle">Render</text>
+<text x="532" y="836" class="s2" text-anchor="middle">Python builds tables</text>
+<path d="M622,821 h12" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
+<rect x="636" y="790" width="176" height="62" rx="12" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".5"/>
+<text x="724" y="816" class="t2" text-anchor="middle">Validate</text>
+<text x="724" y="836" class="s2" text-anchor="middle">ids · units · periods</text>
+<path d="M814,821 h12" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
+<rect x="828" y="790" width="176" height="62" rx="12" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".5"/>
+<text x="916" y="816" class="t2" text-anchor="middle">Correct</text>
+<text x="916" y="836" class="s2" text-anchor="middle">one repair round</text>
+<path d="M1006,821 h12" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
+<rect x="1020" y="790" width="176" height="62" rx="12" fill="#FFFFFF" fill-opacity=".05" stroke="#7DD3FC" stroke-opacity=".5"/>
+<text x="1108" y="816" class="t2" text-anchor="middle">Fallback</text>
+<text x="1108" y="836" class="s2" text-anchor="middle">deterministic report</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphMWYyODk3YS1jMjU2LTRiN2EtYTM3OS0xNTRiMTBiNzgyNWYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKnHcjZ8Bo4XMqvExt/cSBEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplMWMyZjU1OC1mMGQ4LTRhZDAtYjcyNS1jZDhmZDQ2NjFjZjZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoZOvxo9qpO3vp6gXCGX3lpQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg5PmM3NPicuQY1R2DKNuq7PmxRIGgNmMshY/9+fmBuZKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHwEC9CLYCLUIAtkQM1ZleQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJzKjaQXddrZJUkkdIkKRvvJeMwKYop8qEI4M6UTvJrnZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUVOZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmExZjI4OTdhLWMyNTYtNGI3YS1hMzc5LTE1NGIxMGI3ODI1Zi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJhZmY2N2MyLWJjN2UtNGYyNi1iMTBmLTMxZTYwODRiOGZiM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDk+Yzc0+Jy5BjVHYMo26rs+bFEgaA2YyyFj/35+YG5kqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggAJiKMtVngaadHZfcKA/W+C0R7mvi85ixe+cyA8vmdSiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgggfEFLEUu97aZnAtmTr7g0sROm2UlYeWW26f+lF794Ep0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKQhn1m1Wk4+ykjSYn8rUAFT3+H/D52LjWaAAaEk7FPxrx+MdqhhZqeS714TDUDOVTma79iLIls+/wQPs6rU5C0=</c2pa:manifest></metadata></svg>

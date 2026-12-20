@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="FinPilot v2 evidence and trust layer" xmlns:c2pa="http://c2pa.org/manifest">
+<title>FinPilot v2 evidence and trust layer</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060A18"/><stop offset="1" stop-color="#101B3D"/></linearGradient>
+<linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#F472B6"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+<linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#FB7185"/></linearGradient>
+<linearGradient id="gE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818CF8"/><stop offset="1" stop-color="#C084FC"/></linearGradient>
+<linearGradient id="gF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#34D399"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152046"/><stop offset="1" stop-color="#0D1430"/></linearGradient>
+<radialGradient id="halo1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".30"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo2"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".32"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".45"/></filter>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity=".045"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#7DD3FC"/></marker>
+</defs>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif}
+.t{fill:#F8FAFC;font-weight:700;font-size:17px}
+.t2{fill:#F8FAFC;font-weight:700;font-size:14px}
+.h{fill:#F8FAFC;font-weight:800;font-size:28px}
+.s{fill:#94A3B8;font-size:12.5px}
+.s2{fill:#94A3B8;font-size:11px}
+.w{fill:#E2E8F0;font-size:13px}
+.k{fill:#7DD3FC;font-size:11px;font-weight:700;letter-spacing:.16em}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#CBD5E1;font-size:11.5px}
+.flow{stroke-dasharray:7 7;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
+<rect width="1280" height="800" rx="24" fill="url(#bg)"/>
+<rect width="1280" height="800" rx="24" fill="url(#grid)"/>
+<text x="40" y="38" class="k">EVIDENCE-FIRST BY DESIGN</text>
+<text x="1240" y="38" class="s" text-anchor="end">nothing reaches the report without provenance</text>
+<rect x="40" y="66" width="216" height="150" rx="16" fill="url(#card)" stroke="url(#gA)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(56,82)"><rect width="40" height="40" rx="11" fill="url(#gA)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></g></g>
+<text x="108" y="108" class="t2">Tool payload</text>
+<text x="56" y="160" class="w">typed observations</text>
+<text x="56" y="182" class="s">from Yahoo / Finnhub</text>
+<circle cx="240" cy="96" r="9" fill="url(#gA)"/><text x="240" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+<path d="M258,141 H284" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" marker-end="url(#ah)" class="flow"/>
+<rect x="286" y="66" width="216" height="150" rx="16" fill="url(#card)" stroke="url(#gC)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(302,82)"><rect width="40" height="40" rx="11" fill="url(#gC)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></g></g>
+<text x="354" y="108" class="t2">Evidence record</text>
+<text x="302" y="160" class="w">evidence_id · source URL</text>
+<text x="302" y="182" class="s">retrieved_at · units · period</text>
+<circle cx="486" cy="96" r="9" fill="url(#gC)"/><text x="486" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+<path d="M504,141 H530" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" marker-end="url(#ah)" class="flow"/>
+<rect x="532" y="66" width="216" height="150" rx="16" fill="url(#card)" stroke="url(#gE)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(548,82)"><rect width="40" height="40" rx="11" fill="url(#gE)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"/></g></g>
+<text x="600" y="108" class="t2">Specialist claim</text>
+<text x="548" y="160" class="w">cites evidence IDs only</text>
+<text x="548" y="182" class="s">those shown in its prompt</text>
+<circle cx="732" cy="96" r="9" fill="url(#gE)"/><text x="732" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+<path d="M750,141 H776" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" marker-end="url(#ah)" class="flow"/>
+<rect x="778" y="66" width="216" height="150" rx="16" fill="url(#card)" stroke="url(#gD)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(794,82)"><rect width="40" height="40" rx="11" fill="url(#gD)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></g></g>
+<text x="846" y="108" class="t2">Validation gate</text>
+<text x="794" y="160" class="w">IDs · units · periods</text>
+<text x="794" y="182" class="s">values recomputed</text>
+<circle cx="978" cy="96" r="9" fill="url(#gD)"/><text x="978" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+<path d="M996,141 H1022" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" marker-end="url(#ah)" class="flow"/>
+<rect x="1024" y="66" width="216" height="150" rx="16" fill="url(#card)" stroke="url(#gB)" stroke-width="1.5" filter="url(#shadow)"/>
+<g transform="translate(1040,82)"><rect width="40" height="40" rx="11" fill="url(#gB)"/><g transform="translate(8.0,8.0)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g></g>
+<text x="1092" y="108" class="t2">Cited report text</text>
+<text x="1040" y="160" class="w">figures from typed data</text>
+<text x="1040" y="182" class="s">conflicts stay visible</text>
+<circle cx="1224" cy="96" r="9" fill="url(#gB)"/><text x="1224" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">5</text>
+<rect x="40" y="252" width="384" height="380" rx="16" fill="url(#card)" stroke="url(#gA)" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="62" y="288" class="t">Deterministic checks</text>
+<rect x="62" y="298" width="48" height="3" rx="1.5" fill="url(#gA)"/>
+<circle cx="68" cy="326" r="4" fill="url(#gA)"/>
+<text x="84" y="330" class="w">Evidence IDs resolve to real records</text>
+<circle cx="68" cy="370" r="4" fill="url(#gA)"/>
+<text x="84" y="374" class="w">Units, currencies and periods must be</text><text x="84" y="391" class="w">compatible</text>
+<circle cx="68" cy="431" r="4" fill="url(#gA)"/>
+<text x="84" y="435" class="w">Calculator results are recomputed in Python</text>
+<circle cx="68" cy="475" r="4" fill="url(#gA)"/>
+<text x="84" y="479" class="w">DCF scenarios keep one consistent cash-flow</text><text x="84" y="496" class="w">basis</text>
+<circle cx="68" cy="536" r="4" fill="url(#gA)"/>
+<text x="84" y="540" class="w">Same-session close mismatches of 1% or more</text><text x="84" y="557" class="w">are flagged</text>
+<circle cx="68" cy="597" r="4" fill="url(#gA)"/>
+<text x="84" y="601" class="w">Stale quotes are labelled, out-of-range bars</text><text x="84" y="618" class="w">excluded</text>
+<rect x="448" y="252" width="384" height="380" rx="16" fill="url(#card)" stroke="url(#gC)" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="470" y="288" class="t">Fail soft, stay honest</text>
+<rect x="470" y="298" width="48" height="3" rx="1.5" fill="url(#gC)"/>
+<circle cx="476" cy="326" r="4" fill="url(#gC)"/>
+<text x="492" y="330" class="w">Partial failures remain visible as explicit</text><text x="492" y="347" class="w">gaps</text>
+<circle cx="476" cy="387" r="4" fill="url(#gC)"/>
+<text x="492" y="391" class="w">Source conflicts are held open, never</text><text x="492" y="408" class="w">averaged away</text>
+<circle cx="476" cy="448" r="4" fill="url(#gC)"/>
+<text x="492" y="452" class="w">Unverified tickers never pass as complete</text>
+<circle cx="476" cy="492" r="4" fill="url(#gC)"/>
+<text x="492" y="496" class="w">A deterministic report replaces unvalidated</text><text x="492" y="513" class="w">model text</text>
+<circle cx="476" cy="553" r="4" fill="url(#gC)"/>
+<text x="492" y="557" class="w">Execution status and research completeness</text><text x="492" y="574" class="w">are separate</text>
+<circle cx="476" cy="614" r="4" fill="url(#gC)"/>
+<text x="492" y="618" class="w">As-of runs drop statements with no</text><text x="492" y="635" class="w">verifiable publish date</text>
+<rect x="856" y="252" width="384" height="380" rx="16" fill="url(#card)" stroke="url(#gD)" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="878" y="288" class="t">Hardened inputs and limits</text>
+<rect x="878" y="298" width="48" height="3" rx="1.5" fill="url(#gD)"/>
+<circle cx="884" cy="326" r="4" fill="url(#gD)"/>
+<text x="900" y="330" class="w">User, tool and news text is fenced as</text><text x="900" y="347" class="w">untrusted data</text>
+<circle cx="884" cy="387" r="4" fill="url(#gD)"/>
+<text x="900" y="391" class="w">Injection phrases in provider text are</text><text x="900" y="408" class="w">filtered out</text>
+<circle cx="884" cy="448" r="4" fill="url(#gD)"/>
+<text x="900" y="452" class="w">Secrets are redacted from logs and error</text><text x="900" y="469" class="w">messages</text>
+<circle cx="884" cy="509" r="4" fill="url(#gD)"/>
+<text x="900" y="513" class="w">Each agent can run only its own allowlisted</text><text x="900" y="530" class="w">tools</text>
+<circle cx="884" cy="570" r="4" fill="url(#gD)"/>
+<text x="900" y="574" class="w">Repeated identical tool calls are blocked</text>
+<circle cx="884" cy="614" r="4" fill="url(#gD)"/>
+<text x="900" y="618" class="w">Token, tool and time budgets apply per agent</text><text x="900" y="635" class="w">and run</text>
+<rect x="40" y="664" width="1200" height="92" rx="20" fill="url(#gE)" fill-opacity=".18" stroke="url(#gE)" stroke-width="1.4"/>
+<text x="640" y="704" class="h" text-anchor="middle">Tickers, prices, ratios and sources come from tools — never from model memory.</text>
+<text x="640" y="734" class="s" text-anchor="middle">When data is missing, FinPilot says so and keeps the gap in the report instead of filling it in.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphODczNmM2NC1jNDRlLTQ1ODctYmVkNy1kNjU1NTNiNTcyOTEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIYiJ40i457gw2xRLeEis2IAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkNDdhZDQ5NC04NjJhLTRmYzYtOWFjNC1kOTY4Nzk0ZTIwZWZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoTrG2VRdvJ1Q/XI6JrPbctgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgge/97aAjmjctTLq58akG01t7ocZcSaZOu1LZCXaCmlsmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMkVhERivN/8R4GxBIZq4dMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIApYReC1mLXelh7Ka4DodfjdvQk08eQep8m5WPEZ5YcxZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GS6/Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE4NzM2YzY0LWM0NGUtNDU4Ny1iZWQ3LWQ2NTU1M2I1NzI5MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmY5NGMxMzAxLWEyN2QtNDg0Ny04ZGU3LWVjYmFlOGUxOWJjNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB7/3toCOaNy1MurnxqQbTW3uhxlxJpk67UtkJdoKaWyaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggHtjyxicMJYFEiy7r9XnJTmFeFvgVyciOryZCCGfZjayiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggVzpxHRgCBS/xlYzIOu8NwPSBq/RtKPdHlFR3OxHuVu10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJ+Y42BITPIICtG6qz+llnGuoo50sU1IBWU80Et9dykQdz/GNPukdvxi6xJKXJngr5Lze3duMEPfeV+P4gpXOfU=</c2pa:manifest></metadata></svg>
