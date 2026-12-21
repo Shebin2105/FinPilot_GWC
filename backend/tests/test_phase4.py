@@ -519,14 +519,15 @@ def test_specialist_guardrails_grounding_allowlist_injection_and_failures():
     assert node_patch["specialist_outputs"][0].status == "failed"
     assert node_patch["errors"][0].code == "missing_brief"
 
-    # 4. Both models fail -> graceful failed SpecialistOutput
+    # 4. Both models are rate-limited -> retain the verified dated headline
     fail_out, _ = run_news_specialist(
         brief,
         settings=cfg,
         llm_factory=lambda _: _FakeLLM(structured=lambda s, m: RuntimeError("429 rate limit")),
         tools=_mock_tools(),
     )
-    assert fail_out.status == "failed"
+    assert fail_out.status == "partial"
+    assert any(claim.evidence_ids == ["ev-news"] for claim in fail_out.claims)
     assert any(e.code == "rate_limit" for e in fail_out.errors)
 
 

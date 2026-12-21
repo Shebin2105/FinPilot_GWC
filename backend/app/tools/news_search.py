@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from app.core.config import get_settings
 from app.models.evidence import Source
-from app.tools.market_data import Result, fetch, finnhub, now, symbol, timestamp, yf
+from app.tools.market_data import Result, fetch, finnhub, finnhub_symbol, now, symbol, timestamp, yf
 
 
 def news_search(ticker: str, start: date, end: date) -> Result:
@@ -20,7 +20,7 @@ def news_search(ticker: str, start: date, end: date) -> Result:
             result, "Yahoo news", lambda: yf.Ticker(ticker).get_news(count=100)
         )
     }
-    if get_settings().finnhub_api_key.get_secret_value():
+    if finnhub_symbol(ticker) and get_settings().finnhub_api_key.get_secret_value():
         feeds["Finnhub"] = fetch(
             result,
             "Finnhub news",
@@ -38,6 +38,7 @@ def news_search(ticker: str, start: date, end: date) -> Result:
                 headline = (item.get("headline") or item.get("title") or "").strip()
                 url = (
                     (item.get("canonicalUrl") or {}).get("url")
+                    or (item.get("clickThroughUrl") or {}).get("url")
                     or item.get("url")
                     or item.get("link")
                 )

@@ -71,12 +71,18 @@ def financial_data(ticker: str, frequency: Literal["annual", "quarterly"]) -> Re
                 result.missing(f"{end} {key}")
         period = FinancialPeriod(end=end, label=frequency)
         cash_flow = statements.get("cash_flow", {})
+        cash = balance.get("Cash And Cash Equivalents")
+        ebitda = income.get("EBITDA")
+        net_debt = debt - cash if debt is not None and cash is not None and min(debt, cash) >= 0 else None
+        assets, equity = balance.get("Total Assets"), balance.get("Stockholders Equity")
         operands = {
             "Net margin": {"net income": profit, "revenue": revenue},
             "Gross margin": {"gross profit": income.get("Gross Profit"), "revenue": revenue},
             "Operating margin": {"operating income": income.get("Operating Income"), "revenue": revenue},
             "Debt-to-equity": {"debt": debt, "stockholders’ equity": balance.get("Stockholders Equity")},
             "Current ratio": {"current assets": balance.get("Current Assets"), "current liabilities": balance.get("Current Liabilities")},
+            "Net debt": {"total debt": debt, "cash and equivalents": cash},
+            "Net debt / EBITDA": {"net debt": net_debt, "EBITDA": ebitda},
         }
         if derived_debt:
             operands["Total debt"] = {"current debt": balance.get("Current Debt"), "long-term debt": balance.get("Long Term Debt")}
@@ -87,6 +93,8 @@ def financial_data(ticker: str, frequency: Literal["annual", "quarterly"]) -> Re
                     "Net margin": "Net income ÷ revenue", "Gross margin": "Gross profit ÷ revenue",
                     "Operating margin": "Operating income ÷ revenue", "Debt-to-equity": "Total debt ÷ stockholders’ equity",
                     "Current ratio": "Current assets ÷ current liabilities",
+                    "Net debt": "Total debt minus cash and equivalents",
+                    "Net debt / EBITDA": "Net debt ÷ EBITDA",
                     **({"Total debt": "Current debt + long-term debt"} if derived_debt else {}),
                 }.get(metric),
                 operands={key: amount for key, amount in operands.get(metric, {}).items() if amount is not None},
@@ -97,8 +105,13 @@ def financial_data(ticker: str, frequency: Literal["annual", "quarterly"]) -> Re
                 ("Free cash flow", cash_flow.get("Free Cash Flow"), currency),
                 ("Operating income", income.get("Operating Income"), currency),
                 ("Gross profit", income.get("Gross Profit"), currency),
-                ("EBITDA", income.get("EBITDA"), currency),
-                ("Cash and equivalents", balance.get("Cash And Cash Equivalents"), currency),
+                ("EBITDA", ebitda, currency),
+                ("Cash and equivalents", cash, currency),
+                ("Total assets", assets, currency), ("Stockholders equity", equity, currency),
+                ("Total liabilities", balance.get("Total Liabilities Net Minority Interest"), currency),
+                ("Capital expenditure", cash_flow.get("Capital Expenditure"), currency),
+                ("Net debt", net_debt, currency),
+                ("Net debt / EBITDA", optional_ratio(net_debt, ebitda) if ebitda is not None and ebitda > 0 else None, "x"),
                 ("Diluted EPS", income.get("Diluted EPS"), f"{currency}/share" if currency else None),
                 ("Net margin", metrics["net_margin"], "fraction"),
                 ("Gross margin", optional_ratio(income.get("Gross Profit"), revenue), "fraction"),

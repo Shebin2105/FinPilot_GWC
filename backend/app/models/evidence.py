@@ -35,6 +35,15 @@ class Source(BaseModel):
         return self
 
 
+class DailyBar(BaseModel):
+    date: date
+    close: Decimal = Field(gt=0, allow_inf_nan=False)
+    open: Decimal | None = Field(default=None, allow_inf_nan=False)
+    high: Decimal | None = Field(default=None, allow_inf_nan=False)
+    low: Decimal | None = Field(default=None, allow_inf_nan=False)
+    volume: Decimal | None = Field(default=None, ge=0, allow_inf_nan=False)
+
+
 class FinancialObservation(BaseModel):
     """A numeric value supplied by a data tool with its own reporting period."""
 
@@ -60,6 +69,7 @@ class FinancialObservation(BaseModel):
             "Operating margin": ("operating income", "revenue"),
             "Debt-to-equity": ("debt", "stockholders’ equity"),
             "Current ratio": ("current assets", "current liabilities"),
+            "Net debt / EBITDA": ("net debt", "EBITDA"),
         }
         if self.operands and self.metric in ratio_fields:
             numerator, denominator = (self.operands.get(field) for field in ratio_fields[self.metric])
@@ -68,6 +78,12 @@ class FinancialObservation(BaseModel):
             expected = numerator / denominator
             if abs(self.value - expected) > Decimal("1e-12") * max(1, abs(expected)):
                 raise ValueError("Derived ratio disagrees with its input values")
+        if self.metric == "Net debt" and self.operands:
+            if set(self.operands) != {"total debt", "cash and equivalents"}:
+                raise ValueError("Net debt requires debt and cash inputs")
+            expected = self.operands["total debt"] - self.operands["cash and equivalents"]
+            if abs(self.value - expected) > Decimal("1e-12") * max(1, abs(expected)):
+                raise ValueError("Net debt disagrees with its input values")
         return self
 
 
@@ -80,6 +96,7 @@ class Evidence(BaseModel):
     unit: Text | None = None
     assumptions: list[Text] = Field(default_factory=list)
     observations: list[FinancialObservation] = Field(default_factory=list)
+    price_bars: list[DailyBar] = Field(default_factory=list, max_length=400)
 
     def available_by(self, cutoff: date) -> bool:
         return (
@@ -91,4 +108,8 @@ class Evidence(BaseModel):
     def check_unit(self):
         if self.value is not None and self.unit is None:
             raise ValueError("Numeric evidence requires a unit")
+        if self.price_bars:
+            dates = [bar.date for bar in self.price_bars]
+            if dates != sorted(set(dates)) or self.period is None or dates[-1] > self.period.end:
+                raise ValueError("Historical bars require distinct ordered dates within the evidence period")
         return self

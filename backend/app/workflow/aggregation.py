@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from collections.abc import Sequence
+from decimal import Decimal
 import json
 from typing import Literal
 
@@ -13,6 +14,7 @@ from app.models.schemas import (
     Claim, EvidenceConflict, ResearchBrief, ResearchError, Specialist, SpecialistTask,
     UnavailableData, validate_references,
 )
+from app.tools.contracts import financial_metric
 
 
 class FindingGroup(BaseModel):
@@ -50,6 +52,54 @@ class AggregatedResearch(BaseModel):
             if alias in ids or target not in ids:
                 raise ValueError("Invalid evidence alias")
         return self
+
+
+def _annual_earnings_multiple(records: dict[str, Evidence], brief: ResearchBrief,
+                              conflicts: list[EvidenceConflict]) -> Evidence | None:
+    """Preserve a quote-based annual P/E even when valuation synthesis fails."""
+    disputed = {eid for conflict in conflicts for eid in conflict.evidence_ids}
+    observations = [(eid, obs) for eid, item in records.items()
+                    if eid not in disputed and item.available_by(brief.as_of)
+                    for obs in item.observations if obs.period and obs.period.end <= brief.as_of]
+
+    def latest(rows):
+        if not rows:
+            return None
+        end = max(point.period.end for _, point in rows)
+        comparable = [(eid, point) for eid, point in rows if point.period.end == end]
+        return comparable[0] if len({(point.value, point.unit) for _, point in comparable}) == 1 else None
+
+    quote = latest([(eid, point) for eid, point in observations if point.metric == "Quote price"])
+    if not quote:
+        return None
+    price_id, price = quote
+    if price.value <= 0 or (brief.as_of - price.period.end).days > 7:
+        return None
+    if any(point.metric == "Unadjusted closing price" and point.unit == price.unit and
+           (point.period.end > price.period.end or
+            (price.price_basis == "session_close" and point.period.end == price.period.end
+             and point.value > 0 and abs(point.value - price.value) / point.value >= Decimal(".01")))
+           for _, point in observations):
+        return None
+    earnings = latest([(eid, point) for eid, point in observations
+                       if point.metric == "Diluted EPS" and point.period.label == "annual"
+                       and point.unit == f"{price.unit}/share" and point.period.end <= price.period.end])
+    if not earnings:
+        return None
+    eps_id, eps = earnings
+    if eps.value <= 0 or (price.period.end - eps.period.end).days > 550:
+        return None
+    try:
+        result = financial_metric("pe", float(price.value), float(eps.value)).evidence[0]
+    except (ArithmeticError, ValueError):
+        return None
+    return result.model_copy(update={
+        "evidence_id": f"annual-pe:{price_id}:{eps_id}",
+        "period": price.period,
+        "assumptions": [*result.assumptions, f"Observed operand evidence: {price_id}",
+                        f"Observed operand evidence: {eps_id}", f"Numerator source: {price_id} · Quote price",
+                        f"Denominator source: {eps_id} · Diluted EPS for fiscal year ended {eps.period.end}"],
+    })
 
 
 def aggregate_research(
@@ -123,6 +173,16 @@ def aggregate_research(
             evidence_ids=references([item.evidence_id for item in output.evidence]),
             claims=distinct_claims(output.claims),
         ))
+
+    valuation = next((group for group in groups if group.specialist == "valuation"), None)
+    if valuation and not any(evidence[eid].observation == "pe" for eid in valuation.evidence_ids):
+        multiple = _annual_earnings_multiple(evidence, research.brief, [
+            conflict.model_copy(update={"evidence_ids": references(conflict.evidence_ids)})
+            for conflict in research.conflicts
+        ])
+        if multiple:
+            evidence[multiple.evidence_id] = multiple
+            valuation.evidence_ids.append(multiple.evidence_id)
 
     brief_ids = references([*research.brief.evidence_ids, *(item.evidence_id for item in research.brief.evidence)])
     brief = research.brief.model_copy(update={"evidence": [evidence[eid] for eid in brief_ids], "evidence_ids": brief_ids})

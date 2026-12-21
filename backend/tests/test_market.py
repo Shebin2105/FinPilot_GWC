@@ -61,6 +61,7 @@ def test_history_excludes_weekends_and_unfinished_current_session(monkeypatch):
         )
         result = m.historical_prices("ABC", date(2025, 1, 3), date(2025, 1, 7))
         assert [bar["date"] for bar in result.data[0]["bars"]] == [date(2025, 1, 3)]
+        assert all("unconfirmed current" not in item.reason for item in result.unavailable_data)
 
 
 def test_rate_limit_and_candles(monkeypatch):

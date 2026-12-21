@@ -1,0 +1,77 @@
+
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.ticker-row a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:var(--text);font-size:12px}
+.ticker-wrap:focus-within .ticker-track,.ticker-wrap:hover .ticker-track{animation-play-state:paused}
+.market-card,.company-workspace,.library-body{min-width:0}
+.market-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.market-quote{overflow-wrap:anywhere}
+.market-quote small{display:block}
+.matches a{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px;border-radius:5px}
+.matches a:hover,.matches button:hover{background:var(--bg)}
+.market-editorial{margin-top:20px}
+.desk-pagination{margin:9px 0}
+.desk-grid a,.market-editorial a,.company-workspace a,.library-report h2 a{color:var(--text)}
+.company-workspace a.button.primary,.library-head a.button.primary{color:var(--accent-dark)}
+.company-workspace,.research-brief{display:grid;gap:15px}
+.company-banner,.library-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.company-banner h1{font-size:clamp(29px,4vw,47px);letter-spacing:-.05em}
+.company-stats{display:flex;gap:20px 34px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.company-stats>div{min-width:120px;display:grid;gap:3px}
+.company-stats strong{font-size:23px;font-variant-numeric:tabular-nums}
+.company-stats small,.company-stats span,.statement tbody small{font-size:12px;color:var(--muted);display:block}
+.analysis-desk,.library-body:has(.library-preview){display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,1fr);align-items:start;gap:18px}
+.library-filters{display:grid;grid-template-columns:2fr repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px;align-items:end}
+.library-filters button{justify-self:start}
+.library-preview{position:sticky;top:15px;display:grid;gap:10px}
+.library-report h2{font-size:21px}
+.favorite[aria-pressed=true],.favorite-filter[aria-pressed=true]{color:var(--gold)}
+.workflow-map{margin-top:28px;padding:24px}
+.graph-step{display:flex;gap:9px;align-items:stretch}
+.graph-node{display:flex;gap:8px;align-items:center;flex:1;min-width:0}
+.graph-node button{border:1px solid var(--line);background:var(--bg);color:var(--text);padding:10px;min-height:64px;border-radius:8px;flex:1;display:grid;justify-items:center;gap:5px;font-size:12px;white-space:normal}
+.graph-node button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.graph-node button svg,.graph-connector,.graph-loop{color:var(--blue)}
+.graph-arrow{flex-shrink:0;color:var(--muted)}
+.graph-connector{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;padding:8px}
+.graph-roles .graph-node{border-top:2px solid var(--blue);padding-top:5px}
+.graph-loop{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:8px 12px;border:1px dashed var(--line);border-radius:5px;background:transparent;text-align:left}
+.graph-detail{display:grid;gap:5px;margin-top:14px;padding:14px;background:var(--bg);border-left:2px solid var(--accent)}
+.graph-detail p{margin:0}
+[data-theme=light]{color-scheme:light;--bg:#f1f5f9;--sidebar:#e8eef5;--surface:#fff;--line:#c7d4e1;--text:#142237;--muted:#425671;--accent:#087356;--accent-dark:#fff;--blue:#215ea8;--gold:#875519;--danger:#a03045}
+[data-theme=light] .positive{color:#087356}
+[data-theme=light] .negative{color:#a03045}
+[data-theme=light] .button.primary{color:var(--accent-dark)}
+[data-theme=light] .sidebar nav a.active{background:#d4eee6;color:#145c4d;border-color:#b7ddd1}
+[data-theme=light] .hero{color:#edf5fb;--muted:#b8ccdf;--accent:#59eaba;--accent-dark:#092820}
+[data-theme=light] .overline{color:#275585}
+[data-theme=light] .hero .hero-label{color:#abd8cb}
+[data-theme=light] .status,[data-theme=light] .citation,[data-theme=light] .chip{background:#eef3f9;color:#234568}
+[data-theme=light] .topbar,[data-theme=light] .dossier-panel,[data-theme=light] .fin-kpi,[data-theme=light] input,[data-theme=light] select,[data-theme=light] textarea{background:var(--surface);color:var(--text)}
+.paper-controls{display:flex;justify-content:flex-end;margin:0 auto 12px;max-width:850px}
+.paper-report{--text:#172638;--muted:#42536a;--surface:#fff;--line:#d2dce5;color:var(--text);background:#fff;border:1px solid #cbd5df;max-width:850px;margin:auto;padding:34px;font-family:"DM Sans",sans-serif;font-variant-numeric:tabular-nums}
+.paper-report>header{padding-bottom:14px;border-bottom:3px solid #216357}
+.paper-report h1{font-size:36px;line-height:1.12;margin:4px 0}
+.paper-report h2{font-size:20px;color:#164b57;margin:18px 0 7px;break-after:avoid}
+.paper-report h3{font-size:13px;margin:9px 0 2px;break-after:avoid}
+.paper-report p,.paper-report li{font-size:12px;line-height:1.5;color:var(--text)}
+.paper-report a{color:#145d79;text-decoration:underline}
+.paper-report table{width:100%;margin:10px 0;border-collapse:collapse;font-size:11px}
+.paper-report table caption{text-align:left;font-weight:700;margin-bottom:3px}
+.paper-report th,.paper-report td{padding:5px 7px;color:var(--text);border-bottom:1px solid #d5dde5;background:transparent}
+.paper-report thead th{background:#eef3f6}
+.paper-report .paper-citations{white-space:normal;font-size:9px}
+.paper-report .paper-citations a{padding-right:3px}
+.paper-report .finance-figure{background:#fff;padding:8px;margin:8px 0;break-inside:avoid}
+.paper-report footer{font-size:11px;color:#485c73;padding:10px 0 0;border-top:1px solid #bdcbd8}
+@media(max-width:1100px){.library-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-desk,.library-body:has(.library-preview){grid-template-columns:1fr}.library-preview{position:static}.graph-step{flex-wrap:wrap}.graph-node{min-width:110px}.graph-arrow{display:none}.workflow-map{padding:15px}.company-banner{align-items:flex-start}}
+@media(max-width:440px){.library-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.paper-report{padding:11px}.paper-report th,.paper-report td{padding:2px;font-size:9px}.graph-node{min-width:95px}}
+@page{size:A4;margin:14mm 13mm 17mm;@bottom-left{content:"FinPilot · Equity research";font:9pt Arial;color:#405269}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:9pt Arial;color:#405269}}
+@media print{
+  html:has(.paper-report),body:has(.paper-report){background:#fff!important;color-scheme:light}
+  .paper-controls,.page:has(.paper-report)>.back{display:none!important}
+  .paper-report{max-width:none;padding:0;border:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .paper-report thead{display:table-header-group}.paper-report tr,.paper-report figure,.paper-report li{break-inside:avoid}
+  .paper-report p{orphans:3;widows:3}.paper-report a[href]::after{content:none!important}
+  .paper-report .dossier-chart{height:145px}.paper-report footer{display:block!important}
+}

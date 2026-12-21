@@ -150,6 +150,44 @@ The caller timeout bounds waiting for Yahoo requests. An already running library
 - The single comprehensive live run on AAPL finished in **49.44 seconds**, using **24,831 provider-reported tokens**, **15 workflow-admitted LLM attempts** and **five tool executions**. The workflow completed with **partial research**. Yahoo/Finnhub data and Groq rate limits affected News and Risk, and Groq limited the report model. The deterministic report passed schema and citation-reference validation with **71 metrics** and six executive findings. The final presentation was rendered from the saved handoff without a second live run. The raw audit retains the original execution and usage.
 - The reviewed deliverables are `phase6-output/aapl-phase6-final-20261220-190902Z.md`, its structured `-report.json` companion and the full execution trace `phase6-output/aapl-phase6-final-20261220-190902Z.json`. `phase6-output/finpilot-sample.md` uses labeled synthetic data, including an enterprise-value DCF scenario.
 
+## Phase 6 report patch — Claude summary integration
+
+- Applied the supplied report patch and added its seven summary tests. Updated integration assertions for the takeaway-first layout and consolidated comparisons. Added a regression test after live feed results included unrelated headlines in the executive summary. The summary now requires a company or ticker mention before highlighting a feed headline.
+- **113 backend tests passed**, and `pip check` found no dependency conflicts.
+- The live AAPL run completed in **37.36 seconds**, using **21,310 provider-reported tokens**, 13 model attempts and five tool calls. Groq limits left research partial and the deterministic fallback produced **71 validated metrics**. Regenerated the final summary from that run's evidence after tightening headline selection.
+- The live report and structured output are `phase6-output/aapl-claude-20261221-165325Z.md` and its JSON companion. The pre-patch report-source backup is `.phase6-rollback-claude-20261221-164927Z.zip`.
+
+## Phase 7 — Frontend and API integration
+
+- FastAPI exposes health plus job creation, status, clarification, events and report retrieval under `/api/v1`. Research runs off the HTTP request thread with bounded in-memory admission, idempotent submissions and live graph events. The report response includes backend-calculated DCF sensitivity when available. Jobs are process-local and expire from the retained history or disappear on restart.
+- The React and Vite workspace includes Home, New Analysis, Research Reports, Report Details, Research Vault and Profile & Settings. It uses the existing browser report storage key to preserve legacy entries. Analysis supports clarification and reconnection to a running job, and the report includes evidence links, charts sourced from saved observations, financial tables, browser PDF export and JSON download. The Vault presents the planned scope. Currency preferences are local and the report displays the source currency.
+- Local development uses `python -m uvicorn app.main:app --host 127.0.0.1 --port 8000` from `backend` and `npm run dev` from `frontend` after dependency installation. Vite proxies `/api` to FastAPI. The API contract is available at `http://127.0.0.1:8000/docs`.
+- Chrome checked the home page at 1440, 1024 and 390 pixels and the report at desktop and mobile widths. It exercised navigation, the live job and report retrieval, browser-local history and PDF printing. The explicit-ticker AAPL browser run produced a **partial**, validated fallback report in **50.77 seconds** with 49 progress events and 71 metrics. Rate limits and malformed model output reduced coverage. Earlier free-text attempts stopped at provider connection errors during briefing.
+- **116 backend tests passed**, including the Phase 7 API tests for idempotency, clarification, progress, report retrieval and scenario sensitivity. Frontend lint, TypeScript checks and the production build passed. `pip check` found no dependency conflicts.
+- Live report artifacts are `phase7-output/aapl-live-report.json` and `phase7-output/aapl-live-report.pdf`. Chart coverage depends on the dated observations available in the research report. Browser Save as PDF uses the operating system print dialog.
+
+## Phase 7 follow-up — Clarification and report readability
+
+- Requests with an obvious missing company pause for a ticker before a provider call. A missing essential company cannot pass through simply because the model omitted a clarification question. Named, focused requests still route to the relevant specialists.
+- The activity panel shows reviewed findings separately from failed attempts. A provider rate limit no longer schedules an immediate supervisor follow-up for that specialist. Provider diagnostics remain available behind a short, readable status message.
+- Reports label trading prices as observed market quotes and explicitly indicate when fair value is unavailable. A sourced annual P/E can be calculated from compatible dated market and financial evidence. Risk now includes net debt and net debt relative to positive EBITDA where the same statement provides the inputs.
+- Calculation inputs use compact amounts with exact values preserved and group behind a single section control. Empty assumptions are hidden, duplicate limitation reasons are grouped, and original source references remain available.
+- **118 backend tests passed**, along with frontend lint and the production build. Chrome verified the updated valuation and risk display on the saved Apple report. This follow-up did not make a new live provider request.
+
+## Phase 7 follow-up — Provider-limited research
+
+- Rate-limited specialists can retain verified statement, price, indicator and company-news observations when interpretation is unavailable. Source support and analysis completeness remain distinct.
+- Supervisor review sees available tool evidence even when the specialist did not cite it. Expected exclusions of unfinished daily closes stay out of the gap list when completed history was returned. The report drops out-of-scope historical field gaps and avoids rejection notices for deterministic observations that already appear as sourced data.
+- The frontend groups research gaps by specialist and keeps data and validation notes in a separate disclosure. **119 backend tests passed**, and frontend lint and build passed. Verification used mocked provider failures and did not consume live provider quota.
+
+## Phase 7 follow-up — Financial research workspace redesign
+
+- The report has a compact company and market snapshot, cited executive findings, financial performance charts, comparative statements, trading indicators, dated developments, valuation, risk, synthesis and an evidence drawer. A saved-report comparison uses compatible measures. The redesigned activity timeline groups actual tool use and separates research coverage from workflow completion.
+- The home dashboard uses cached quotes, completed-session sparklines, ticker search, a browser-local watchlist and dated news. Historical market data and scenario sensitivity use bounded FastAPI endpoints and deterministic calculations. No dependencies or model calls were added for this redesign.
+- New reports can display completed sessions from their saved OHLCV evidence. Earlier reports continue to use their available dated observations. Segment and peer data, historical multiples and intrinsic value depend on the evidence available in each report. The Apple export retains the coverage limitations from its saved research run.
+- **122 backend tests passed**. Frontend lint, TypeScript and the production build passed. `pip check` reported no dependency conflicts. A live Yahoo smoke check returned an Apple quote, a 22-point sparkline and 250 completed sessions. It used no Groq calls.
+- Chrome verified a saved Apple report at 1440, 1024 and 390 pixels, including financial statements, the evidence drawer and PDF export. A synthetic fixture verified market search, switching price charts and the 25-cell sensitivity grid. The nine-page export is `phase7-output/aapl-redesigned-report.pdf`.
+
 ## Next step
 
-Phase 7 covers the API and frontend integration and awaits approval.
+Phase 8 covers durable SQLite job and report persistence and further reliability work. It awaits approval.

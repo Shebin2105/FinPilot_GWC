@@ -118,6 +118,16 @@ class ResearchSession:
             return None
         return lambda model: factory(role, model)
 
+    def progress(self) -> list[ResearchEvent]:
+        """Read completed graph steps and actual calls while the job is running."""
+        return self.progress_state()["events"]
+
+    def progress_state(self) -> ResearchState:
+        state = self._graph.get_state(self._config).values
+        return {**state, "events": sorted(
+            [*state.get("events", []), *self.execution.progress_events()], key=lambda event: event.at,
+        )}
+
     def start(self, request: ResearchRequest, *, research_id: str | None = None) -> ResearchState:
         request = ResearchRequest.model_validate(request)
         if len(request.query) > 4000:

@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from urllib.parse import quote
 from uuid import uuid4
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import httpx
 import yfinance as yf
@@ -16,6 +17,7 @@ from app.models.evidence import Evidence, FinancialObservation, FinancialPeriod,
 from app.models.schemas import ResearchError, UnavailableData
 
 POOL = ThreadPoolExecutor(max_workers=8)
+MARKET_INDICES = {"^GSPC", "^IXIC", "^DJI", "^NSEI", "^BSESN", "^NSEBANK"}
 
 
 def now():
@@ -24,9 +26,21 @@ def now():
 
 def symbol(ticker: str) -> str:
     value = ticker.strip().upper()
-    if not re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,19}", value):
+    if value not in MARKET_INDICES and not re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,19}", value):
         raise ValueError("Invalid equity ticker")
     return value
+
+
+def finnhub_symbol(ticker: str) -> bool:
+    # Yahoo's Indian listing suffixes and index symbols are provider-specific.
+    return ticker not in MARKET_INDICES and not ticker.endswith((".NS", ".BO"))
+
+
+def exchange_date(value: datetime, zone: str | None) -> date:
+    try:
+        return value.astimezone(ZoneInfo(zone)).date() if zone else value.date()
+    except (ValueError, ZoneInfoNotFoundError):
+        return value.date()
 
 
 def number(value):
@@ -147,8 +161,12 @@ def market_data(ticker: str) -> Result:
         "market_cap": number(info.get("marketCap")),
         "currency": info.get("currency"),
         "exchange": info.get("fullExchangeName") or info.get("exchange"),
+        "exchange_timezone": info.get("exchangeTimezoneName"),
+        "market_state": info.get("marketState"),
+        "sector": info.get("sector"),
+        "industry": info.get("industry"),
     }
-    if any(v is not None for v in values.values()):
+    if any(values[k] is not None for k in ("company", "price", "volume", "market_cap", "currency", "exchange")):
         delay = number(info.get("exchangeDataDelayedBy"))
         as_of = timestamp(info.get("regularMarketTime"))
         timing = "unknown"
@@ -179,17 +197,22 @@ def market_data(ticker: str) -> Result:
             observations=[
                 FinancialObservation(
                     metric=metric, value=value, unit=unit,
-                    period=FinancialPeriod(end=as_of.date(), label="quote date"), as_of=as_of,
+                    period=FinancialPeriod(end=exchange_date(as_of, values["exchange_timezone"]), label="quote date"), as_of=as_of,
                     price_basis=("session_close" if session_close else "snapshot") if metric == "Quote price" else None,
                 )
                 for metric, value, unit in (
-                    ("Quote price", price, values["currency"]),
+                    ("Quote price", values["price"], values["currency"]),
                     ("Market capitalization", values["market_cap"], values["currency"]),
+                    ("Enterprise value", number(info.get("enterpriseValue")), values["currency"]),
+                    ("Trailing P/E", number(info.get("trailingPE")), "x"),
+                    ("Trailing P/S", number(info.get("priceToSalesTrailing12Months")), "x"),
+                    ("Price / book", number(info.get("priceToBook")), "x"),
+                    ("EV/EBITDA", number(info.get("enterpriseToEbitda")), "x"),
                 )
                 if as_of and value is not None and value > 0 and unit
             ],
         )
-    if get_settings().finnhub_api_key.get_secret_value() and any(
+    if finnhub_symbol(ticker) and get_settings().finnhub_api_key.get_secret_value() and any(
         v is None for v in values.values()
     ):
         for path in ("stock/profile2", "quote"):
@@ -236,7 +259,7 @@ def market_data(ticker: str) -> Result:
 
 
 def fallback_history(result, ticker, start, end):
-    if not get_settings().finnhub_api_key.get_secret_value():
+    if not finnhub_symbol(ticker) or not get_settings().finnhub_api_key.get_secret_value():
         return
     params = {
         "resolution": "D",
@@ -324,17 +347,20 @@ def historical_prices(ticker: str, start: date, end: date) -> Result:
     disputed = set()
     exchange = metadata.get("exchangeName") or metadata.get("fullExchangeName")
     current = now()
+    zone = metadata.get("exchangeTimezoneName")
+    trading_day = exchange_date(current, zone)
     regular = (metadata.get("currentTradingPeriod") or {}).get("regular") or {}
     regular_open, regular_end = timestamp(regular.get("start")), timestamp(regular.get("end"))
+    unfinished = False
     for index, row in frame.sort_index().iterrows():
         day = index.date()
-        if not start <= day < end or day > current.date() or (weekday_exchange(exchange) and day.weekday() >= 5):
+        if not start <= day < end or day > trading_day or (weekday_exchange(exchange) and day.weekday() >= 5):
             result.missing("Trading dates", "Excluded bars outside the requested range or on an invalid weekday")
             continue
-        if day == current.date() and not (
-            regular_open and regular_end and regular_open.date() == day and regular_end <= current
+        if day == trading_day and not (
+            regular_open and regular_end and exchange_date(regular_open, zone) == day and regular_end <= current
         ):
-            result.missing("Trading dates", "Excluded the in-progress or unconfirmed current daily close")
+            unfinished = True
             continue
         bar = {
             key.lower(): number(row.get(key))
@@ -351,6 +377,8 @@ def historical_prices(ticker: str, start: date, end: date) -> Result:
     bars = [dict(bar, date=day) for day, bar in by_day.items() if day not in disputed]
     if not bars:
         fallback_history(result, ticker, start, end)
+        if unfinished and not result.data:
+            result.missing("Trading dates", "No completed daily close was available in the requested period")
         return result
     selected = [bars[0], bars[-1]] if len(bars) > 1 else bars
     result.record(
@@ -364,6 +392,10 @@ def historical_prices(ticker: str, start: date, end: date) -> Result:
         yahoo(ticker, "history/"),
         f"{ticker} daily OHLCV",
         FinancialPeriod(start=bars[0]["date"], end=bars[-1]["date"]),
+        price_bars=[
+            {**bar, "volume": bar["volume"] if bar["volume"] is not None and bar["volume"] >= 0 else None}
+            for bar in bars[-400:]
+        ] if currency else [],
         observations=[
             FinancialObservation(metric=metric, value=value, unit=unit,
                                  period=FinancialPeriod(end=bar["date"], label="daily"),

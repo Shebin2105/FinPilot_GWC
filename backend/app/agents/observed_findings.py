@@ -1,12 +1,20 @@
 """Render limited, sourced observations when specialist synthesis fails."""
 
 from math import isfinite
+import re
 from typing import Any
 
 from app.models.evidence import Evidence
 from app.models.schemas import Claim, Specialist
 
 STRUCTURED_SUMMARY_GAP = "structured_summary"
+
+
+def mentions_company(headline: str, company: str, ticker: str) -> bool:
+    company = re.sub(r"[,.]?\s+(?:incorporated|inc|corporation|corp|limited|ltd|plc)\.?$", "",
+                     company, flags=re.I).strip()
+    names = [re.escape(value) for value in (company, ticker) if value]
+    return bool(names and re.search(r"(?<!\w)(?:" + "|".join(names) + r")(?!\w)", headline, re.I))
 
 _STATEMENT_PRIORITIES = {
     "fundamental": (("revenue", "Revenue"), ("net_income", "Net income"), ("debt", "Total debt")),
@@ -67,6 +75,7 @@ def _indicator_observation(row: dict[str, Any], item: Evidence) -> str:
 
 def observed_findings(
     specialist: Specialist, batches: list[dict[str, Any]], evidence: dict[str, Evidence],
+    *, company: str = "", ticker: str = "",
 ) -> list[Claim]:
     """Publish direct observations with real evidence IDs and no model interpretation."""
     preferred_tools = {
@@ -96,6 +105,8 @@ def observed_findings(
                     f"Published headline ({published.date()}): {headline}"
                     if published and headline and headline != "[filtered-untrusted-text]" else ""
                 )
+                if company and not mentions_company(headline or "", company, ticker):
+                    continue
             else:
                 statement = _price_observation(row)
             if statement:

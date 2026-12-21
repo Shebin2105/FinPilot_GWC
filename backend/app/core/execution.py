@@ -109,6 +109,10 @@ class WorkflowExecution:
         with self._lock:
             self.events.append(item)
 
+    def progress_events(self) -> list[ResearchEvent]:
+        with self._lock:
+            return list(self.events)
+
     def _invoke(self, operation: Callable[[], T], timeout: float) -> T:
         if self._pool is None or timeout <= 0:
             raise ExecutionLimit("timeout")

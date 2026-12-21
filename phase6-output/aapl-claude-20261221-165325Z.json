@@ -1,0 +1,4584 @@
+{
+  "report_id": "aapl-claude-20261221-165325Z:report",
+  "research_id": "aapl-claude-20261221-165325Z",
+  "brief": {
+    "company": "Apple Inc.",
+    "ticker": "AAPL",
+    "objectives": [
+      "Provide comprehensive research report",
+      "Explain key figures and uncertainties"
+    ],
+    "as_of": "2026-12-21",
+    "context": null,
+    "assumptions": [],
+    "status": "complete",
+    "exchange": "NasdaqGS",
+    "currency": "USD",
+    "investment_horizon": "12 months",
+    "requirements": [],
+    "constraints": [],
+    "specialist_tasks": [
+      {
+        "specialist": "fundamental",
+        "objective": "Analyze financial statements, growth, margins, earnings, and balance-sheet ratios for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "income statement",
+          "balance sheet",
+          "cash flow statement",
+          "key ratios"
+        ],
+        "key_questions": [
+          "How are revenue, margins, and cash flow trending?"
+        ],
+        "priority": "high"
+      },
+      {
+        "specialist": "technical",
+        "objective": "Evaluate price trend, volume, momentum, and moving averages for AAPL over horizon: 12 months.",
+        "required_evidence": [
+          "daily OHLCV history",
+          "SMA/EMA/RSI/MACD indicators"
+        ],
+        "key_questions": [
+          "What is the prevailing trend and momentum profile?"
+        ],
+        "priority": "medium"
+      },
+      {
+        "specialist": "news",
+        "objective": "Gather recent news, catalysts, sentiment, and material announcements for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "recent dated news items with source URLs"
+        ],
+        "key_questions": [
+          "What near-term catalysts or headwinds affect the thesis?"
+        ],
+        "priority": "medium"
+      },
+      {
+        "specialist": "valuation",
+        "objective": "Assess valuation multiples and intrinsic value assumptions for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "market cap",
+          "current quote",
+          "earnings/cash flow multiples",
+          "explicit DCF assumptions"
+        ],
+        "key_questions": [
+          "How does current valuation compare with fundamentals and explicit assumptions?"
+        ],
+        "priority": "high"
+      },
+      {
+        "specialist": "risk",
+        "objective": "Identify financial, operational, market, and regulatory risks for Apple Inc. (AAPL).",
+        "required_evidence": [
+          "leverage and liquidity metrics",
+          "volatility/drawdown",
+          "news risk factors"
+        ],
+        "key_questions": [
+          "What are the principal downside risks and data uncertainties?"
+        ],
+        "priority": "high"
+      }
+    ],
+    "required_evidence": [],
+    "unresolved": [],
+    "candidate_matches": [
+      {
+        "ticker": "AAPL",
+        "company": "Apple Inc.",
+        "exchange": "NasdaqGS",
+        "currency": "USD",
+        "quote_type": null,
+        "source": "Yahoo Finance"
+      }
+    ],
+    "clarification_questions": {},
+    "evidence": [
+      {
+        "evidence_id": "f1bd9c0e4e3e4bbdbc6296a489dca998",
+        "source": {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AAPL/",
+          "reference": null,
+          "retrieved_at": "2026-12-21T16:53:27.937623Z",
+          "published_at": null,
+          "related_urls": {}
+        },
+        "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+        "period": null,
+        "value": null,
+        "unit": null,
+        "assumptions": [],
+        "observations": [
+          {
+            "metric": "Quote price",
+            "value": "339.035",
+            "unit": "USD",
+            "period": {
+              "start": null,
+              "end": "2026-12-21",
+              "label": "quote date"
+            },
+            "method": null,
+            "price_basis": "snapshot",
+            "as_of": "2026-12-21T16:53:25Z",
+            "operands": {}
+          },
+          {
+            "metric": "Market capitalization",
+            "value": "4926918361088",
+            "unit": "USD",
+            "period": {
+              "start": null,
+              "end": "2026-12-21",
+              "label": "quote date"
+            },
+            "method": null,
+            "price_basis": null,
+            "as_of": "2026-12-21T16:53:25Z",
+            "operands": {}
+          }
+        ]
+      }
+    ],
+    "evidence_ids": [
+      "f1bd9c0e4e3e4bbdbc6296a489dca998"
+    ],
+    "errors": []
+  },
+  "generated_at": "2026-12-21T16:54:02.942525Z",
+  "summary": "Research on Apple Inc. as of 2026-12-21 contains usable findings in 5 of 5 requested areas. Open gaps and conflicts limit the conclusions.",
+  "claims": [
+    {
+      "claim_id": "fundamental:1:fundamental-c1",
+      "statement": "Sustained top-line and earnings expansion supports the growth thesis, though the pace of revenue growth is decelerating year over year.",
+      "evidence_ids": [
+        "465749a2665c404b9863a7eec54e70d0",
+        "ead83bf063ff444a9a0007397846b3d6",
+        "830f937955b54d6eb4e13d8ff31f2f4a"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": null,
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "fundamental:1:fundamental-c3",
+      "statement": "Strong and growing cash generation underpins the company's capacity to fund buybacks, dividends, and R&D without external financing.",
+      "evidence_ids": [
+        "465749a2665c404b9863a7eec54e70d0",
+        "ead83bf063ff444a9a0007397846b3d6",
+        "830f937955b54d6eb4e13d8ff31f2f4a"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": null,
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "fundamental:1:fundamental-c5",
+      "statement": "A shrinking net-debt position relative to equity and cash flow indicates a strengthening balance sheet and lower financial risk.",
+      "evidence_ids": [
+        "465749a2665c404b9863a7eec54e70d0",
+        "ead83bf063ff444a9a0007397846b3d6",
+        "830f937955b54d6eb4e13d8ff31f2f4a"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": "Net debt is derived from total debt minus cash; the composition of total debt (maturities, rates) is not provided, so refinancing risk cannot be fully assessed.",
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "news:2:news-c2",
+      "statement": "Signals intensifying AI-assistant competition in the consumer ecosystem, a potential headwind for Apple's services and device differentiation thesis.",
+      "evidence_ids": [
+        "ad3e600b42dc4249bfa0315dfc269f73"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": "No direct Apple-specific impact quantified; competitive effect on Apple's AI strategy is speculative.",
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "news:2:news-c3",
+      "statement": "A bearish AI-capex signal that could weigh on the broader tech/AI complex, indirectly affecting AAPL sentiment if AI spending is seen as overextended.",
+      "evidence_ids": [
+        "11b9fa8c173a42b3a4219b1182cb3172",
+        "90bf8a3525d34a10a001788537a45585"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": null,
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "news:2:news-c4",
+      "statement": "Suggests a growing productivity-software market that could benefit Apple's services segment, but the headline does not isolate Apple's share.",
+      "evidence_ids": [
+        "fccfd7a480c84ffdb34368ab4b3aa259"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": "Apple is not explicitly named in the truncated headline; market-size figures are forecasts, not actuals.",
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "headline:ad3e600b42dc4249bfa0315dfc269f73",
+      "statement": "Amazon opens storefront to AI assistant Instinct in notable strategic shift",
+      "evidence_ids": [
+        "ad3e600b42dc4249bfa0315dfc269f73"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": null,
+      "severity": null,
+      "risk_category": null,
+      "kind": "source_observation"
+    },
+    {
+      "claim_id": "headline:11b9fa8c173a42b3a4219b1182cb3172",
+      "statement": "Dan Niles Dumps Nvidia Stock and Warns of $8.4 Billion in AI Losses",
+      "evidence_ids": [
+        "11b9fa8c173a42b3a4219b1182cb3172"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": null,
+      "severity": null,
+      "risk_category": null,
+      "kind": "source_observation"
+    },
+    {
+      "claim_id": "headline:fccfd7a480c84ffdb34368ab4b3aa259",
+      "statement": "Office Productivity Applications Market Forecast to Grow from $59.7 Billion (2026) to $92.64 Billion by 2030, Profiling Microsoft, Google, Apple & 17 Other Key Players",
+      "evidence_ids": [
+        "fccfd7a480c84ffdb34368ab4b3aa259"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": null,
+      "severity": null,
+      "risk_category": null,
+      "kind": "source_observation"
+    },
+    {
+      "claim_id": "valuation:1:valuation-c1",
+      "statement": "The high P/E reflects market expectations of continued growth and strong profitability.",
+      "evidence_ids": [
+        "f1bd9c0e4e3e4bbdbc6296a489dca998",
+        "465749a2665c404b9863a7eec54e70d0"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": "Future earnings volatility could compress the ratio.",
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "valuation:1:valuation-c2",
+      "statement": "The high EV/EBIT suggests a premium valuation relative to peers.",
+      "evidence_ids": [
+        "f1bd9c0e4e3e4bbdbc6296a489dca998",
+        "465749a2665c404b9863a7eec54e70d0"
+      ],
+      "assumptions": [
+        "Use EBIT as EBITDA proxy"
+      ],
+      "implication": null,
+      "uncertainty": "Depreciation and amortisation are not included, so the true EV/EBITDA may differ.",
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "valuation:1:valuation-c3",
+      "statement": "The valuation is highly sensitive to the chosen discount rate and terminal growth assumption.",
+      "evidence_ids": [
+        "465749a2665c404b9863a7eec54e70d0"
+      ],
+      "assumptions": [
+        "Discount rate 8%",
+        "Terminal growth 2%",
+        "FCFF basis"
+      ],
+      "implication": null,
+      "uncertainty": "Uncertainty in WACC and long‑term growth prospects could materially alter the intrinsic value.",
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "valuation:1:valuation-c4",
+      "statement": "Lower net debt enhances financial flexibility and reduces interest burden.",
+      "evidence_ids": [
+        "ead83bf063ff444a9a0007397846b3d6",
+        "465749a2665c404b9863a7eec54e70d0"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": "Future capital expenditures or dividend policy could offset this improvement.",
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    },
+    {
+      "claim_id": "valuation:1:valuation-c5",
+      "statement": "Lower leverage improves credit metrics and may lower borrowing costs.",
+      "evidence_ids": [
+        "ead83bf063ff444a9a0007397846b3d6",
+        "465749a2665c404b9863a7eec54e70d0"
+      ],
+      "assumptions": [],
+      "implication": null,
+      "uncertainty": "Potential future debt issuances or changes in equity structure could alter the ratio.",
+      "severity": null,
+      "risk_category": null,
+      "kind": "interpretation"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "f1bd9c0e4e3e4bbdbc6296a489dca998",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "reference": null,
+        "retrieved_at": "2026-12-21T16:53:27.937623Z",
+        "published_at": null,
+        "related_urls": {}
+      },
+      "observation": "AAPL quote and profile, cap in currency units, volume in shares",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": [
+        {
+          "metric": "Quote price",
+          "value": "339.035",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-12-21",
+            "label": "quote date"
+          },
+          "method": null,
+          "price_basis": "snapshot",
+          "as_of": "2026-12-21T16:53:25Z",
+          "operands": {}
+        },
+        {
+          "metric": "Market capitalization",
+          "value": "4926918361088",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-12-21",
+            "label": "quote date"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": "2026-12-21T16:53:25Z",
+          "operands": {}
+        }
+      ]
+    },
+    {
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/financials/",
+        "reference": "annual statements to 2026-09-30",
+        "retrieved_at": "2026-12-21T16:53:28.586952Z",
+        "published_at": null,
+        "related_urls": {
+          "Balance sheet": "https://finance.yahoo.com/quote/AAPL/balance-sheet/",
+          "Cash flow": "https://finance.yahoo.com/quote/AAPL/cash-flow/"
+        }
+      },
+      "observation": "AAPL annual financial statements",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": [
+        {
+          "metric": "Revenue",
+          "value": "478834000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Net income",
+          "value": "132175000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Total debt",
+          "value": "80111000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Operating cash flow",
+          "value": "145097000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Free cash flow",
+          "value": "136056000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Operating income",
+          "value": "158063000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Gross profit",
+          "value": "233602000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Cash and equivalents",
+          "value": "36305000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Diluted EPS",
+          "value": "8.98",
+          "unit": "USD/share",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Net margin",
+          "value": "0.27603511864236874",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": "Net income ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "net income": "132175000000.0",
+            "revenue": "478834000000.0"
+          }
+        },
+        {
+          "metric": "Gross margin",
+          "value": "0.48785591666423017",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": "Gross profit ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "gross profit": "233602000000.0",
+            "revenue": "478834000000.0"
+          }
+        },
+        {
+          "metric": "Operating margin",
+          "value": "0.3300997840587761",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": "Operating income ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "operating income": "158063000000.0",
+            "revenue": "478834000000.0"
+          }
+        },
+        {
+          "metric": "Debt-to-equity",
+          "value": "0.7146833432952995",
+          "unit": "x",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": "Total debt ÷ stockholders’ equity",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "debt": "80111000000.0",
+            "stockholders’ equity": "112093000000.0"
+          }
+        },
+        {
+          "metric": "Current ratio",
+          "value": "1.0231998352117235",
+          "unit": "x",
+          "period": {
+            "start": null,
+            "end": "2026-09-30",
+            "label": "annual"
+          },
+          "method": "Current assets ÷ current liabilities",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "current assets": "173857000000.0",
+            "current liabilities": "169915000000.0"
+          }
+        }
+      ]
+    },
+    {
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/financials/",
+        "reference": "annual statements to 2025-09-30",
+        "retrieved_at": "2026-12-21T16:53:28.586952Z",
+        "published_at": null,
+        "related_urls": {
+          "Balance sheet": "https://finance.yahoo.com/quote/AAPL/balance-sheet/",
+          "Cash flow": "https://finance.yahoo.com/quote/AAPL/cash-flow/"
+        }
+      },
+      "observation": "AAPL annual financial statements",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": [
+        {
+          "metric": "Revenue",
+          "value": "416161000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Net income",
+          "value": "112010000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Total debt",
+          "value": "98657000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Operating cash flow",
+          "value": "111482000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Free cash flow",
+          "value": "98767000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Operating income",
+          "value": "133050000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Gross profit",
+          "value": "195201000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Cash and equivalents",
+          "value": "35934000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Diluted EPS",
+          "value": "7.46",
+          "unit": "USD/share",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Net margin",
+          "value": "0.2691506412181824",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": "Net income ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "net income": "112010000000.0",
+            "revenue": "416161000000.0"
+          }
+        },
+        {
+          "metric": "Gross margin",
+          "value": "0.4690516410716045",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": "Gross profit ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "gross profit": "195201000000.0",
+            "revenue": "416161000000.0"
+          }
+        },
+        {
+          "metric": "Operating margin",
+          "value": "0.31970799762591884",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": "Operating income ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "operating income": "133050000000.0",
+            "revenue": "416161000000.0"
+          }
+        },
+        {
+          "metric": "Debt-to-equity",
+          "value": "1.3380304612588665",
+          "unit": "x",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": "Total debt ÷ stockholders’ equity",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "debt": "98657000000.0",
+            "stockholders’ equity": "73733000000.0"
+          }
+        },
+        {
+          "metric": "Current ratio",
+          "value": "0.8932929222186667",
+          "unit": "x",
+          "period": {
+            "start": null,
+            "end": "2025-09-30",
+            "label": "annual"
+          },
+          "method": "Current assets ÷ current liabilities",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "current assets": "147957000000.0",
+            "current liabilities": "165631000000.0"
+          }
+        }
+      ]
+    },
+    {
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/financials/",
+        "reference": "annual statements to 2024-09-30",
+        "retrieved_at": "2026-12-21T16:53:28.587951Z",
+        "published_at": null,
+        "related_urls": {
+          "Balance sheet": "https://finance.yahoo.com/quote/AAPL/balance-sheet/",
+          "Cash flow": "https://finance.yahoo.com/quote/AAPL/cash-flow/"
+        }
+      },
+      "observation": "AAPL annual financial statements",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": [
+        {
+          "metric": "Revenue",
+          "value": "391035000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Net income",
+          "value": "93736000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Total debt",
+          "value": "106629000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Operating cash flow",
+          "value": "118254000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Free cash flow",
+          "value": "108807000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Operating income",
+          "value": "123216000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Gross profit",
+          "value": "180683000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Cash and equivalents",
+          "value": "29943000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Diluted EPS",
+          "value": "6.08",
+          "unit": "USD/share",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Net margin",
+          "value": "0.23971255769943867",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": "Net income ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "net income": "93736000000.0",
+            "revenue": "391035000000.0"
+          }
+        },
+        {
+          "metric": "Gross margin",
+          "value": "0.4620634981523393",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": "Gross profit ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "gross profit": "180683000000.0",
+            "revenue": "391035000000.0"
+          }
+        },
+        {
+          "metric": "Operating margin",
+          "value": "0.31510222870075566",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": "Operating income ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "operating income": "123216000000.0",
+            "revenue": "391035000000.0"
+          }
+        },
+        {
+          "metric": "Debt-to-equity",
+          "value": "1.872326602282704",
+          "unit": "x",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": "Total debt ÷ stockholders’ equity",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "debt": "106629000000.0",
+            "stockholders’ equity": "56950000000.0"
+          }
+        },
+        {
+          "metric": "Current ratio",
+          "value": "0.8673125765340832",
+          "unit": "x",
+          "period": {
+            "start": null,
+            "end": "2024-09-30",
+            "label": "annual"
+          },
+          "method": "Current assets ÷ current liabilities",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "current assets": "152987000000.0",
+            "current liabilities": "176392000000.0"
+          }
+        }
+      ]
+    },
+    {
+      "evidence_id": "ad3e600b42dc4249bfa0315dfc269f73",
+      "source": {
+        "name": "Investing.com",
+        "url": "https://finance.yahoo.com/technology/ai/articles/amazon-opens-storefront-ai-assistant-161827088.html",
+        "reference": "Yahoo Finance",
+        "retrieved_at": "2026-12-21T16:53:35.821237Z",
+        "published_at": "2026-12-21T16:18:27Z",
+        "related_urls": {}
+      },
+      "observation": "Amazon opens storefront to AI assistant Instinct in notable strategic shift",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": []
+    },
+    {
+      "evidence_id": "11b9fa8c173a42b3a4219b1182cb3172",
+      "source": {
+        "name": "GuruFocus.com",
+        "url": "https://finance.yahoo.com/technology/ai/articles/dan-niles-dumps-nvidia-stock-153806580.html",
+        "reference": "Yahoo Finance",
+        "retrieved_at": "2026-12-21T16:53:35.821237Z",
+        "published_at": "2026-12-21T15:38:06Z",
+        "related_urls": {}
+      },
+      "observation": "Dan Niles Dumps Nvidia Stock and Warns of $8.4 Billion in AI Losses",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": []
+    },
+    {
+      "evidence_id": "90bf8a3525d34a10a001788537a45585",
+      "source": {
+        "name": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=63e43b846df58c6d05e2dc3cf85cd96cf102cbc157b5169f338396b11344b3ef",
+        "reference": "Finnhub",
+        "retrieved_at": "2026-12-21T16:53:35.824909Z",
+        "published_at": "2026-12-21T15:38:06Z",
+        "related_urls": {}
+      },
+      "observation": "Dan Niles Dumps Nvidia Stock and Warns of $8.4 Billion in AI Losses",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": []
+    },
+    {
+      "evidence_id": "fccfd7a480c84ffdb34368ab4b3aa259",
+      "source": {
+        "name": "Yahoo",
+        "url": "https://finnhub.io/api/news?id=2d1ab38736d2f23e575ae1bb46c95aa25cba56aa57ab41c229d18fdf00445272",
+        "reference": "Finnhub",
+        "retrieved_at": "2026-12-21T16:53:35.824909Z",
+        "published_at": "2026-12-21T15:24:00Z",
+        "related_urls": {}
+      },
+      "observation": "Office Productivity Applications Market Forecast to Grow from $59.7 Billion (2026) to $92.64 Billion by 2030, Profiling Microsoft, Google, Apple & 17 Other Key Players",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": []
+    },
+    {
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/financials/",
+        "reference": "annual statements to 2023-09-30",
+        "retrieved_at": "2026-12-21T16:53:28.587951Z",
+        "published_at": null,
+        "related_urls": {
+          "Balance sheet": "https://finance.yahoo.com/quote/AAPL/balance-sheet/",
+          "Cash flow": "https://finance.yahoo.com/quote/AAPL/cash-flow/"
+        }
+      },
+      "observation": "AAPL annual financial statements",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": [
+        {
+          "metric": "Revenue",
+          "value": "383285000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Net income",
+          "value": "96995000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Total debt",
+          "value": "111088000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Operating cash flow",
+          "value": "110543000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Free cash flow",
+          "value": "99584000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Operating income",
+          "value": "114301000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Gross profit",
+          "value": "169148000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Cash and equivalents",
+          "value": "29965000000.0",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Diluted EPS",
+          "value": "6.13",
+          "unit": "USD/share",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Net margin",
+          "value": "0.2530623426432028",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": "Net income ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "net income": "96995000000.0",
+            "revenue": "383285000000.0"
+          }
+        },
+        {
+          "metric": "Gross margin",
+          "value": "0.4413112957720756",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": "Gross profit ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "gross profit": "169148000000.0",
+            "revenue": "383285000000.0"
+          }
+        },
+        {
+          "metric": "Operating margin",
+          "value": "0.2982141226502472",
+          "unit": "fraction",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": "Operating income ÷ revenue",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "operating income": "114301000000.0",
+            "revenue": "383285000000.0"
+          }
+        },
+        {
+          "metric": "Debt-to-equity",
+          "value": "1.7875325845589418",
+          "unit": "x",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": "Total debt ÷ stockholders’ equity",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "debt": "111088000000.0",
+            "stockholders’ equity": "62146000000.0"
+          }
+        },
+        {
+          "metric": "Current ratio",
+          "value": "0.9880116717592975",
+          "unit": "x",
+          "period": {
+            "start": null,
+            "end": "2023-09-30",
+            "label": "annual"
+          },
+          "method": "Current assets ÷ current liabilities",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {
+            "current assets": "143566000000.0",
+            "current liabilities": "145308000000.0"
+          }
+        }
+      ]
+    },
+    {
+      "evidence_id": "be7d4be9008146cdab70558df4dcde84",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/history/",
+        "reference": null,
+        "retrieved_at": "2026-12-21T16:53:32.563201Z",
+        "published_at": null,
+        "related_urls": {}
+      },
+      "observation": "AAPL daily OHLCV",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [],
+      "observations": [
+        {
+          "metric": "Unadjusted closing price",
+          "value": "270.9700012207031",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2025-12-22",
+            "label": "daily"
+          },
+          "method": null,
+          "price_basis": "session_close",
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Daily trading volume",
+          "value": "36571800.0",
+          "unit": "shares",
+          "period": {
+            "start": null,
+            "end": "2025-12-22",
+            "label": "daily"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Unadjusted closing price",
+          "value": "337.760009765625",
+          "unit": "USD",
+          "period": {
+            "start": null,
+            "end": "2026-12-18",
+            "label": "daily"
+          },
+          "method": null,
+          "price_basis": "session_close",
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Daily trading volume",
+          "value": "146100300.0",
+          "unit": "shares",
+          "period": {
+            "start": null,
+            "end": "2026-12-18",
+            "label": "daily"
+          },
+          "method": null,
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        }
+      ]
+    },
+    {
+      "evidence_id": "4f549fd970e741d6ab76f36e1ce068aa",
+      "source": {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/AAPL/history/",
+        "reference": null,
+        "retrieved_at": "2026-12-21T16:53:34.387874Z",
+        "published_at": null,
+        "related_urls": {}
+      },
+      "observation": "AAPL daily technical indicators",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "value": null,
+      "unit": null,
+      "assumptions": [
+        "Unadjusted daily bars, 252 sessions per year, MACD 12/26/9",
+        "Volume change compares consecutive 20-session means. Levels use 20-session extrema.",
+        "Bollinger 20 sessions, 2 population standard deviations. ATR 14 and stochastic 14/3 use the stated smoothing. Price-level fields (bands, ATR) are in the price currency.",
+        "OBV starts at 0 on the first bar of the requested range. Drawdowns are measured from the running peak inside the requested range."
+      ],
+      "observations": [
+        {
+          "metric": "20-session SMA",
+          "value": "344.8979995727539",
+          "unit": "USD",
+          "period": {
+            "start": "2025-12-22",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "method": "20-session SMA calculated from daily unadjusted OHLCV",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "20-session EMA",
+          "value": "341.5501086282895",
+          "unit": "USD",
+          "period": {
+            "start": "2025-12-22",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "method": "20-session EMA calculated from daily unadjusted OHLCV",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "14-session RSI",
+          "value": "45.361365570261036",
+          "unit": "0–100",
+          "period": {
+            "start": "2025-12-22",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "method": "14-session RSI calculated from daily unadjusted OHLCV",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "MACD histogram",
+          "value": "-2.203294836963515",
+          "unit": "USD",
+          "period": {
+            "start": "2025-12-22",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "method": "MACD histogram calculated from daily unadjusted OHLCV",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Recent versus prior 20-session average volume",
+          "value": "0.036769457420163354",
+          "unit": "fraction",
+          "period": {
+            "start": "2025-12-22",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "method": "Recent versus prior 20-session average volume calculated from daily unadjusted OHLCV",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "20-session low",
+          "value": "323.20001220703125",
+          "unit": "USD",
+          "period": {
+            "start": "2025-12-22",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "method": "20-session low calculated from daily unadjusted OHLCV",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "20-session high",
+          "value": "359.5",
+          "unit": "USD",
+          "period": {
+            "start": "2025-12-22",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "method": "20-session high calculated from daily unadjusted OHLCV",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Annualized volatility",
+          "value": "0.23066336301969528",
+          "unit": "fraction",
+          "period": {
+            "start": "2025-12-22",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "method": "Annualized volatility calculated from daily unadjusted OHLCV",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        },
+        {
+          "metric": "Maximum drawdown",
+          "value": "-0.12706223591210086",
+          "unit": "fraction",
+          "period": {
+            "start": "2025-12-22",
+            "end": "2026-12-18",
+            "label": null
+          },
+          "method": "Maximum drawdown calculated from daily unadjusted OHLCV",
+          "price_basis": null,
+          "as_of": null,
+          "operands": {}
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "assumptions": [
+    "The 349-item news search returned only 8 items in the visible payload; the remaining items were not provided for review.",
+    "No Apple-specific press releases, earnings reports, or analyst rating changes appeared in the returned items.",
+    "The 12-month lookback window (2025-12-21 to 2026-12-21) could not be fully assessed due to limited returned data.",
+    "Use EBIT as EBITDA proxy",
+    "Discount rate 8%",
+    "Terminal growth 2%",
+    "FCFF basis"
+  ],
+  "unavailable_data": [
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for Quarterly (interim FY2027) income statement, balance sheet, and cash flow, Segment-level revenue and margin breakdown, Total debt maturity schedule and interest rates"
+    },
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for Trading dates"
+    },
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for Apple-specific dated news items, press releases, and analyst commentary over the past 12 months with source URLs, Analyst commentary or rating changes for AAPL in the past 12 months, Apple press releases or offic"
+    },
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for Trading dates"
+    },
+    {
+      "item": "missing_interim_and_segment_data",
+      "reason": "Quarterly (interim FY2027) income statement, balance sheet, cash flow, segment-level revenue and margin breakdown, and detailed debt maturity schedule with interest rates are not provided."
+    },
+    {
+      "item": "missing_price_history",
+      "reason": "Daily OHLCV price data and derived technical indicators (SMA, EMA, RSI, MACD) for AAPL over the 12‑month horizon are absent, preventing trend and momentum analysis."
+    },
+    {
+      "item": "missing_apple_news",
+      "reason": "Apple‑specific dated news items, press releases, and analyst commentary with source URLs covering the past 12 months are not supplied."
+    },
+    {
+      "item": "missing_risk_metrics",
+      "reason": "Key risk metrics such as volatility, drawdown, liquidity ratios beyond current ratio, and qualitative risk factors (regulatory, operational, market) are not documented."
+    },
+    {
+      "item": "missing_intrinsic_value_assumptions",
+      "reason": "Forward cash‑flow projections, discount rates, and sensitivity analysis needed to substantiate intrinsic value estimates are missing."
+    },
+    {
+      "item": "missing_trading_dates",
+      "reason": "Evidence linking price observations to specific trading dates (e.g., timestamps for the quoted $339.04 price) is not provided."
+    },
+    {
+      "item": "TECH_DATA_MISSING",
+      "reason": "Daily OHLCV price history and derived technical indicators (SMA, EMA, RSI, MACD) for AAPL over the 12‑month horizon are absent."
+    },
+    {
+      "item": "NEWS_CATALYSTS_MISSING",
+      "reason": "Recent dated news items, catalyst events, and sentiment analysis for AAPL covering the past 12 months are not provided."
+    },
+    {
+      "item": "RISK_METRICS_MISSING",
+      "reason": "Key risk metrics including leverage beyond debt‑to‑equity, liquidity stress tests, volatility, drawdown statistics, and regulatory risk factors for AAPL are missing."
+    },
+    {
+      "item": "SEGMENT_REVENUE_BREAKDOWN",
+      "reason": "Segment‑level revenue and margin breakdown (e.g., iPhone, Services, Wearables) for FY2024‑FY2026 is not supplied."
+    },
+    {
+      "item": "DEBT_MATURITY_SCHEDULE",
+      "reason": "Detailed schedule of total debt maturities, interest rates, and covenant information for Apple is not provided."
+    },
+    {
+      "item": "TRADING_DATES_MISSING",
+      "reason": "Verified trading dates for the requested 12‑month price series are missing, preventing alignment of technical analysis."
+    },
+    {
+      "item": "2022-09-30 revenue",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 net_income",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 debt",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 net_margin",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 debt_to_equity",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 current_ratio",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "FY2022 (2022-09-30) revenue, net income, debt, net margin, debt-to-equity, current ratio",
+      "reason": "Provider returned no usable value for the 2022-09-30 annual period"
+    },
+    {
+      "item": "Quarterly (interim FY2027) income statement, balance sheet, and cash flow",
+      "reason": "Only annual data through FY2026 (2026-09-30) is available; no quarterly series provided"
+    },
+    {
+      "item": "Segment-level revenue and margin breakdown",
+      "reason": "Not included in the provided financial_data output"
+    },
+    {
+      "item": "Total debt maturity schedule and interest rates",
+      "reason": "Not included in the provided balance-sheet detail"
+    },
+    {
+      "item": "fundamental:1:fundamental-c1",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "fundamental:1:fundamental-c2",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "fundamental:1:fundamental-c3",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "fundamental:1:fundamental-c4",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "fundamental:1:fundamental-c5",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "Trading dates",
+      "reason": "Excluded the in-progress or unconfirmed current daily close"
+    },
+    {
+      "item": "Apple-specific dated news items, press releases, and analyst commentary over the past 12 months with source URLs",
+      "reason": "The news_search returned 349 total items but only 8 were surfaced in the payload; none of the 8 were Apple-specific. No Apple earnings, product launches, regulatory actions, or analyst rating changes were present in the returned data."
+    },
+    {
+      "item": "Analyst commentary or rating changes for AAPL in the past 12 months",
+      "reason": "No analyst-specific AAPL commentary appeared in the returned news items."
+    },
+    {
+      "item": "Apple press releases or official corporate communications",
+      "reason": "No Apple IR or press-release items were included in the returned evidence."
+    },
+    {
+      "item": "news:2:news-c1",
+      "reason": "News interpretation did not cite a dated development"
+    },
+    {
+      "item": "news:2:news-c2",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "news:2:news-c3",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "news:2:news-c4",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "2022-09-30 revenue",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 net_income",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 debt",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 net_margin",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 debt_to_equity",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 current_ratio",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "valuation:1:valuation-c1",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "valuation:1:valuation-c2",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "valuation:1:valuation-c3",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "valuation:1:valuation-c4",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "valuation:1:valuation-c5",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately"
+    },
+    {
+      "item": "2022-09-30 revenue",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 net_income",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 debt",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 net_margin",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 debt_to_equity",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "2022-09-30 current_ratio",
+      "reason": "Provider returned no usable value"
+    },
+    {
+      "item": "Trading dates",
+      "reason": "Excluded the in-progress or unconfirmed current daily close"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "valuation",
+      "code": "malformed_output",
+      "message": "Model 'openai/gpt-oss-20b' failed: malformed_output",
+      "occurred_at": "2026-12-21T16:53:32.145378Z",
+      "retryable": true
+    },
+    {
+      "stage": "risk",
+      "code": "rate_limit",
+      "message": "Model 'openai/gpt-oss-20b' failed: rate_limit",
+      "occurred_at": "2026-12-21T16:53:36.581057Z",
+      "retryable": true
+    },
+    {
+      "stage": "technical",
+      "code": "rate_limit",
+      "message": "Model 'qwen/qwen3.8-27b' failed: rate_limit",
+      "occurred_at": "2026-12-21T16:53:34.933408Z",
+      "retryable": true
+    },
+    {
+      "stage": "news",
+      "code": "rate_limit",
+      "message": "Model 'qwen/qwen3.8-27b' failed: rate_limit",
+      "occurred_at": "2026-12-21T16:53:43.016727Z",
+      "retryable": true
+    },
+    {
+      "stage": "fundamental",
+      "code": "rate_limit",
+      "message": "Model 'qwen/qwen3.8-27b' failed: rate_limit",
+      "occurred_at": "2026-12-21T16:53:47.782788Z",
+      "retryable": true
+    },
+    {
+      "stage": "technical",
+      "code": "rate_limit",
+      "message": "Model 'qwen/qwen3.8-27b' failed: rate_limit",
+      "occurred_at": "2026-12-21T16:53:58.879429Z",
+      "retryable": true
+    },
+    {
+      "stage": "report_generator",
+      "code": "rate_limit",
+      "message": "Model 'openai/gpt-oss-120b' failed: rate_limit",
+      "occurred_at": "2026-12-21T16:54:02.940441Z",
+      "retryable": true
+    }
+  ],
+  "status": "partial",
+  "executive_highlights": [
+    "fundamental:1:fundamental-c1",
+    "metric:f1bd9c0e4e3e4bbdbc6296a489dca998:1",
+    "news:2:news-c2",
+    "valuation:1:valuation-c1",
+    "metric:465749a2665c404b9863a7eec54e70d0:3"
+  ],
+  "executive_summary": [
+    {
+      "topic": "Overall takeaway",
+      "text": "Sales, profit per unit of sales and operating cash flow all improved over the same period. The closing price moved +24.65% from 270.97 USD on 2025-12-22 to 337.76 USD on 2026-12-18. The available evidence leaves fair value undetermined. The research is incomplete in: fundamental, news, valuation, technical, risk.",
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:1",
+        "metric:465749a2665c404b9863a7eec54e70d0:1",
+        "metric:ead83bf063ff444a9a0007397846b3d6:10",
+        "metric:465749a2665c404b9863a7eec54e70d0:10",
+        "metric:ead83bf063ff444a9a0007397846b3d6:4",
+        "metric:465749a2665c404b9863a7eec54e70d0:4",
+        "metric:be7d4be9008146cdab70558df4dcde84:1",
+        "metric:be7d4be9008146cdab70558df4dcde84:3",
+        "metric:f1bd9c0e4e3e4bbdbc6296a489dca998:2"
+      ]
+    },
+    {
+      "topic": "Business performance",
+      "text": "Revenue rose from 416.16B USD to 478.83B USD, a change of 62.67B USD, 15.06% (annual periods ending 2025-09-30 and 2026-09-30). Net margin widened from 26.92% to 27.60%, a gain of 0.69 percentage points (annual periods ending 2025-09-30 and 2026-09-30). Operating cash flow rose from 111.48B USD to 145.10B USD, a change of 33.62B USD, 30.15% (annual periods ending 2025-09-30 and 2026-09-30). The company sold more, kept a larger share of sales as profit and generated more cash. These figures alone do not show why the changes happened or whether they will last.",
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:1",
+        "metric:465749a2665c404b9863a7eec54e70d0:1",
+        "metric:ead83bf063ff444a9a0007397846b3d6:10",
+        "metric:465749a2665c404b9863a7eec54e70d0:10",
+        "metric:ead83bf063ff444a9a0007397846b3d6:4",
+        "metric:465749a2665c404b9863a7eec54e70d0:4"
+      ]
+    },
+    {
+      "topic": "Price and trading",
+      "text": "The closing price moved +24.65% from 270.97 USD on 2025-12-22 to 337.76 USD on 2026-12-18. Prices are unadjusted, so splits or dividends can distort this comparison. Short-window signals, separate from the price comparison: RSI, which weighs recent gains against losses over 14 sessions, was 45.4 as of 2026-12-18, within the conventional 30–70 band. MACD, which compares faster and slower price averages, was below its signal line as of 2026-12-18. Average volume over the latest 20 sessions was 3.68% higher than over the 20 before as of 2026-12-18; this measures activity, not direction. They describe past trading and are weak guides to future prices.",
+      "references": [
+        "metric:be7d4be9008146cdab70558df4dcde84:1",
+        "metric:be7d4be9008146cdab70558df4dcde84:3",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:3",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:4",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:5"
+      ]
+    },
+    {
+      "topic": "Recent developments",
+      "text": "Reported on 2026-12-21: “Office Productivity Applications Market Forecast to Grow from $59.7 Billion (2026) to $92.64 Billion by 2030, Profiling Microsoft, Google, Apple & 17 Other Key Players”. A headline alone does not establish any effect on revenue, earnings or the share price.",
+      "references": [
+        "headline:fccfd7a480c84ffdb34368ab4b3aa259"
+      ]
+    },
+    {
+      "topic": "Valuation",
+      "text": "Market capitalization, the market price of all the equity, was 4.93T USD as of 2026-12-21. The available evidence leaves fair value undetermined.",
+      "references": [
+        "metric:f1bd9c0e4e3e4bbdbc6296a489dca998:2"
+      ]
+    },
+    {
+      "topic": "Main risks",
+      "text": "Total debt fell from 98.66B USD to 80.11B USD, a change of 18.55B USD, 18.80% (annual periods ending 2025-09-30 and 2026-09-30). Current ratio was 1.02× as of 2026-09-30: near-term assets exceeded near-term liabilities. Maximum drawdown, the largest past peak-to-trough fall, was -12.71% from 2025-12-22 to 2026-12-18. Annualized volatility, a measure of how much the price swung, was 23.07% from 2025-12-22 to 2026-12-18. Not assessed for lack of evidence: business, operational, regulatory risk. This does not mean the risk is low.",
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:3",
+        "metric:465749a2665c404b9863a7eec54e70d0:3",
+        "metric:465749a2665c404b9863a7eec54e70d0:14",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:9",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:8"
+      ]
+    }
+  ],
+  "execution_status": "completed",
+  "sections": [
+    {
+      "specialist": "fundamental",
+      "objective": "Analyze financial statements, growth, margins, earnings, and balance-sheet ratios for Apple Inc. (AAPL).",
+      "status": "partial",
+      "references": [
+        "fundamental:1:fundamental-c1",
+        "fundamental:1:fundamental-c3",
+        "fundamental:1:fundamental-c5",
+        "metric:465749a2665c404b9863a7eec54e70d0:1",
+        "metric:465749a2665c404b9863a7eec54e70d0:2",
+        "metric:465749a2665c404b9863a7eec54e70d0:3",
+        "metric:465749a2665c404b9863a7eec54e70d0:4",
+        "metric:465749a2665c404b9863a7eec54e70d0:5",
+        "metric:465749a2665c404b9863a7eec54e70d0:6",
+        "metric:465749a2665c404b9863a7eec54e70d0:7",
+        "metric:465749a2665c404b9863a7eec54e70d0:8",
+        "metric:465749a2665c404b9863a7eec54e70d0:9",
+        "metric:465749a2665c404b9863a7eec54e70d0:10",
+        "metric:465749a2665c404b9863a7eec54e70d0:11",
+        "metric:465749a2665c404b9863a7eec54e70d0:12",
+        "metric:465749a2665c404b9863a7eec54e70d0:13",
+        "metric:465749a2665c404b9863a7eec54e70d0:14",
+        "metric:ead83bf063ff444a9a0007397846b3d6:1",
+        "metric:ead83bf063ff444a9a0007397846b3d6:2",
+        "metric:ead83bf063ff444a9a0007397846b3d6:3",
+        "metric:ead83bf063ff444a9a0007397846b3d6:4",
+        "metric:ead83bf063ff444a9a0007397846b3d6:5",
+        "metric:ead83bf063ff444a9a0007397846b3d6:6",
+        "metric:ead83bf063ff444a9a0007397846b3d6:7",
+        "metric:ead83bf063ff444a9a0007397846b3d6:8",
+        "metric:ead83bf063ff444a9a0007397846b3d6:9",
+        "metric:ead83bf063ff444a9a0007397846b3d6:10",
+        "metric:ead83bf063ff444a9a0007397846b3d6:11",
+        "metric:ead83bf063ff444a9a0007397846b3d6:12",
+        "metric:ead83bf063ff444a9a0007397846b3d6:13",
+        "metric:ead83bf063ff444a9a0007397846b3d6:14",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:1",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:2",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:3",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:4",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:5",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:6",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:7",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:8",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:9",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:10",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:11",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:12",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:13",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:14",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:1",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:2",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:3",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:4",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:5",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:6",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:7",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:8",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:9",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:10",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:11",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:12",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:13",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:14"
+      ]
+    },
+    {
+      "specialist": "technical",
+      "objective": "Evaluate price trend, volume, momentum, and moving averages for AAPL over horizon: 12 months.",
+      "status": "failed",
+      "references": [
+        "metric:f1bd9c0e4e3e4bbdbc6296a489dca998:1",
+        "metric:be7d4be9008146cdab70558df4dcde84:1",
+        "metric:be7d4be9008146cdab70558df4dcde84:2",
+        "metric:be7d4be9008146cdab70558df4dcde84:3",
+        "metric:be7d4be9008146cdab70558df4dcde84:4",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:1",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:2",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:3",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:4",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:5",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:6",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:7",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:8",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:9"
+      ]
+    },
+    {
+      "specialist": "news",
+      "objective": "Gather recent news, catalysts, sentiment, and material announcements for Apple Inc. (AAPL).",
+      "status": "partial",
+      "references": [
+        "news:2:news-c2",
+        "news:2:news-c3",
+        "news:2:news-c4",
+        "headline:ad3e600b42dc4249bfa0315dfc269f73",
+        "headline:11b9fa8c173a42b3a4219b1182cb3172",
+        "headline:fccfd7a480c84ffdb34368ab4b3aa259"
+      ]
+    },
+    {
+      "specialist": "valuation",
+      "objective": "Assess valuation multiples and intrinsic value assumptions for Apple Inc. (AAPL).",
+      "status": "partial",
+      "references": [
+        "valuation:1:valuation-c1",
+        "valuation:1:valuation-c2",
+        "valuation:1:valuation-c3",
+        "valuation:1:valuation-c4",
+        "valuation:1:valuation-c5",
+        "metric:f1bd9c0e4e3e4bbdbc6296a489dca998:1",
+        "metric:f1bd9c0e4e3e4bbdbc6296a489dca998:2",
+        "metric:465749a2665c404b9863a7eec54e70d0:5",
+        "metric:465749a2665c404b9863a7eec54e70d0:9",
+        "metric:ead83bf063ff444a9a0007397846b3d6:5",
+        "metric:ead83bf063ff444a9a0007397846b3d6:9",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:5",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:9",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:5",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:9"
+      ]
+    },
+    {
+      "specialist": "risk",
+      "objective": "Identify financial, operational, market, and regulatory risks for Apple Inc. (AAPL).",
+      "status": "failed",
+      "references": [
+        "metric:465749a2665c404b9863a7eec54e70d0:3",
+        "metric:465749a2665c404b9863a7eec54e70d0:8",
+        "metric:465749a2665c404b9863a7eec54e70d0:13",
+        "metric:465749a2665c404b9863a7eec54e70d0:14",
+        "metric:ead83bf063ff444a9a0007397846b3d6:3",
+        "metric:ead83bf063ff444a9a0007397846b3d6:8",
+        "metric:ead83bf063ff444a9a0007397846b3d6:13",
+        "metric:ead83bf063ff444a9a0007397846b3d6:14",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:3",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:8",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:13",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:14",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:3",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:8",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:13",
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:14",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:8",
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:9"
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "kind": "observed_change",
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:1",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:1"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "metric": "Quote price",
+      "value": "339.035",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-12-21",
+        "label": "quote date"
+      },
+      "method": null,
+      "price_basis": "snapshot",
+      "as_of": "2026-12-21T16:53:25Z",
+      "operands": {},
+      "metric_id": "metric:f1bd9c0e4e3e4bbdbc6296a489dca998:1",
+      "evidence_id": "f1bd9c0e4e3e4bbdbc6296a489dca998",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Market capitalization",
+      "value": "4926918361088",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-12-21",
+        "label": "quote date"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": "2026-12-21T16:53:25Z",
+      "operands": {},
+      "metric_id": "metric:f1bd9c0e4e3e4bbdbc6296a489dca998:2",
+      "evidence_id": "f1bd9c0e4e3e4bbdbc6296a489dca998",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Revenue",
+      "value": "478834000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:1",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Net income",
+      "value": "132175000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:2",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Total debt",
+      "value": "80111000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:3",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating cash flow",
+      "value": "145097000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:4",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Free cash flow",
+      "value": "136056000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:5",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating income",
+      "value": "158063000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:6",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Gross profit",
+      "value": "233602000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:7",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Cash and equivalents",
+      "value": "36305000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:8",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Diluted EPS",
+      "value": "8.98",
+      "unit": "USD/share",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:9",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Net margin",
+      "value": "0.27603511864236874",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": "Net income ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "net income": "132175000000.0",
+        "revenue": "478834000000.0"
+      },
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:10",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Gross margin",
+      "value": "0.48785591666423017",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": "Gross profit ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "gross profit": "233602000000.0",
+        "revenue": "478834000000.0"
+      },
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:11",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating margin",
+      "value": "0.3300997840587761",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": "Operating income ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "operating income": "158063000000.0",
+        "revenue": "478834000000.0"
+      },
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:12",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Debt-to-equity",
+      "value": "0.7146833432952995",
+      "unit": "x",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": "Total debt ÷ stockholders’ equity",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "debt": "80111000000.0",
+        "stockholders’ equity": "112093000000.0"
+      },
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:13",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Current ratio",
+      "value": "1.0231998352117235",
+      "unit": "x",
+      "period": {
+        "start": null,
+        "end": "2026-09-30",
+        "label": "annual"
+      },
+      "method": "Current assets ÷ current liabilities",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "current assets": "173857000000.0",
+        "current liabilities": "169915000000.0"
+      },
+      "metric_id": "metric:465749a2665c404b9863a7eec54e70d0:14",
+      "evidence_id": "465749a2665c404b9863a7eec54e70d0",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Revenue",
+      "value": "416161000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:1",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Net income",
+      "value": "112010000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:2",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Total debt",
+      "value": "98657000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:3",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating cash flow",
+      "value": "111482000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:4",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Free cash flow",
+      "value": "98767000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:5",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating income",
+      "value": "133050000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:6",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Gross profit",
+      "value": "195201000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:7",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Cash and equivalents",
+      "value": "35934000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:8",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Diluted EPS",
+      "value": "7.46",
+      "unit": "USD/share",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:9",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Net margin",
+      "value": "0.2691506412181824",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": "Net income ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "net income": "112010000000.0",
+        "revenue": "416161000000.0"
+      },
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:10",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Gross margin",
+      "value": "0.4690516410716045",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": "Gross profit ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "gross profit": "195201000000.0",
+        "revenue": "416161000000.0"
+      },
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:11",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating margin",
+      "value": "0.31970799762591884",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": "Operating income ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "operating income": "133050000000.0",
+        "revenue": "416161000000.0"
+      },
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:12",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Debt-to-equity",
+      "value": "1.3380304612588665",
+      "unit": "x",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": "Total debt ÷ stockholders’ equity",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "debt": "98657000000.0",
+        "stockholders’ equity": "73733000000.0"
+      },
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:13",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Current ratio",
+      "value": "0.8932929222186667",
+      "unit": "x",
+      "period": {
+        "start": null,
+        "end": "2025-09-30",
+        "label": "annual"
+      },
+      "method": "Current assets ÷ current liabilities",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "current assets": "147957000000.0",
+        "current liabilities": "165631000000.0"
+      },
+      "metric_id": "metric:ead83bf063ff444a9a0007397846b3d6:14",
+      "evidence_id": "ead83bf063ff444a9a0007397846b3d6",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Revenue",
+      "value": "391035000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:1",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Net income",
+      "value": "93736000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:2",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Total debt",
+      "value": "106629000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:3",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating cash flow",
+      "value": "118254000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:4",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Free cash flow",
+      "value": "108807000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:5",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating income",
+      "value": "123216000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:6",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Gross profit",
+      "value": "180683000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:7",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Cash and equivalents",
+      "value": "29943000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:8",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Diluted EPS",
+      "value": "6.08",
+      "unit": "USD/share",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:9",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Net margin",
+      "value": "0.23971255769943867",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": "Net income ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "net income": "93736000000.0",
+        "revenue": "391035000000.0"
+      },
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:10",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Gross margin",
+      "value": "0.4620634981523393",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": "Gross profit ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "gross profit": "180683000000.0",
+        "revenue": "391035000000.0"
+      },
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:11",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating margin",
+      "value": "0.31510222870075566",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": "Operating income ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "operating income": "123216000000.0",
+        "revenue": "391035000000.0"
+      },
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:12",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Debt-to-equity",
+      "value": "1.872326602282704",
+      "unit": "x",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": "Total debt ÷ stockholders’ equity",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "debt": "106629000000.0",
+        "stockholders’ equity": "56950000000.0"
+      },
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:13",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Current ratio",
+      "value": "0.8673125765340832",
+      "unit": "x",
+      "period": {
+        "start": null,
+        "end": "2024-09-30",
+        "label": "annual"
+      },
+      "method": "Current assets ÷ current liabilities",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "current assets": "152987000000.0",
+        "current liabilities": "176392000000.0"
+      },
+      "metric_id": "metric:830f937955b54d6eb4e13d8ff31f2f4a:14",
+      "evidence_id": "830f937955b54d6eb4e13d8ff31f2f4a",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Revenue",
+      "value": "383285000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:1",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Net income",
+      "value": "96995000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:2",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Total debt",
+      "value": "111088000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:3",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating cash flow",
+      "value": "110543000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:4",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Free cash flow",
+      "value": "99584000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:5",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating income",
+      "value": "114301000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:6",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Gross profit",
+      "value": "169148000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:7",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Cash and equivalents",
+      "value": "29965000000.0",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:8",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Diluted EPS",
+      "value": "6.13",
+      "unit": "USD/share",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:9",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Net margin",
+      "value": "0.2530623426432028",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": "Net income ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "net income": "96995000000.0",
+        "revenue": "383285000000.0"
+      },
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:10",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Gross margin",
+      "value": "0.4413112957720756",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": "Gross profit ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "gross profit": "169148000000.0",
+        "revenue": "383285000000.0"
+      },
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:11",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Operating margin",
+      "value": "0.2982141226502472",
+      "unit": "fraction",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": "Operating income ÷ revenue",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "operating income": "114301000000.0",
+        "revenue": "383285000000.0"
+      },
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:12",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Debt-to-equity",
+      "value": "1.7875325845589418",
+      "unit": "x",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": "Total debt ÷ stockholders’ equity",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "debt": "111088000000.0",
+        "stockholders’ equity": "62146000000.0"
+      },
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:13",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Current ratio",
+      "value": "0.9880116717592975",
+      "unit": "x",
+      "period": {
+        "start": null,
+        "end": "2023-09-30",
+        "label": "annual"
+      },
+      "method": "Current assets ÷ current liabilities",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {
+        "current assets": "143566000000.0",
+        "current liabilities": "145308000000.0"
+      },
+      "metric_id": "metric:eb4da35971ee45bbaf3d92f6eae977d3:14",
+      "evidence_id": "eb4da35971ee45bbaf3d92f6eae977d3",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Unadjusted closing price",
+      "value": "270.9700012207031",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2025-12-22",
+        "label": "daily"
+      },
+      "method": null,
+      "price_basis": "session_close",
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:be7d4be9008146cdab70558df4dcde84:1",
+      "evidence_id": "be7d4be9008146cdab70558df4dcde84",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Daily trading volume",
+      "value": "36571800.0",
+      "unit": "shares",
+      "period": {
+        "start": null,
+        "end": "2025-12-22",
+        "label": "daily"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:be7d4be9008146cdab70558df4dcde84:2",
+      "evidence_id": "be7d4be9008146cdab70558df4dcde84",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Unadjusted closing price",
+      "value": "337.760009765625",
+      "unit": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-12-18",
+        "label": "daily"
+      },
+      "method": null,
+      "price_basis": "session_close",
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:be7d4be9008146cdab70558df4dcde84:3",
+      "evidence_id": "be7d4be9008146cdab70558df4dcde84",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Daily trading volume",
+      "value": "146100300.0",
+      "unit": "shares",
+      "period": {
+        "start": null,
+        "end": "2026-12-18",
+        "label": "daily"
+      },
+      "method": null,
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:be7d4be9008146cdab70558df4dcde84:4",
+      "evidence_id": "be7d4be9008146cdab70558df4dcde84",
+      "kind": "observed",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "20-session SMA",
+      "value": "344.8979995727539",
+      "unit": "USD",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "method": "20-session SMA calculated from daily unadjusted OHLCV",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:4f549fd970e741d6ab76f36e1ce068aa:1",
+      "evidence_id": "4f549fd970e741d6ab76f36e1ce068aa",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "20-session EMA",
+      "value": "341.5501086282895",
+      "unit": "USD",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "method": "20-session EMA calculated from daily unadjusted OHLCV",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:4f549fd970e741d6ab76f36e1ce068aa:2",
+      "evidence_id": "4f549fd970e741d6ab76f36e1ce068aa",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "14-session RSI",
+      "value": "45.361365570261036",
+      "unit": "0–100",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "method": "14-session RSI calculated from daily unadjusted OHLCV",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:4f549fd970e741d6ab76f36e1ce068aa:3",
+      "evidence_id": "4f549fd970e741d6ab76f36e1ce068aa",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "MACD histogram",
+      "value": "-2.203294836963515",
+      "unit": "USD",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "method": "MACD histogram calculated from daily unadjusted OHLCV",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:4f549fd970e741d6ab76f36e1ce068aa:4",
+      "evidence_id": "4f549fd970e741d6ab76f36e1ce068aa",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Recent versus prior 20-session average volume",
+      "value": "0.036769457420163354",
+      "unit": "fraction",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "method": "Recent versus prior 20-session average volume calculated from daily unadjusted OHLCV",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:4f549fd970e741d6ab76f36e1ce068aa:5",
+      "evidence_id": "4f549fd970e741d6ab76f36e1ce068aa",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "20-session low",
+      "value": "323.20001220703125",
+      "unit": "USD",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "method": "20-session low calculated from daily unadjusted OHLCV",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:4f549fd970e741d6ab76f36e1ce068aa:6",
+      "evidence_id": "4f549fd970e741d6ab76f36e1ce068aa",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "20-session high",
+      "value": "359.5",
+      "unit": "USD",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "method": "20-session high calculated from daily unadjusted OHLCV",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:4f549fd970e741d6ab76f36e1ce068aa:7",
+      "evidence_id": "4f549fd970e741d6ab76f36e1ce068aa",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Annualized volatility",
+      "value": "0.23066336301969528",
+      "unit": "fraction",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "method": "Annualized volatility calculated from daily unadjusted OHLCV",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:4f549fd970e741d6ab76f36e1ce068aa:8",
+      "evidence_id": "4f549fd970e741d6ab76f36e1ce068aa",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    },
+    {
+      "metric": "Maximum drawdown",
+      "value": "-0.12706223591210086",
+      "unit": "fraction",
+      "period": {
+        "start": "2025-12-22",
+        "end": "2026-12-18",
+        "label": null
+      },
+      "method": "Maximum drawdown calculated from daily unadjusted OHLCV",
+      "price_basis": null,
+      "as_of": null,
+      "operands": {},
+      "metric_id": "metric:4f549fd970e741d6ab76f36e1ce068aa:9",
+      "evidence_id": "4f549fd970e741d6ab76f36e1ce068aa",
+      "kind": "derived",
+      "input_evidence_ids": [],
+      "assumptions": []
+    }
+  ],
+  "limitations": [
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for Quarterly (interim FY2027) income statement, balance sheet, and cash flow, Segment-level revenue and margin breakdown, Total debt maturity schedule and interest rates",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "465749a2665c404b9863a7eec54e70d0",
+        "ead83bf063ff444a9a0007397846b3d6",
+        "830f937955b54d6eb4e13d8ff31f2f4a"
+      ],
+      "rejected_claim": false
+    },
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for Trading dates",
+      "specialist": "technical",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for Apple-specific dated news items, press releases, and analyst commentary over the past 12 months with source URLs, Analyst commentary or rating changes for AAPL in the past 12 months, Apple press releases or offic",
+      "specialist": "news",
+      "evidence_ids": [
+        "f1bd9c0e4e3e4bbdbc6296a489dca998",
+        "ad3e600b42dc4249bfa0315dfc269f73",
+        "11b9fa8c173a42b3a4219b1182cb3172",
+        "90bf8a3525d34a10a001788537a45585",
+        "fccfd7a480c84ffdb34368ab4b3aa259"
+      ],
+      "rejected_claim": false
+    },
+    {
+      "item": "missing_evidence",
+      "reason": "Verify missing evidence for Trading dates",
+      "specialist": "risk",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "missing_interim_and_segment_data",
+      "reason": "Quarterly (interim FY2027) income statement, balance sheet, cash flow, segment-level revenue and margin breakdown, and detailed debt maturity schedule with interest rates are not provided.",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "465749a2665c404b9863a7eec54e70d0",
+        "ead83bf063ff444a9a0007397846b3d6",
+        "830f937955b54d6eb4e13d8ff31f2f4a"
+      ],
+      "rejected_claim": false
+    },
+    {
+      "item": "missing_price_history",
+      "reason": "Daily OHLCV price data and derived technical indicators (SMA, EMA, RSI, MACD) for AAPL over the 12‑month horizon are absent, preventing trend and momentum analysis.",
+      "specialist": "technical",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "missing_apple_news",
+      "reason": "Apple‑specific dated news items, press releases, and analyst commentary with source URLs covering the past 12 months are not supplied.",
+      "specialist": "news",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "missing_risk_metrics",
+      "reason": "Key risk metrics such as volatility, drawdown, liquidity ratios beyond current ratio, and qualitative risk factors (regulatory, operational, market) are not documented.",
+      "specialist": "risk",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "missing_intrinsic_value_assumptions",
+      "reason": "Forward cash‑flow projections, discount rates, and sensitivity analysis needed to substantiate intrinsic value estimates are missing.",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "f1bd9c0e4e3e4bbdbc6296a489dca998"
+      ],
+      "rejected_claim": false
+    },
+    {
+      "item": "missing_trading_dates",
+      "reason": "Evidence linking price observations to specific trading dates (e.g., timestamps for the quoted $339.04 price) is not provided.",
+      "specialist": "technical",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "TECH_DATA_MISSING",
+      "reason": "Daily OHLCV price history and derived technical indicators (SMA, EMA, RSI, MACD) for AAPL over the 12‑month horizon are absent.",
+      "specialist": "technical",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "NEWS_CATALYSTS_MISSING",
+      "reason": "Recent dated news items, catalyst events, and sentiment analysis for AAPL covering the past 12 months are not provided.",
+      "specialist": "news",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "RISK_METRICS_MISSING",
+      "reason": "Key risk metrics including leverage beyond debt‑to‑equity, liquidity stress tests, volatility, drawdown statistics, and regulatory risk factors for AAPL are missing.",
+      "specialist": "risk",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "SEGMENT_REVENUE_BREAKDOWN",
+      "reason": "Segment‑level revenue and margin breakdown (e.g., iPhone, Services, Wearables) for FY2024‑FY2026 is not supplied.",
+      "specialist": "fundamental",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "DEBT_MATURITY_SCHEDULE",
+      "reason": "Detailed schedule of total debt maturities, interest rates, and covenant information for Apple is not provided.",
+      "specialist": "fundamental",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "TRADING_DATES_MISSING",
+      "reason": "Verified trading dates for the requested 12‑month price series are missing, preventing alignment of technical analysis.",
+      "specialist": "technical",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 revenue",
+      "reason": "Provider returned no usable value",
+      "specialist": "fundamental",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 net_income",
+      "reason": "Provider returned no usable value",
+      "specialist": "fundamental",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 debt",
+      "reason": "Provider returned no usable value",
+      "specialist": "fundamental",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 net_margin",
+      "reason": "Provider returned no usable value",
+      "specialist": "fundamental",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 debt_to_equity",
+      "reason": "Provider returned no usable value",
+      "specialist": "fundamental",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 current_ratio",
+      "reason": "Provider returned no usable value",
+      "specialist": "fundamental",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "FY2022 (2022-09-30) revenue, net income, debt, net margin, debt-to-equity, current ratio",
+      "reason": "Provider returned no usable value for the 2022-09-30 annual period",
+      "specialist": "fundamental",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "Quarterly (interim FY2027) income statement, balance sheet, and cash flow",
+      "reason": "Only annual data through FY2026 (2026-09-30) is available; no quarterly series provided",
+      "specialist": "fundamental",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "Segment-level revenue and margin breakdown",
+      "reason": "Not included in the provided financial_data output",
+      "specialist": "fundamental",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "Total debt maturity schedule and interest rates",
+      "reason": "Not included in the provided balance-sheet detail",
+      "specialist": "fundamental",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "fundamental:1:fundamental-c1",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "465749a2665c404b9863a7eec54e70d0",
+        "ead83bf063ff444a9a0007397846b3d6",
+        "830f937955b54d6eb4e13d8ff31f2f4a"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "fundamental:1:fundamental-c2",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "465749a2665c404b9863a7eec54e70d0",
+        "ead83bf063ff444a9a0007397846b3d6",
+        "830f937955b54d6eb4e13d8ff31f2f4a"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "fundamental:1:fundamental-c3",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "465749a2665c404b9863a7eec54e70d0",
+        "ead83bf063ff444a9a0007397846b3d6",
+        "830f937955b54d6eb4e13d8ff31f2f4a"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "fundamental:1:fundamental-c4",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "465749a2665c404b9863a7eec54e70d0",
+        "ead83bf063ff444a9a0007397846b3d6",
+        "830f937955b54d6eb4e13d8ff31f2f4a"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "fundamental:1:fundamental-c5",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "fundamental",
+      "evidence_ids": [
+        "465749a2665c404b9863a7eec54e70d0",
+        "ead83bf063ff444a9a0007397846b3d6",
+        "830f937955b54d6eb4e13d8ff31f2f4a"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "Trading dates",
+      "reason": "Excluded the in-progress or unconfirmed current daily close",
+      "specialist": "technical",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "Apple-specific dated news items, press releases, and analyst commentary over the past 12 months with source URLs",
+      "reason": "The news_search returned 349 total items but only 8 were surfaced in the payload; none of the 8 were Apple-specific. No Apple earnings, product launches, regulatory actions, or analyst rating changes were present in the returned data.",
+      "specialist": "news",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "Analyst commentary or rating changes for AAPL in the past 12 months",
+      "reason": "No analyst-specific AAPL commentary appeared in the returned news items.",
+      "specialist": "news",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "Apple press releases or official corporate communications",
+      "reason": "No Apple IR or press-release items were included in the returned evidence.",
+      "specialist": "news",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "news:2:news-c1",
+      "reason": "News interpretation did not cite a dated development",
+      "specialist": "news",
+      "evidence_ids": [
+        "f1bd9c0e4e3e4bbdbc6296a489dca998"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "news:2:news-c2",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "news",
+      "evidence_ids": [
+        "ad3e600b42dc4249bfa0315dfc269f73"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "news:2:news-c3",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "news",
+      "evidence_ids": [
+        "11b9fa8c173a42b3a4219b1182cb3172",
+        "90bf8a3525d34a10a001788537a45585"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "news:2:news-c4",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "news",
+      "evidence_ids": [
+        "fccfd7a480c84ffdb34368ab4b3aa259"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "2022-09-30 revenue",
+      "reason": "Provider returned no usable value",
+      "specialist": "valuation",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 net_income",
+      "reason": "Provider returned no usable value",
+      "specialist": "valuation",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 debt",
+      "reason": "Provider returned no usable value",
+      "specialist": "valuation",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 net_margin",
+      "reason": "Provider returned no usable value",
+      "specialist": "valuation",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 debt_to_equity",
+      "reason": "Provider returned no usable value",
+      "specialist": "valuation",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 current_ratio",
+      "reason": "Provider returned no usable value",
+      "specialist": "valuation",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "valuation:1:valuation-c1",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "f1bd9c0e4e3e4bbdbc6296a489dca998",
+        "465749a2665c404b9863a7eec54e70d0"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "valuation:1:valuation-c2",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "f1bd9c0e4e3e4bbdbc6296a489dca998",
+        "465749a2665c404b9863a7eec54e70d0"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "valuation:1:valuation-c3",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "465749a2665c404b9863a7eec54e70d0"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "valuation:1:valuation-c4",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "ead83bf063ff444a9a0007397846b3d6",
+        "465749a2665c404b9863a7eec54e70d0"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "valuation:1:valuation-c5",
+      "reason": "Unverified numerical statement omitted. Independently supported figures are shown separately",
+      "specialist": "valuation",
+      "evidence_ids": [
+        "ead83bf063ff444a9a0007397846b3d6",
+        "465749a2665c404b9863a7eec54e70d0"
+      ],
+      "rejected_claim": true
+    },
+    {
+      "item": "2022-09-30 revenue",
+      "reason": "Provider returned no usable value",
+      "specialist": "risk",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 net_income",
+      "reason": "Provider returned no usable value",
+      "specialist": "risk",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 debt",
+      "reason": "Provider returned no usable value",
+      "specialist": "risk",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 net_margin",
+      "reason": "Provider returned no usable value",
+      "specialist": "risk",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 debt_to_equity",
+      "reason": "Provider returned no usable value",
+      "specialist": "risk",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "2022-09-30 current_ratio",
+      "reason": "Provider returned no usable value",
+      "specialist": "risk",
+      "evidence_ids": [],
+      "rejected_claim": false
+    },
+    {
+      "item": "Trading dates",
+      "reason": "Excluded the in-progress or unconfirmed current daily close",
+      "specialist": "risk",
+      "evidence_ids": [],
+      "rejected_claim": false
+    }
+  ],
+  "evidence_aliases": {},
+  "chart_series": [
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:1",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:1",
+      "metric:ead83bf063ff444a9a0007397846b3d6:1",
+      "metric:465749a2665c404b9863a7eec54e70d0:1"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:2",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:2",
+      "metric:ead83bf063ff444a9a0007397846b3d6:2",
+      "metric:465749a2665c404b9863a7eec54e70d0:2"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:3",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:3",
+      "metric:ead83bf063ff444a9a0007397846b3d6:3",
+      "metric:465749a2665c404b9863a7eec54e70d0:3"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:4",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:4",
+      "metric:ead83bf063ff444a9a0007397846b3d6:4",
+      "metric:465749a2665c404b9863a7eec54e70d0:4"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:5",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:5",
+      "metric:ead83bf063ff444a9a0007397846b3d6:5",
+      "metric:465749a2665c404b9863a7eec54e70d0:5"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:6",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:6",
+      "metric:ead83bf063ff444a9a0007397846b3d6:6",
+      "metric:465749a2665c404b9863a7eec54e70d0:6"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:7",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:7",
+      "metric:ead83bf063ff444a9a0007397846b3d6:7",
+      "metric:465749a2665c404b9863a7eec54e70d0:7"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:8",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:8",
+      "metric:ead83bf063ff444a9a0007397846b3d6:8",
+      "metric:465749a2665c404b9863a7eec54e70d0:8"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:9",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:9",
+      "metric:ead83bf063ff444a9a0007397846b3d6:9",
+      "metric:465749a2665c404b9863a7eec54e70d0:9"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:10",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:10",
+      "metric:ead83bf063ff444a9a0007397846b3d6:10",
+      "metric:465749a2665c404b9863a7eec54e70d0:10"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:11",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:11",
+      "metric:ead83bf063ff444a9a0007397846b3d6:11",
+      "metric:465749a2665c404b9863a7eec54e70d0:11"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:12",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:12",
+      "metric:ead83bf063ff444a9a0007397846b3d6:12",
+      "metric:465749a2665c404b9863a7eec54e70d0:12"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:13",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:13",
+      "metric:ead83bf063ff444a9a0007397846b3d6:13",
+      "metric:465749a2665c404b9863a7eec54e70d0:13"
+    ],
+    [
+      "metric:eb4da35971ee45bbaf3d92f6eae977d3:14",
+      "metric:830f937955b54d6eb4e13d8ff31f2f4a:14",
+      "metric:ead83bf063ff444a9a0007397846b3d6:14",
+      "metric:465749a2665c404b9863a7eec54e70d0:14"
+    ],
+    [
+      "metric:be7d4be9008146cdab70558df4dcde84:1",
+      "metric:be7d4be9008146cdab70558df4dcde84:3"
+    ],
+    [
+      "metric:be7d4be9008146cdab70558df4dcde84:2",
+      "metric:be7d4be9008146cdab70558df4dcde84:4"
+    ]
+  ],
+  "comparisons": [
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:1",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:1"
+      ],
+      "difference": "7750000000.0",
+      "percent_change": "2.021994077514121345734897009"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:1",
+        "metric:ead83bf063ff444a9a0007397846b3d6:1"
+      ],
+      "difference": "25126000000.0",
+      "percent_change": "6.425511782832738757400232716"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:1",
+        "metric:465749a2665c404b9863a7eec54e70d0:1"
+      ],
+      "difference": "62673000000.0",
+      "percent_change": "15.05979656911627951682161471"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:2",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:2"
+      ],
+      "difference": "-3259000000.0",
+      "percent_change": "-3.359967008608691169647919996"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:2",
+        "metric:ead83bf063ff444a9a0007397846b3d6:2"
+      ],
+      "difference": "18274000000.0",
+      "percent_change": "19.49517794657335495433984808"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:2",
+        "metric:465749a2665c404b9863a7eec54e70d0:2"
+      ],
+      "difference": "20165000000.0",
+      "percent_change": "18.00285688777787697527006517"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:3",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:3"
+      ],
+      "difference": "-4459000000.0",
+      "percent_change": "-4.013934898458879446924960392"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:3",
+        "metric:ead83bf063ff444a9a0007397846b3d6:3"
+      ],
+      "difference": "-7972000000.0",
+      "percent_change": "-7.476390100254152247512402817"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:3",
+        "metric:465749a2665c404b9863a7eec54e70d0:3"
+      ],
+      "difference": "-18546000000.0",
+      "percent_change": "-18.79846336296461477644769251"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:4",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:4"
+      ],
+      "difference": "7711000000.0",
+      "percent_change": "6.975566069312394271912287526"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:4",
+        "metric:ead83bf063ff444a9a0007397846b3d6:4"
+      ],
+      "difference": "-6772000000.0",
+      "percent_change": "-5.726656180763441405787542070"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:4",
+        "metric:465749a2665c404b9863a7eec54e70d0:4"
+      ],
+      "difference": "33615000000.0",
+      "percent_change": "30.15284978740962666618826358"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:5",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:5"
+      ],
+      "difference": "9223000000.0",
+      "percent_change": "9.261527956298200514138817481"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:5",
+        "metric:ead83bf063ff444a9a0007397846b3d6:5"
+      ],
+      "difference": "-10040000000.0",
+      "percent_change": "-9.227347505215657080886340033"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:5",
+        "metric:465749a2665c404b9863a7eec54e70d0:5"
+      ],
+      "difference": "37289000000.0",
+      "percent_change": "37.75451314710378972733807851"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:6",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:6"
+      ],
+      "difference": "8915000000.0",
+      "percent_change": "7.799581805933456400206472384"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:6",
+        "metric:ead83bf063ff444a9a0007397846b3d6:6"
+      ],
+      "difference": "9834000000.0",
+      "percent_change": "7.981106349824698091156992598"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:6",
+        "metric:465749a2665c404b9863a7eec54e70d0:6"
+      ],
+      "difference": "25013000000.0",
+      "percent_change": "18.79969936114242765877489666"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:7",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:7"
+      ],
+      "difference": "11535000000.0",
+      "percent_change": "6.819471705252205169437415754"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:7",
+        "metric:ead83bf063ff444a9a0007397846b3d6:7"
+      ],
+      "difference": "14518000000.0",
+      "percent_change": "8.035066940442653708428573801"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:7",
+        "metric:465749a2665c404b9863a7eec54e70d0:7"
+      ],
+      "difference": "38401000000.0",
+      "percent_change": "19.67254266115439982377139461"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:8",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:8"
+      ],
+      "difference": "-22000000.0",
+      "percent_change": "-0.07341898882029033872851660270"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:8",
+        "metric:ead83bf063ff444a9a0007397846b3d6:8"
+      ],
+      "difference": "5991000000.0",
+      "percent_change": "20.00801522893497645526500351"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:8",
+        "metric:465749a2665c404b9863a7eec54e70d0:8"
+      ],
+      "difference": "371000000.0",
+      "percent_change": "1.032448377581120943952802360"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:9",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:9"
+      ],
+      "difference": "-0.05",
+      "percent_change": "-0.8156606851549755301794453507"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:9",
+        "metric:ead83bf063ff444a9a0007397846b3d6:9"
+      ],
+      "difference": "1.38",
+      "percent_change": "22.69736842105263157894736842"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:9",
+        "metric:465749a2665c404b9863a7eec54e70d0:9"
+      ],
+      "difference": "1.52",
+      "percent_change": "20.37533512064343163538873995"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:10",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:10"
+      ],
+      "difference": "-0.01334978494376413",
+      "percent_change": "-5.275294934966374914066865585"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:10",
+        "metric:ead83bf063ff444a9a0007397846b3d6:10"
+      ],
+      "difference": "0.02943808351874373",
+      "percent_change": "12.28057628739433560300042246"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:10",
+        "metric:465749a2665c404b9863a7eec54e70d0:10"
+      ],
+      "difference": "0.00688447742418634",
+      "percent_change": "2.557852878606205957721606649"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:11",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:11"
+      ],
+      "difference": "0.0207522023802637",
+      "percent_change": "4.702395469836694744440094159"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:11",
+        "metric:ead83bf063ff444a9a0007397846b3d6:11"
+      ],
+      "difference": "0.0069881429192652",
+      "percent_change": "1.512377183484261114544988578"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:11",
+        "metric:465749a2665c404b9863a7eec54e70d0:11"
+      ],
+      "difference": "0.01880427559262567",
+      "percent_change": "4.008998998418395110609473440"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:12",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:12"
+      ],
+      "difference": "0.01688810605050846",
+      "percent_change": "5.663080574596141067371947396"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:12",
+        "metric:ead83bf063ff444a9a0007397846b3d6:12"
+      ],
+      "difference": "0.00460576892516318",
+      "percent_change": "1.461674499781833726673018798"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:12",
+        "metric:465749a2665c404b9863a7eec54e70d0:12"
+      ],
+      "difference": "0.01039178643285726",
+      "percent_change": "3.250399273719887141441775557"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:13",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:13"
+      ],
+      "difference": "0.0847940177237622",
+      "percent_change": "4.743634798953015463985837710"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:13",
+        "metric:ead83bf063ff444a9a0007397846b3d6:13"
+      ],
+      "difference": "-0.5342961410238375",
+      "percent_change": "-28.53648184950393202564658129"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:13",
+        "metric:465749a2665c404b9863a7eec54e70d0:13"
+      ],
+      "difference": "-0.6233471179635670",
+      "percent_change": "-46.58691532157645571337043606"
+    },
+    {
+      "references": [
+        "metric:eb4da35971ee45bbaf3d92f6eae977d3:14",
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:14"
+      ],
+      "difference": "-0.1206990952252143",
+      "percent_change": "-12.21636329561695621968648201"
+    },
+    {
+      "references": [
+        "metric:830f937955b54d6eb4e13d8ff31f2f4a:14",
+        "metric:ead83bf063ff444a9a0007397846b3d6:14"
+      ],
+      "difference": "0.0259803456845835",
+      "percent_change": "2.995499706507776881525658517"
+    },
+    {
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:14",
+        "metric:465749a2665c404b9863a7eec54e70d0:14"
+      ],
+      "difference": "0.1299069129930568",
+      "percent_change": "14.54247646677953266171928760"
+    },
+    {
+      "references": [
+        "metric:be7d4be9008146cdab70558df4dcde84:1",
+        "metric:be7d4be9008146cdab70558df4dcde84:3"
+      ],
+      "difference": "66.7900085449219",
+      "percent_change": "24.64848811456509631412049960"
+    },
+    {
+      "references": [
+        "metric:be7d4be9008146cdab70558df4dcde84:2",
+        "metric:be7d4be9008146cdab70558df4dcde84:4"
+      ],
+      "difference": "109528500.0",
+      "percent_change": "299.4889505028464554656866766"
+    }
+  ],
+  "analysis": [
+    {
+      "scope": "technical",
+      "references": [
+        "metric:4f549fd970e741d6ab76f36e1ce068aa:4"
+      ],
+      "interpretation": "The MACD line was below its signal line at the end of the measured window. This describes recent momentum and should be read alongside the longer price trend",
+      "uncertainty": "Moving averages lag prices, and the momentum reading can change as new sessions enter the window"
+    },
+    {
+      "scope": "news",
+      "references": [
+        "headline:ad3e600b42dc4249bfa0315dfc269f73"
+      ],
+      "interpretation": "The company feed establishes that this story was published",
+      "uncertainty": "A published headline alone cannot establish a realized effect on revenue, earnings or the share price"
+    },
+    {
+      "scope": "synthesis",
+      "references": [
+        "metric:ead83bf063ff444a9a0007397846b3d6:4",
+        "metric:465749a2665c404b9863a7eec54e70d0:4",
+        "metric:ead83bf063ff444a9a0007397846b3d6:3",
+        "metric:465749a2665c404b9863a7eec54e70d0:3"
+      ],
+      "interpretation": "Operating cash flow rose while total debt fell over the same fiscal comparison. Together these changes could improve the capacity to fund operations internally",
+      "uncertainty": "The comparison does not establish why debt fell or how much cash will remain after future obligations"
+    }
+  ],
+  "coverage": {
+    "requested_objectives": [
+      "Provide comprehensive research report",
+      "Explain key figures and uncertainties"
+    ],
+    "requested_areas": [
+      "fundamental",
+      "technical",
+      "news",
+      "valuation",
+      "risk"
+    ],
+    "covered_areas": [],
+    "incomplete_areas": [
+      "fundamental",
+      "news",
+      "valuation"
+    ],
+    "failed_areas": [
+      "technical",
+      "risk"
+    ],
+    "missing_metrics": [],
+    "rejected_claims": [
+      "fundamental:1:fundamental-c1",
+      "fundamental:1:fundamental-c2",
+      "fundamental:1:fundamental-c3",
+      "fundamental:1:fundamental-c4",
+      "fundamental:1:fundamental-c5",
+      "news:2:news-c1",
+      "news:2:news-c2",
+      "news:2:news-c3",
+      "news:2:news-c4",
+      "valuation:1:valuation-c1",
+      "valuation:1:valuation-c2",
+      "valuation:1:valuation-c3",
+      "valuation:1:valuation-c4",
+      "valuation:1:valuation-c5"
+    ],
+    "unresolved_conflicts": 0,
+    "validation": "validated_fallback",
+    "risk_categories": {
+      "financial": "evidence_available",
+      "business": "unassessed",
+      "market": "evidence_available",
+      "operational": "unassessed",
+      "regulatory": "unassessed"
+    }
+  },
+  "outlook": "The available findings support only a qualified research outlook. Unresolved items may change the assessment.",
+  "generation_mode": "deterministic",
+  "usage": {
+    "agent": "report_generator",
+    "models_used": [
+      "openai/gpt-oss-120b"
+    ],
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "llm_calls": 1
+    },
+    "tool_calls": 0,
+    "latency_ms": 844.0,
+    "status": "partial"
+  }
+}

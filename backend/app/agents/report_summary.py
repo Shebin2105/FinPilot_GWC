@@ -3,7 +3,12 @@
 from decimal import Decimal
 import re
 
-from app.models.schemas import ExecutiveFinding, FinalReport, ReportMetric
+from app.models.schemas import ExecutiveFinding, FinalReport, ReportComparison, ReportMetric
+from app.agents.observed_findings import mentions_company
+
+_TITLES = {"fundamental": "Business performance", "technical": "Price and trading",
+           "news": "Recent developments", "valuation": "Valuation", "risk": "Main risks"}
+_SIGNALS = ("14-session RSI", "MACD histogram", "Recent versus prior 20-session average volume")
 
 
 def format_value(value: Decimal, unit: str) -> str:
@@ -31,143 +36,47 @@ def metric_label(point: ReportMetric) -> str:
     return {"pe": "Price-to-earnings", "ev_multiple": "Enterprise-value multiple"}.get(point.metric, point.metric)
 
 
-def executive_summary(report: FinalReport) -> list[ExecutiveFinding]:
-    """Select one or two meaningful figures per area, with context and traceable references."""
-    metrics = {point.metric_id: point for point in report.metrics}
-    claims = {claim.claim_id: claim for claim in report.claims}
-    out = []
-    checks = [gap for gap in report.limitations if gap.item in {"Price discrepancy", "Stale quote"}]
-    titles = {"fundamental": "Business performance", "technical": "Price and trading",
-              "news": "Recent developments", "valuation": "Valuation", "risk": "Main risks"}
-    latest = {item.scope: item for item in report.analysis}
+def _end(point: ReportMetric) -> str:
+    return point.period.end.isoformat() if point.period else ""
 
-    def add(topic, text, refs=()):
-        out.append(ExecutiveFinding(topic=topic, text=text, references=list(dict.fromkeys(refs))))
 
-    def read_point(point):
-        day = f" as of {point.period.end}" if point.period else ""
-        return f"{point.metric} was {format_value(point.value, point.unit)}{day}"
+def _as_of(point: ReportMetric) -> str:
+    return f" as of {point.period.end}" if point.period else ""
 
-    for section in report.sections:
-        role = section.specialist
-        points = [metrics[ref] for ref in section.references if ref in metrics]
-        by_name = {}
-        for point in sorted(points, key=lambda value: value.period.end.isoformat() if value.period else ""):
-            by_name[point.metric] = point
-        changes = {}
+
+def _latest(points: list[ReportMetric]) -> dict[str, ReportMetric]:
+    return {point.metric: point for point in sorted(points, key=_end)}
+
+
+def _change(report: FinalReport, metrics: dict, name: str):
+    """Latest validated comparison for a measure, preferring annual over quarterly."""
+    for label in ("annual", "quarterly"):
+        found = []
         for delta in report.comparisons:
-            if not set(delta.references) <= set(section.references):
-                continue
-            last = metrics[delta.references[-1]]
-            key = (last.metric, last.period.label)
-            if key not in changes or metrics[changes[key].references[-1]].period.end < last.period.end:
-                changes[key] = delta
-        topic = titles[role]
-        if role == "fundamental":
-            chunks, refs = [], []
-            for name in ("Revenue", "Net margin", "Operating cash flow"):
-                delta = changes.get((name, "annual"))
-                if delta:
-                    first, last = (metrics[ref] for ref in delta.references)
-                    verb = "rose" if delta.difference > 0 else "fell" if delta.difference < 0 else "held steady"
-                    text = f"{name} {verb} to {format_value(last.value, last.unit)}"
-                    if delta.difference and last.unit == "fraction":
-                        text += f", a change of {abs(delta.difference) * 100:.2f} percentage points"
-                    elif delta.difference and delta.percent_change is not None:
-                        text += f", {abs(delta.percent_change):.2f}% {'higher' if delta.difference > 0 else 'lower'}"
-                    chunks.append(f"{text} ({last.period.end} versus {first.period.end}).")
-                    refs.extend(delta.references)
-                elif name in by_name:
-                    chunks.append(read_point(by_name[name]) + ".")
-                    refs.append(by_name[name].metric_id)
-            if chunks:
-                interpretation = latest.get(role)
-                annual = [changes.get((name, "annual")) for name in ("Revenue", "Net margin", "Operating cash flow")]
-                meaning = (
-                    "Sales growth came with wider margins and stronger cash generation."
-                    if all(change and change.difference > 0 for change in annual) else
-                    "The comparison shows how sales translated into profit and cash."
-                )
-                add(topic, " ".join(chunks) + " " + (
-                    interpretation.interpretation.rstrip(".") + "." if interpretation else
-                    meaning
-                ), [*refs, *(interpretation.references if interpretation else [])])
-                continue
-        if role == "technical":
-            change = changes.get(("Unadjusted closing price", "daily"))
-            recent = [by_name.get(name) for name in (
-                "14-session RSI", "MACD histogram", "Recent versus prior 20-session average volume",
-            )]
-            if change:
-                first, last = (metrics[ref] for ref in change.references)
-                move = f" ({change.percent_change:+.2f}% price change)" if change.percent_change is not None else ""
-                lead = (f"The closing price went from {format_value(first.value, first.unit)} on {first.period.end} "
-                        f"to {format_value(last.value, last.unit)} on {last.period.end}{move}.")
-                note, refs = technical_context([point for point in recent if point])
-                add(topic, lead + (" " + note if note else "") + (
-                    " The quote needs reconciliation before use." if checks else ""
-                ), [*change.references, *refs, *(point.metric_id for point in points
-                   if any(point.evidence_id in check.evidence_ids for check in checks))])
-                continue
-        if role == "valuation":
-            scenario = next((point for point in points if point.kind == "scenario"), None)
-            if scenario:
-                add(topic, f"The {scenario.value_basis} scenario is {format_value(scenario.value, scenario.unit)}. "
-                    "It assumes projected cash flows and discount rates. A share-price comparison requires a "
-                    "compatible equity value and an appropriate share count.", [scenario.metric_id])
-                continue
-            multiple = by_name.get("pe") or by_name.get("ev_multiple")
-            if multiple:
-                add(topic, f"The calculated {metric_label(multiple).lower()} is {format_value(multiple.value, multiple.unit)}. "
-                    "The multiple describes what the market assigns to the measured earnings or operating base. "
-                    "A fair-value conclusion needs additional evidence.", [multiple.metric_id])
-                continue
-            anchor = None if checks else by_name.get("Market capitalization") or by_name.get("Quote price")
-            add(topic, (read_point(anchor) + ". " if anchor else "") +
-                "Available evidence leaves fair value undetermined.", [anchor.metric_id] if anchor else [])
-            continue
-        if role == "risk":
-            selected = [by_name[name] for name in ("Total debt", "Current ratio", "Maximum drawdown") if name in by_name]
-            uncovered = [key for key, value in (report.coverage.risk_categories if report.coverage else {}).items()
-                         if value == "unassessed"]
-            if selected:
-                meaning = []
-                if any(point.metric == "Current ratio" for point in selected):
-                    meaning.append("The current ratio compares near-term assets with near-term liabilities.")
-                if any(point.metric == "Total debt" for point in selected):
-                    meaning.append("Debt can limit funding flexibility when borrowing costs rise.")
-                if any(point.metric == "Maximum drawdown" for point in selected):
-                    meaning.append("Drawdown measures a past peak-to-trough loss.")
-                add(topic, ". ".join(read_point(point) for point in selected) + ". "
-                    + " ".join(meaning) +
-                    (f" Evidence is still needed for {', '.join(uncovered)} risks." if uncovered else ""),
-                    [point.metric_id for point in selected])
-                continue
-        interpretation = latest.get(role)
-        headline = next((claims[ref] for ref in section.references if ref in claims and
-                         claims[ref].kind == "source_observation"), None) if role == "news" else None
-        if headline:
-            add(topic, f"The feed reported “{headline.statement.rstrip('.')}”. " +
-                (interpretation.uncertainty.rstrip(".") + "." if interpretation else
-                 "Its effect on financial performance remains uncertain."),
-                [headline.claim_id, *(interpretation.references if interpretation else [])])
-        elif interpretation:
-            add(topic, interpretation.interpretation.rstrip(".") + ". " + interpretation.uncertainty.rstrip(".") + ".",
-                interpretation.references)
-        else:
-            add(topic, "The available evidence is too limited to draw a conclusion.")
+            first, last = (metrics[ref] for ref in delta.references)
+            if last.metric == name and last.period.label == label:
+                found.append((first, last, delta))
+        if found:
+            return max(found, key=lambda row: row[1].period.end)
+    return None
 
-    outlook = latest.get("outlook") or latest.get("synthesis")
-    if outlook:
-        add("Overall assessment", outlook.interpretation.rstrip(".") + ". " + outlook.uncertainty.rstrip(".") + ".",
-            outlook.references)
-    elif checks:
-        add("Overall assessment", "Reconcile the conflicting or stale market quote before relying on it for a valuation comparison.")
-    elif report.status != "complete" and report.coverage:
-        open_areas = [*report.coverage.incomplete_areas, *report.coverage.failed_areas]
-        if open_areas:
-            add("Overall assessment", f"Treat conclusions on {', '.join(open_areas)} as provisional until the outstanding evidence is available.")
-    return out
+
+def _describe(first: ReportMetric, last: ReportMetric, delta: ReportComparison) -> str:
+    name, unit = last.metric, last.unit
+    up, flat = delta.difference > 0, delta.difference == 0
+    margin = unit in {"fraction", "%"}
+    verb = ("was unchanged" if flat else ("widened" if up else "narrowed") if "margin" in name.lower()
+            else "rose" if up else "fell")
+    size = ""
+    if not flat:
+        if margin:
+            points = abs(delta.difference) * (100 if unit == "fraction" else 1)
+            size = f", a {'gain' if up else 'drop'} of {points:,.2f} percentage points"
+        else:
+            percent = f", {abs(delta.percent_change):,.2f}%" if delta.percent_change is not None else ""
+            size = f", a change of {format_value(abs(delta.difference), unit)}{percent}"
+    return (f"{name} {verb} from {format_value(first.value, unit)} to {format_value(last.value, unit)}{size} "
+            f"({last.period.label} periods ending {first.period.end} and {last.period.end}).")
 
 
 def technical_context(points: list[ReportMetric]) -> tuple[str, list[str]]:
@@ -177,14 +86,206 @@ def technical_context(points: list[ReportMetric]) -> tuple[str, list[str]]:
             reading = ("above the conventional 70 threshold" if point.value > 70 else
                        "below the conventional 30 threshold" if point.value < 30 else
                        "within the conventional 30–70 band")
-            notes.append(f"The 14-session RSI was {point.value:.1f}, {reading}, on a momentum scale of 0 to 100.")
+            notes.append(f"RSI, which weighs recent gains against losses over 14 sessions, was "
+                         f"{point.value:.1f}{_as_of(point)}, {reading}.")
         elif point.metric == "MACD histogram":
             relation = "above" if point.value > 0 else "below" if point.value < 0 else "at"
-            notes.append(f"The MACD line was {relation} its signal line. This describes recent momentum within the longer trend.")
-        elif point.metric == "Recent versus prior 20-session average volume":
-            notes.append(f"Average volume over the latest 20 sessions changed {point.value * 100:+.2f}% versus the preceding 20. "
-                         "That shows how trading activity changed across the two windows.")
+            notes.append(f"MACD, which compares faster and slower price averages, was {relation} "
+                         f"its signal line{_as_of(point)}.")
+        elif point.metric == _SIGNALS[2]:
+            way = "higher" if point.value > 0 else "lower" if point.value < 0 else "different"
+            notes.append(f"Average volume over the latest 20 sessions was {abs(point.value) * 100:.2f}% {way} "
+                         f"than over the 20 before{_as_of(point)}; this measures activity, not direction.")
         else:
             continue
         refs.append(point.metric_id)
     return " ".join(notes), refs
+
+
+def _business(report, metrics):
+    rows = {name: row for name in ("Revenue", "Net margin", "Operating cash flow")
+            if (row := _change(report, metrics, name))}
+    text, refs = [], []
+    for first, last, delta in rows.values():
+        text.append(_describe(first, last, delta))
+        refs += delta.references
+    if not rows:
+        for name, point in _latest([p for p in metrics.values() if p.metric in
+                                    {"Revenue", "Net margin", "Operating cash flow"}]).items():
+            text.append(f"{name} was {format_value(point.value, point.unit)}{_as_of(point)}; "
+                        "no comparable earlier period is available.")
+            refs.append(point.metric_id)
+    if not text:
+        return "", [], ""
+    headline = ""
+    windows = {(a.period.label, a.period.end, b.period.end) for a, b, _ in rows.values()}
+    same_money = len({rows[n][1].unit for n in ("Revenue", "Operating cash flow") if n in rows}) <= 1
+    if len(rows) == 3 and len(windows) == 1 and same_money:
+        signs = [rows[n][2].difference for n in ("Revenue", "Net margin", "Operating cash flow")]
+        if all(s > 0 for s in signs):
+            headline = "Sales, profit per unit of sales and operating cash flow all improved over the same period."
+            text.append("The company sold more, kept a larger share of sales as profit and generated more cash.")
+        elif all(s < 0 for s in signs):
+            headline = "Sales, net margin and operating cash flow all weakened over the same period."
+        else:
+            headline = "Sales, net margin and operating cash flow did not all move in the same direction."
+    if rows:
+        text.append("These figures alone do not show why the changes happened or whether they will last.")
+    return " ".join(text), refs, headline or (text[0] if text else "")
+
+
+def _trading(report, metrics):
+    closes = sorted((p for p in metrics.values() if p.metric == "Unadjusted closing price" and p.period), key=_end)
+    text, refs, headline = [], [], ""
+    if closes:
+        last = closes[-1]
+        series = [p for p in closes if (p.unit, p.period.label) == (last.unit, last.period.label)]
+        first = series[0]
+        by_day = {}
+        for point in series:
+            by_day.setdefault(point.period.end, set()).add(point.value)
+        if first.period.end < last.period.end and all(len(v) == 1 for v in by_day.values()) and first.value > 0:
+            move = (last.value - first.value) / first.value * 100
+            headline = (f"The closing price moved {move:+.2f}% from {format_value(first.value, first.unit)} on "
+                        f"{first.period.end} to {format_value(last.value, last.unit)} on {last.period.end}.")
+            text += [headline, "Prices are unadjusted, so splits or dividends can distort this comparison."]
+            refs += [first.metric_id, last.metric_id]
+        else:
+            text.append(f"A price trend cannot be established; the latest close was "
+                        f"{format_value(last.value, last.unit)} on {last.period.end}.")
+            refs.append(last.metric_id)
+    latest = _latest(list(metrics.values()))
+    note, note_refs = technical_context([latest[n] for n in _SIGNALS if n in latest])
+    if note:
+        text += ["Short-window signals, separate from the price comparison:", note,
+                 "They describe past trading and are weak guides to future prices."]
+        refs += note_refs
+    checks = [g for g in report.limitations if g.item in {"Price discrepancy", "Stale quote"}]
+    if checks:
+        flagged = {eid for g in checks for eid in g.evidence_ids}
+        text += [g.reason for g in checks]
+        text.append("The quote needs reconciliation before use.")
+        refs += [p.metric_id for p in metrics.values() if p.evidence_id in flagged]
+    return " ".join(text), refs, headline
+
+
+def _news(report):
+    sources = {e.evidence_id: e.source for e in report.evidence}
+    dated = [(sources[c.evidence_ids[0]].published_at, c) for c in report.claims
+             if c.kind == "source_observation" and sources[c.evidence_ids[0]].published_at
+             and mentions_company(c.statement, report.brief.company, report.brief.ticker)]
+    dated.sort(key=lambda row: row[0], reverse=True)
+    text = [f"Reported on {day.date()}: “{claim.statement.rstrip('.')}”." for day, claim in dated[:2]]
+    if text:
+        text.append("A headline alone does not establish any effect on revenue, earnings or the share price.")
+    return " ".join(text), [claim.claim_id for _, claim in dated[:2]]
+
+
+def _valuation(report, metrics):
+    latest = _latest(list(metrics.values()))
+    text, refs = [], []
+    cap = latest.get("Market capitalization")
+    if cap:
+        text.append(f"Market capitalization, the market price of all the equity, was "
+                    f"{format_value(cap.value, cap.unit)}{_as_of(cap)}.")
+        refs.append(cap.metric_id)
+        if any(g.item in {"Price discrepancy", "Stale quote"} and cap.evidence_id in g.evidence_ids
+               for g in report.limitations):
+            text.append("Its underlying quote is flagged for reconciliation.")
+    for name in ("pe", "ev_multiple"):
+        if point := latest.get(name):
+            text.append(f"{metric_label(point)} was {format_value(point.value, point.unit)}{_as_of(point)}; "
+                        "a multiple on its own does not show whether the shares are cheap or expensive.")
+            refs.append(point.metric_id)
+    meaning = {
+        "enterprise value": "It covers debt and equity, so it cannot be compared with market capitalization "
+                            "or a share price without a supported bridge.",
+        "equity value": "It is a total for all equity, not a per-share value.",
+        "unclassified cash flow value": "Its cash-flow basis is unspecified, so it cannot be compared with market values.",
+    }
+    scenarios = [p for p in metrics.values() if p.kind == "scenario"]
+    for point in scenarios:
+        text.append(f"A DCF (discounted cash flow) scenario gives {format_value(point.value, point.unit)} as "
+                    f"{point.value_basis}. {meaning[point.value_basis]}")
+        refs.append(point.metric_id)
+    headline = ("The DCF result depends on its assumptions and is not an established fair value." if scenarios
+                else "The available evidence leaves fair value undetermined.")
+    if not text:
+        return "", [], headline
+    text.append(headline)
+    return " ".join(text), refs, headline
+
+
+def _risks(report, metrics):
+    latest = _latest(list(metrics.values()))
+    text, refs = [], []
+    if debt := _change(report, metrics, "Total debt"):
+        text.append(_describe(*debt))
+        refs += debt[2].references
+    elif point := latest.get("Total debt"):
+        text.append(f"Total debt was {format_value(point.value, point.unit)}{_as_of(point)}.")
+        refs.append(point.metric_id)
+    for name in ("Current ratio", "Maximum drawdown", "Annualized volatility"):
+        if not (point := latest.get(name)):
+            continue
+        value = format_value(point.value, point.unit)
+        since = f" from {point.period.start} to {point.period.end}" if point.period and point.period.start else _as_of(point)
+        if name == "Current ratio":
+            cover = "exceeded" if point.value > 1 else "were below" if point.value < 1 else "equalled"
+            text.append(f"Current ratio was {value}{since}: near-term assets {cover} near-term liabilities.")
+        elif name == "Maximum drawdown":
+            text.append(f"Maximum drawdown, the largest past peak-to-trough fall, was {value}{since}.")
+        else:
+            text.append(f"Annualized volatility, a measure of how much the price swung, was {value}{since}.")
+        refs.append(point.metric_id)
+    categories = report.coverage.risk_categories if report.coverage else {}
+    missing = [key for key, value in categories.items() if value == "unassessed"]
+    if missing:
+        text.append(f"Not assessed for lack of evidence: {', '.join(missing)} risk. This does not mean the risk is low.")
+    return " ".join(text), refs
+
+
+def executive_summary(report: FinalReport) -> list[ExecutiveFinding]:
+    """Overall takeaway first, then one plain-language finding per area."""
+    metrics = {point.metric_id: point for point in report.metrics}
+    business, business_refs, business_line = _business(report, metrics)
+    trading, trading_refs, trading_line = _trading(report, metrics)
+    news, news_refs = _news(report)
+    valuation, valuation_refs, valuation_line = _valuation(report, metrics)
+    risks, risk_refs = _risks(report, metrics)
+    bodies = {"fundamental": (business, business_refs), "technical": (trading, trading_refs),
+              "news": (news, news_refs), "valuation": (valuation, valuation_refs), "risk": (risks, risk_refs)}
+    requested = {section.specialist for section in report.sections}
+    # Deterministic filler paragraphs would only repeat the figures above.
+    analysis = {a.scope: a for a in report.analysis} if report.generation_mode == "model_assisted" else {}
+
+    def commentary(item):
+        return f"Analyst interpretation: {item.interpretation.rstrip('.')}. {item.uncertainty.rstrip('.')}."
+
+    out = []
+    for role, title in _TITLES.items():
+        text, refs = bodies[role]
+        if item := analysis.get(role):
+            text, refs = f"{text} {commentary(item)}".strip(), [*refs, *item.references]
+        if not text and role not in requested:
+            continue
+        out.append(ExecutiveFinding(topic=title, text=text or "The available evidence is too limited to draw a conclusion.",
+                                    references=list(dict.fromkeys(refs))))
+
+    lead = [line for line in (business_line, trading_line) if line]
+    refs = [*(business_refs if business_line else []), *(trading_refs[:2] if trading_line else [])]
+    if metrics:
+        lead.append(valuation_line)
+        refs += valuation_refs
+    else:
+        lead.append("No validated figures are available for an overall financial conclusion.")
+    if item := analysis.get("outlook") or analysis.get("synthesis"):
+        lead.append(commentary(item))
+        refs += item.references
+    if report.status != "complete":
+        coverage = report.coverage
+        areas = [*coverage.incomplete_areas, *coverage.failed_areas] if coverage else []
+        lead.append("The research is incomplete" + (f" in: {', '.join(areas)}." if areas else
+                    "; see the research limitations."))
+    out.insert(0, ExecutiveFinding(topic="Overall takeaway", text=" ".join(lead), references=list(dict.fromkeys(refs))))
+    return out

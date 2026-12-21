@@ -304,6 +304,24 @@ def test_provider_schema_errors_are_retried_and_rate_limit_uses_fallback():
     assert state["research"].findings[0].claims
 
 
+def test_rate_limited_news_preserves_dated_headline_without_restarting_specialist():
+    def limit_news(role, model, schema, messages, calls):
+        if role == "news":
+            error = RuntimeError("rate limited")
+            error.response = SimpleNamespace(status_code=429, headers={"retry-after": "60"})
+            return error
+        return None
+
+    workflow, calls = _workflow(structured_hook=limit_news, config={"agent_fallback_model": ""})
+    state = workflow.session().start(_request("Show AAPL news only"))
+    assert state["status"] == "partial"
+    assert calls["news", "SpecialistDraft"] == 1
+    assert state["research"].findings[0].status == "partial"
+    assert any(claim.kind == "source_observation" and "Apple launches product" in claim.statement
+               for claim in state["report"].claims)
+    assert not any("structured_summary" in gap.detail for gap in state["research"].gaps)
+
+
 def test_timeout_keeps_graph_bounded_and_unknown_evidence_is_omitted():
     release = Event()
 

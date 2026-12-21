@@ -754,12 +754,18 @@ def run_specialist(
         if item not in unavailable:
             unavailable.append(item)
 
-    if not claims and can_preserve_observations:
-        claims = observed_findings(spec.name, collected_summaries, evidence_map)
+    limited = any(error.code == "rate_limit" for error in errors)
+    if not claims and (can_preserve_observations or limited):
+        retained = evidence_map if can_preserve_observations else {
+            eid: item for eid, item in evidence_map.items()
+            if item.observations or (spec.name == "news" and item.source.url and item.source.published_at)
+        }
+        claims = observed_findings(spec.name, collected_summaries, retained, company=brief.company, ticker=brief.ticker)
         if claims:
             unavailable.append(UnavailableData(
                 item=STRUCTURED_SUMMARY_GAP,
-                reason="Model synthesis produced no validated claims; only direct source observations were retained",
+                reason=("The model rate limit prevented interpretation. Verified source observations remain available."
+                        if limited else "Model synthesis produced no validated claims; only direct source observations were retained"),
             ))
 
     # Determine final status honoring SpecialistOutput validators

@@ -108,7 +108,7 @@ def test_unchecked_numbers_and_future_claims_are_omitted_while_verified_rows_rem
     assert len(report.chart_series[0]) == 2
     assert {item.item for item in report.limitations} == {"invented", "future-finding"}
     assert "999 trillion" not in render_markdown(report)
-    assert "Revenue held steady" in render_markdown(report)
+    assert "Revenue was unchanged" in render_markdown(report)
     assert "https://example.org/filing" in render_markdown(report)
     assert FinalReport.model_validate_json(report.model_dump_json()) == report
     for field, value in [("value", "999"), ("unit", "EUR"), ("period", {"end": "2025-03-01"}), ("evidence_id", "unknown")]:
@@ -317,8 +317,8 @@ def test_full_query_to_report_with_all_five_specialists():
     assert state["execution_status"] == "completed"
     assert len(report.analysis) == 7
     text = render_markdown(report)
-    assert "Revenue rose 25.00%" in text and "125.00M USD" in text
-    assert "Net margin rose 4.00 percentage points" in text
+    assert "Revenue rose from 100.00M USD to 125.00M USD" in text and "25.00%" in text
+    assert "Net margin widened from 18.00% to 22.00%, a gain of 4.00 percentage points" in text
     assert "recent versus prior" in text.casefold() and "conventional 30–70 band" in text
     assert "absorb a slowdown" in text
     assert "remaining" in text or "unverified" in text
@@ -327,7 +327,7 @@ def test_full_query_to_report_with_all_five_specialists():
     assert "gives a modeled range" in text
     assert "DCF scenario · enterprise value" in text
     assert text.count("Projected annual cash flows in order") == 1
-    assert report.executive_summary[0].topic == "Business performance"
+    assert [item.topic for item in report.executive_summary[:2]] == ["Overall takeaway", "Business performance"]
     assert report.coverage.risk_categories["regulatory"] == "unassessed"
     assert any(claim.severity == "moderate" for claim in report.claims)
     fallback = _report(state["aggregation"])
@@ -573,3 +573,22 @@ def test_verified_financial_risk_inputs_survive_risk_specialist_failure():
     assert report.coverage.failed_areas == ["risk"]
     assert report.coverage.risk_categories["financial"] == "evidence_available"
     assert any("Total debt" in item.text for item in report.executive_summary if item.topic == "Main risks")
+
+
+def test_valuation_can_recover_an_annual_pe_from_compatible_verified_inputs():
+    quote = _record("quote")
+    quote.period = None
+    quote.observations = [FinancialObservation(
+        metric="Quote price", value=120, unit="USD",
+        period=FinancialPeriod(end=date(2025, 12, 30), label="quote date"),
+    )]
+    filing = _record("filing")
+    filing.observations = [FinancialObservation(metric="Diluted EPS", value=4, unit="USD/share", period=filing.period)]
+    reviewed = _reviewed([quote, filing], [], role="valuation")
+    result = _report(aggregate_research(reviewed))
+    multiple = next(item for item in result.metrics if item.metric == "pe")
+    assert multiple.value == 30
+    assert multiple.input_evidence_ids == ["quote", "filing"]
+    assert all(item.kind != "scenario" for item in result.metrics)
+    filing.observations[0].unit = "EUR/share"
+    assert all(item.metric != "pe" for item in _report(aggregate_research(reviewed)).metrics)

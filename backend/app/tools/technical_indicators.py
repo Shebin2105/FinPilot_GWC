@@ -259,6 +259,7 @@ def technical_indicators(ticker: str, start: date, end: date) -> Result:
         if value is None:
             result.missing(key, "Insufficient valid history or undefined calculation")
     result.evidence[0].observation = f"{row['ticker']} daily technical indicators"
+    result.evidence[0].price_bars = []
     result.evidence[0].observations = [
         FinancialObservation(
             metric=label, value=metrics[key], unit=unit, period=result.evidence[0].period,

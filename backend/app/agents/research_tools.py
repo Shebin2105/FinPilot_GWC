@@ -3,6 +3,7 @@
 from _thread import LockType
 from datetime import date, datetime, timezone
 import json
+import re
 from threading import Lock
 from typing import Any
 
@@ -13,6 +14,16 @@ from app.agents.guardrails import (
 from app.core.config import Settings
 from app.models.orchestration import DecisionSummary, ResearchGap
 from app.models.schemas import EvidenceConflict, ResearchError
+
+
+def unrequested_fiscal_year(detail: str, requested: str, cutoff_year: int) -> bool:
+    """Ignore provider gaps in old fiscal years unless the research scope includes them."""
+    horizon = re.search(r"\b(\d+)\s*[- ]?years?\b", requested, re.I)
+    earliest = cutoff_year - (int(horizon.group(1)) if horizon else 2)
+    years = [int(year) for year in re.findall(r"(?<!\d)(?:19|20)\d{2}(?!\d)", detail)]
+    return any(year < earliest and str(year) not in requested for year in years) and bool(
+        re.search(r"\b(?:FY\s*\d|\d{4}-\d\d-\d\d|fiscal year)", detail, re.I)
+    )
 
 
 def think_tool(

@@ -1,3 +1,4 @@
+from decimal import Decimal
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -16,7 +17,7 @@ def test_periods(frequency, expected):
         asset = ticker.return_value
         asset.info = {"financialCurrency": "EUR"}
         asset.get_income_stmt.return_value = pd.DataFrame(
-            {pd.Timestamp("2025-12-31"): {"Total Revenue": 100, "Net Income": 25}}
+            {pd.Timestamp("2025-12-31"): {"Total Revenue": 100, "Net Income": 25, "EBITDA": 10}}
         )
         asset.get_balance_sheet.return_value = pd.DataFrame(
             {
@@ -25,6 +26,7 @@ def test_periods(frequency, expected):
                     "Long Term Debt": 8,
                     "Stockholders Equity": 6,
                     "Current Liabilities": 0,
+                    "Cash And Cash Equivalents": 4,
                 }
             }
         )
@@ -40,6 +42,10 @@ def test_periods(frequency, expected):
         assert metrics["net_margin"] == 0.25 and metrics["debt_to_equity"] == 2
         assert metrics["current_ratio"] is None
         assert result.evidence[0].period.label == frequency
+        observations = {item.metric: item for item in result.evidence[0].observations}
+        assert observations["Net debt"].value == 8
+        assert observations["Net debt"].operands == {"total debt": 12, "cash and equivalents": 4}
+        assert observations["Net debt / EBITDA"].value == Decimal("0.8")
         assert result.unavailable_data
 
 

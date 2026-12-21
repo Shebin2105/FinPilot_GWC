@@ -16,7 +16,9 @@ from app.agents.guardrails import (
     AgentBudget, detect_prompt_injection, invoke_structured_with_fallback, make_error,
     model_prompt_cost, utc_now, wrap_untrusted,
 )
-from app.agents.report_summary import executive_summary, format_value, metric_label, technical_context
+from app.agents.report_summary import executive_summary, format_value, metric_label
+from app.agents.observed_findings import STRUCTURED_SUMMARY_GAP, mentions_company
+from app.agents.research_tools import unrequested_fiscal_year
 from app.core.config import Settings
 from app.core.execution import execution_context
 from app.models.evidence import Evidence, FinancialObservation, Text
@@ -33,11 +35,15 @@ _UNSUPPORTED_PROSE = re.compile(
     r"guaranteed|price target|should buy|should sell|upside potential)\b", re.IGNORECASE,
 )
 _MARKET_METRICS = {"Quote price", "Market capitalization"}
-_VALUATION_METRICS = _MARKET_METRICS | {"Diluted EPS", "Free cash flow", "EBITDA", "pe", "ev_multiple", "DCF"}
+_VALUATION_METRICS = _MARKET_METRICS | {
+    "Diluted EPS", "Free cash flow", "EBITDA", "pe", "ev_multiple", "DCF",
+    "Enterprise value", "Trailing P/E", "Trailing P/S", "Price / book", "EV/EBITDA",
+}
 _RISK_METRICS = {
     "Total debt", "Cash and equivalents", "Current ratio", "Debt-to-equity",
     "Annualized volatility", "Maximum drawdown", "debt_to_equity", "current_ratio",
     "interest_coverage", "net_debt_to_ebitda",
+    "Net debt", "Net debt / EBITDA",
 }
 _TECHNICAL_METRICS = {
     "Quote price", "Unadjusted closing price", "Daily trading volume", "20-session SMA", "20-session EMA",
@@ -176,6 +182,8 @@ def _price_checks(points: list[ReportMetric]) -> list[ReportLimitation]:
 def prepare_report(aggregated: AggregatedResearch) -> ReportMaterial:
     """Admit source-backed figures and explicitly label qualitative interpretation."""
     cutoff = aggregated.brief.as_of
+    requested = " ".join([*aggregated.brief.objectives, *aggregated.brief.requirements,
+                          aggregated.brief.investment_horizon or ""])
     records = {item.evidence_id: item for item in aggregated.evidence if item.available_by(cutoff)}
     material = ReportMaterial(limitations=[
         ReportLimitation(item=gap.code, reason=gap.detail, specialist=gap.specialist, evidence_ids=gap.evidence_ids)
@@ -191,6 +199,10 @@ def prepare_report(aggregated: AggregatedResearch) -> ReportMaterial:
         material.limitations.extend(
             ReportLimitation(item=item.item, reason=item.reason, specialist=group.specialist)
             for item in group.unavailable_data
+            if not unrequested_fiscal_year(item.item, requested, cutoff.year)
+            and (item.item != STRUCTURED_SUMMARY_GAP or not any(
+                gap.specialist == group.specialist and gap.code == "missing_evidence" for gap in aggregated.gaps
+            ))
         )
         refs = []
         group_claims = group.claims
@@ -199,7 +211,8 @@ def prepare_report(aggregated: AggregatedResearch) -> ReportMaterial:
             cited = {eid for claim in group.claims for eid in claim.evidence_ids}
             eligible = sorted(
                 (records[eid] for eid in group.evidence_ids if eid in records
-                 and records[eid].source.published_at and records[eid].source.url),
+                 and records[eid].source.published_at and records[eid].source.url
+                 and mentions_company(records[eid].observation, aggregated.brief.company, aggregated.brief.ticker)),
                 key=lambda item: (item.evidence_id in cited, item.source.published_at), reverse=True,
             )
             for item in eligible:
@@ -218,6 +231,10 @@ def prepare_report(aggregated: AggregatedResearch) -> ReportMaterial:
                 if len(seen_news) == 4:
                     break
         for claim in group_claims:
+            if re.fullmatch(rf"{group.specialist}-observed-\d+", claim.claim_id.split(":")[-1]) and (
+                group.specialist == "news" or any(records[eid].observations for eid in claim.evidence_ids if eid in records)
+            ):
+                continue
             if not records.keys() >= set(claim.evidence_ids):
                 reason = "Claim omitted because cited evidence is outside the report cutoff"
             elif group.specialist == "news" and not any(
@@ -377,7 +394,13 @@ def validate_draft(
             errors.append("Section analysis must cite findings from its own section.")
         if item.scope == "synthesis" and not _cross_specialist(refs, groups, items):
             errors.append("Synthesis must connect distinct findings across specialists.")
-        for change in _comparisons([metrics[ref] for ref in item.references if ref in metrics])[0]:
+        cited_metrics = [metrics[ref] for ref in item.references if ref in metrics]
+        changes = _comparisons(cited_metrics)[0]
+        supported_directions = {metrics[change.references[0]].metric for change in changes}
+        if any(_stated_direction(point.metric, item.interpretation) and point.metric not in supported_directions
+               for point in cited_metrics):
+            errors.append("A directional interpretation requires two compatible cited periods.")
+        for change in changes:
             point = metrics[change.references[0]]
             direction = _stated_direction(point.metric, item.interpretation)
             if direction and direction * change.difference <= 0:
@@ -699,7 +722,7 @@ def build_report(
             "Annualized volatility", "Maximum drawdown",
         } for point in risk_items):
             risk_categories["financial"] = "evidence_available"
-        if any(point.metric in {"Annualized volatility", "Maximum drawdown", "Unadjusted closing price"}
+        if any(point.metric in {"Annualized volatility", "Maximum drawdown"}
                for point in material.metrics):
             risk_categories["market"] = "evidence_available"
         missing = [category for category, status in risk_categories.items() if status == "unassessed"]
@@ -849,13 +872,14 @@ def render_markdown(report: FinalReport) -> str:
     lines = [
         f"# {safe(brief.company)} ({safe(brief.ticker)}) research report", "",
         f"Research cutoff {brief.as_of} · Workflow **{report.execution_status}** · Research **{report.status}**", "",
-        "## Executive summary", "", safe(report.summary), "",
+        "## Executive summary", "",
         *([
             f"- **{safe(item.topic)}.** {safe(item.text)} " + citations([
                 eid for ref in item.references for eid in _evidence_ids(claims[ref] if ref in claims else metrics[ref])
             ])
             for item in report.executive_summary
         ] if report.executive_summary else [f"- {item_text(ref)}" for ref in report.executive_highlights]), "",
+        safe(report.summary), "",
         "## Company and research objectives", "",
         f"**{safe(brief.company)}** ({safe(brief.ticker)})" + (f" · {safe(brief.exchange)}" if brief.exchange else ""), "",
         *[f"- {safe(objective)}" for objective in brief.objectives],
@@ -869,6 +893,7 @@ def render_markdown(report: FinalReport) -> str:
         )
         if roles:
             owners[ref] = preferred if preferred in roles else roles[0]
+    summarized = {ref for item in report.executive_summary for ref in item.references}
     for section in report.sections:
         lines.extend(["", f"## {_SECTION_TITLES[section.specialist]}", "", safe(section.objective), ""])
         changes = [c for c in report.comparisons if all(owners.get(ref) == section.specialist for ref in c.references)]
@@ -877,26 +902,12 @@ def render_markdown(report: FinalReport) -> str:
             point = metrics[change.references[-1]]
             recent[(point.metric, point.unit, point.period.label)] = change
         for change in recent.values():
-            lines.extend([change_text(change), ""])
-        if section.specialist in paragraphs:
+            if not set(change.references) <= summarized:
+                lines.extend([change_text(change), ""])
+        if section.specialist in paragraphs and not (
+            report.generation_mode == "deterministic" and section.specialist in {"technical", "news"}
+        ):
             lines.extend([paragraph(paragraphs[section.specialist]), ""])
-        if section.specialist == "technical":
-            by_metric = {}
-            for ref in section.references:
-                point = metrics.get(ref)
-                if point and point.period and (
-                    point.metric not in by_metric or by_metric[point.metric].period.end < point.period.end
-                ):
-                    by_metric[point.metric] = point
-            note, note_refs = technical_context([by_metric[name] for name in (
-                "14-session RSI", "MACD histogram", "Recent versus prior 20-session average volume",
-            ) if name in by_metric])
-            if note:
-                lines.extend([note + " " + citations([eid for ref in note_refs for eid in _evidence_ids(metrics[ref])]), ""])
-        if section.specialist == "risk" and report.coverage:
-            unknown = [key for key, value in report.coverage.risk_categories.items() if value == "unassessed"]
-            if unknown:
-                lines.extend([f"Evidence remains insufficient to assess {', '.join(unknown)} risk.", ""])
         rows = [metrics[ref] for ref in section.references if owners.get(ref) == section.specialist]
         if rows:
             lines.extend(["| Metric | Value | Period end | Basis | Evidence |", "|---|---:|---|---|---|"])
@@ -947,14 +958,8 @@ def render_markdown(report: FinalReport) -> str:
         )
         if not section.references:
             lines.append("Usable findings were unavailable for this objective.")
-        unresolved = next(
-            (gap for gap in report.limitations if gap.specialist == section.specialist and not gap.rejected_claim),
-            None,
-        )
-        if unresolved and section.specialist not in paragraphs:
-            lines.extend(["", f"Open research item — {safe(unresolved.reason)} {citations(unresolved.evidence_ids)}"])
-
-    if report.insights or report.conflicts or "synthesis" in paragraphs:
+    extra = [item for item in report.insights if item.kind != "observed_change"]
+    if extra or report.conflicts or "synthesis" in paragraphs:
         labels = {
             "context": "Read these findings together.",
             "valuation_context": "Read the valuation evidence alongside its business or market context.",
@@ -965,7 +970,7 @@ def render_markdown(report: FinalReport) -> str:
         lines.extend(["", "## Cross-specialist insights and conflicts", ""])
         if "synthesis" in paragraphs:
             lines.extend([paragraph(paragraphs["synthesis"]), ""])
-        for insight in [] if "synthesis" in paragraphs else report.insights:
+        for insight in [] if "synthesis" in paragraphs else extra:
             if insight.kind == "observed_change":
                 first, last = sorted((metrics[ref] for ref in insight.references), key=lambda point: point.period.end)
                 direction = "increased" if last.value > first.value else "decreased" if last.value < first.value else "held steady"
@@ -978,8 +983,8 @@ def render_markdown(report: FinalReport) -> str:
             f"- Unresolved review flag — {safe(item.description)} {citations(item.evidence_ids)}"
             for item in report.conflicts
         )
-    outlook = paragraph(paragraphs["outlook"]) if "outlook" in paragraphs else safe(report.outlook or report.summary)
-    lines.extend(["", "## Investment outlook", "", outlook])
+    if "outlook" in paragraphs:
+        lines.extend(["", "## Investment outlook", "", paragraph(paragraphs["outlook"])])
     scenario_inputs = {value for item in report.metrics if item.kind == "scenario" for value in item.assumptions}
     general_assumptions = [value for value in report.assumptions if value not in scenario_inputs
                            and not value.startswith("DCF scenario assumption ")]

@@ -10,7 +10,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from app.agents.briefing import ALL_SPECIALISTS, _default_specialist_tasks
 from app.agents.guardrails import AgentBudget, detect_prompt_injection, invoke_structured_with_fallback, wrap_untrusted
 from app.agents.observed_findings import STRUCTURED_SUMMARY_GAP
-from app.agents.research_tools import think_tool
+from app.agents.research_tools import think_tool, unrequested_fiscal_year
 from app.core.config import Settings
 from app.models.evidence import Evidence, FinancialObservation
 from app.models.orchestration import (
@@ -55,19 +55,8 @@ _REQUESTED_METRICS = {
         ("drawdown", r"\bdrawdown\b", {"maximum drawdown"}),
     ),
 }
-_YEAR = re.compile(r"(?<!\d)(?:19|20)\d{2}(?!\d)")
 _LONG_WINDOW = re.compile(r"\b(?:12[-‑– ]months?|one year|annual|long[-‑ ]term)\b", re.I)
 _SHORT_WINDOW = re.compile(r"\b(?:20[-‑– ]day|short[-‑ ]term|recent pullback|near[-‑ ]term)\b", re.I)
-
-
-def _unrequested_year(detail: str, requested: str, cutoff_year: int) -> bool:
-    # Dynamic review must not expand a current brief to an arbitrary old fiscal year.
-    horizon = re.search(r"\b(\d+)\s*[- ]?years?\b", requested, re.I)
-    earliest = cutoff_year - (int(horizon.group(1)) if horizon else 2)
-    years = [int(year) for year in _YEAR.findall(detail)]
-    return any(year < earliest and str(year) not in requested for year in years) and bool(
-        re.search(r"\b(?:FY\s*\d|\d{4}-\d\d-\d\d|fiscal year)", detail, re.I)
-    )
 
 
 def _different_windows(detail: str) -> bool:
@@ -240,9 +229,10 @@ def _deterministic_review(
             errors = newest[role].errors
             current = [
                 entry for entry in out.unavailable_data
-                if not _unrequested_year(entry.item, requested, brief.as_of.year)
+                if not unrequested_fiscal_year(entry.item, requested, brief.as_of.year)
             ]
             missing = [entry.item for entry in current if not _unavailable_source(role, entry.item)][:3]
+            missing = [item for item in missing if item != STRUCTURED_SUMMARY_GAP]
             retryable = any(error.retryable for error in errors)
             permanent_limit = any(error.code in {
                 "auth_error", "config_error", "model_unavailable", "budget_exhausted",
@@ -250,6 +240,8 @@ def _deterministic_review(
             } for error in errors)
             if missing or current or not out.claims or newest[role].status == "failed":
                 detail = "Verify missing evidence for " + ", ".join(missing) if missing else (
+                    "The model could not complete its interpretation. Verified evidence remains available."
+                    if out.claims and any(entry.item == STRUCTURED_SUMMARY_GAP for entry in current) else
                     "The current data tools could not supply the requested source coverage"
                     if current and out.claims and newest[role].status != "failed" else "No usable findings from the latest attempt"
                 )
@@ -312,29 +304,36 @@ def review_research(
                 continue
             claims = []
             for claim in out.claims[:2]:
-                refs = []
-                for eid in claim.evidence_ids[:3]:
-                    item = evidence_map.get(eid)
-                    if item is not None:
-                        refs.append(eid)
-                        if eid in catalog:
-                            continue
-                        catalog[eid] = {
-                            "observation": item.observation[:90],
-                            "value": str(item.value) if item.value is not None else None,
-                            "unit": item.unit,
-                            "period": item.period.model_dump(mode="json") if item.period else None,
-                            "observations": [
-                                (obs.metric, str(obs.value), obs.unit, obs.period.end.isoformat() if obs.period else None)
-                                for obs in item.observations[:14]
-                            ],
-                            "assumptions": [a[:80] for a in item.assumptions[:2]],
-                        }
+                refs = [eid for eid in claim.evidence_ids[:3] if eid in evidence_map]
                 claims.append({"claim": claim.statement[:190], "evidence": refs})
+            # Show which figures the tools returned even when synthesis cited only a subset.
+            available = sorted(
+                (item for item in out.evidence if item.observations and item.available_by(brief.as_of)),
+                key=lambda item: max((obs.period.end for obs in item.observations if obs.period), default=brief.as_of),
+                reverse=True,
+            )
+            cited_ids = [eid for claim in claims for eid in claim["evidence"]]
+            available_ids = list(dict.fromkeys([*cited_ids, *(item.evidence_id for item in available[:1])]))
+            observed_metrics = sorted({obs.metric for item in available for obs in item.observations})
+            for eid in available_ids:
+                item = evidence_map.get(eid)
+                if item is not None and eid not in catalog:
+                    catalog[eid] = {
+                        "observation": item.observation[:90],
+                        "value": str(item.value) if item.value is not None else None,
+                        "unit": item.unit,
+                        "period": item.period.model_dump(mode="json") if item.period else None,
+                        "observations": [
+                            (obs.metric, str(obs.value), obs.unit, obs.period.end.isoformat() if obs.period else None)
+                            for obs in item.observations[:14]
+                        ],
+                        "assumptions": [a[:80] for a in item.assumptions[:2]],
+                    }
             summary.append({
                 "role": task.specialist, "objective": task.objective[:140],
                 "expected": [item[:90] for item in task.required_evidence[:3]],
-                "status": out.status, "claims": claims,
+                "status": out.status, "claims": claims, "available_evidence": available_ids,
+                "observed_metrics": observed_metrics[:20],
             })
         exposed_ids = set(catalog)
         payload = json.dumps({
@@ -352,6 +351,8 @@ def review_research(
                     "currencies, periods and assumptions, and distinguish modeled scenarios from facts. "
                     "A longer uptrend and a recent pullback can coexist, as can historic growth and a future risk. "
                     "Stay within the requested horizon and avoid requesting older periods just because the feed lists gaps. "
+                    "A failed interpretation does not erase the tool data. Check available_evidence for each task "
+                    "before reporting a missing series, indicator, or statement. Respect the brief's research horizon. "
                     "Distinguish an unsupported assertion or third-party forecast from genuinely contradictory evidence. "
                     "Use available quote, statements, history, indicators, company news feeds and calculator data. "
                     "Mark gaps non-actionable when they would require original filing narrative or an unavailable publication. "
@@ -372,7 +373,7 @@ def review_research(
             gaps.extend(gap.model_copy(update={"actionable": gap.actionable and not _unavailable_source(gap.specialist, gap.detail)})
                         for gap in draft.gaps[:6]
                         if gap.specialist in selected and exposed_ids.issuperset(gap.evidence_ids)
-                        and not _unrequested_year(gap.detail, requested, brief.as_of.year)
+                        and not unrequested_fiscal_year(gap.detail, requested, brief.as_of.year)
                         and not (gap.code == "conflicting_evidence" and (
                             _different_windows(gap.detail) or _different_basis(gap.detail)
                         ))
@@ -385,7 +386,7 @@ def review_research(
                              and not detect_prompt_injection(conflict.description))
             suggestions = [followup for followup in draft.followups
                            if followup.specialist in selected and exposed_ids.issuperset(followup.evidence_ids)
-                           and not _unrequested_year(followup.objective, requested, brief.as_of.year)
+                           and not unrequested_fiscal_year(followup.objective, requested, brief.as_of.year)
                            and not _different_windows(followup.objective)
                            and not _different_basis(followup.objective)
                            and not _unavailable_source(followup.specialist, followup.objective)
@@ -444,7 +445,7 @@ def review_research(
         if not can_follow_up or not gap.actionable or gap.specialist in used_roles:
             continue
         last = max((out for out in outputs if out.specialist == gap.specialist), key=lambda out: out.attempt, default=None)
-        if last is not None and any(e.code in {"auth_error", "config_error", "model_unavailable"} for e in last.errors):
+        if last is not None and any(e.code in {"auth_error", "config_error", "model_unavailable", "rate_limit"} for e in last.errors):
             continue
         used_roles.add(gap.specialist)
         proposal = next((
