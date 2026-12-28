@@ -93,6 +93,9 @@ def _values(row: dict[str, Any], fields: set[str], day: date | None = None, pref
 
 
 def _compatible(metric: str, args: dict[str, Any], rows, left_pair, right_pair) -> bool:
+    if metric in {"roa", "roe"}:
+        # Aggregation uses the average of two balance dates.
+        return False
     left_id, left = left_pair
     right_id, right = right_pair
     if metric in _SAME_STATEMENT and left_id != right_id:

@@ -40,7 +40,7 @@ def test_missing_credentials():
 
 
 def test_reporter_uses_low_reasoning_for_supported_gpt_oss_models():
-    config = Settings(_env_file=None, groq_api_key="mock", llm_model="openai/gpt-oss-120b")
+    config = Settings(_env_file=None, llm_provider="groq", groq_api_key="mock", llm_model="openai/gpt-oss-120b")
     assert get_role_llm("report_generator", config, max_tokens=1200).reasoning_effort == "low"
-    assert get_role_llm("supervisor", config).reasoning_effort is None
+    assert get_role_llm("supervisor", config).reasoning_effort == "high"
     assert get_role_llm("report_generator", config, model="custom-model").reasoning_effort is None

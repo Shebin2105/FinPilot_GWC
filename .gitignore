@@ -2,8 +2,39 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ruff_cache/
+
+# Local configuration and credentials
 .env
 .env.*
 !.env.example
-.phase4-rollback-*.zip
-.phase6-rollback-*.zip
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+client_secret*.json
+service-account*.json
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Research runs and private uploads. Curated test data lives in test fixtures.
+/live-research-output/
+/phase*-output/
+publication-audit/
+/backend/tests/fixtures/exports/
+/backend/uploads/
+/frontend/line-count-report.json
+
+# Keep local snapshots and prompts out of Git. The Vault tests use this sample archive.
+*.zip
+!/FinPilot-Research-Vault-Prototype-Tests.zip
+/.*rollback*.png
+/FINPILOT_CONTEXT.md
+/FINPILOT_RESEARCH_QUALITY_PROMPT.md
+/FinPilot-Research-Vault-Codex-Prompt.md
+/REPORT_VERIFICATION.md

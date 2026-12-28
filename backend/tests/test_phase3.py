@@ -212,7 +212,7 @@ def test_role_models_and_secret_redaction(caplog):
 
     llm = get_role_llm("briefing", cfg, max_tokens=512)
     assert llm.model_name == "large-model"
-    assert llm.max_tokens == 512
+    assert llm.max_tokens is None
 
     redacted = redact_secrets("err gsk_testsecretvalue123456 and sk-abcdef123456", cfg)
     assert "testsecretvalue" not in redacted
@@ -311,7 +311,7 @@ def test_clarifier_conflict_and_round_limit():
         is_sufficient=False,
     )
     out, _ = clarify_request(
-        ResearchRequest(query="Analyze AAPL"),
+        ResearchRequest(query="Analyze AAPL revenue"),
         previous=prev,
         new_answers={"horizon": "10 years"},
         settings=cfg,
@@ -323,7 +323,7 @@ def test_clarifier_conflict_and_round_limit():
 
     # Without a new conflict, round limit terminates clarification cleanly
     out_limit, _ = clarify_request(
-        ResearchRequest(query="Analyze AAPL"),
+        ResearchRequest(query="Analyze AAPL revenue"),
         previous=Clarification(
             normalized_query="Analyze AAPL",
             round=1,
@@ -435,6 +435,12 @@ def test_briefing_ambiguous_invalid_and_fabricated_ticker():
     mkt_empty = _mock_tool("market_data", lambda ticker: {"data": [], "evidence": [], "unavailable_data": [], "errors": []})
     step = {"i": 0}
 
+    draft_prompts = []
+
+    def draft_brief(schema, messages):
+        draft_prompts.append(messages[0].content)
+        return _complete_draft(ticker="AAPL")
+
     def amb_bound(tools, msgs):
         step["i"] += 1
         if step["i"] == 1:
@@ -447,10 +453,11 @@ def test_briefing_ambiguous_invalid_and_fabricated_ticker():
         settings=cfg,
         llm_factory=lambda _: _FakeLLM(
             bound=amb_bound,
-            structured=lambda s, m: _complete_draft(ticker="AAPL"),
+            structured=draft_brief,
         ),
         tools=[amb_tool, mkt_empty],
     )
+    assert draft_prompts and "Use available output tokens" in draft_prompts[0]
     assert brief.status == "needs_clarification"
     assert len(brief.candidate_matches) == 2
     assert "ticker_selection" in brief.clarification_questions
@@ -566,6 +573,51 @@ def test_briefing_guardrails_allowlist_repeat_limit_cache_and_tool_injection():
     assert calls["mkt"] == 1
 
 
+def test_clarifier_uses_json_repair_and_validates_question_maps():
+    methods = []
+
+    class Model(_FakeLLM):
+        def with_structured_output(self, schema, method, include_raw):
+            methods.append(method)
+            return super().with_structured_output(schema, method, include_raw)
+
+    def reply(schema, messages):
+        assert "questions=[]" in messages[0].content
+        if len(methods) == 1:
+            return RuntimeError("tool_use_failed")
+        assert "Return one JSON object" in messages[-1].content
+        return dict(status="needs_clarification", normalized_query="Research the stock",
+                    questions={"ticker": "Which ticker?"}, is_sufficient=False)
+
+    result, _ = clarify_request(ResearchRequest(query="Research the stock for me"),
+                                settings=_cfg(), llm_factory=lambda _: Model(structured=reply))
+    assert methods == ["json_schema", "json_schema"]
+    assert result.questions == {"ticker": "What ticker should I research?"}
+    assert [error.code for error in result.errors] == ["malformed_output"]
+    with pytest.raises(ValueError):
+        ClarifierDecision(status="needs_clarification", normalized_query="Research",
+                          questions={"ticker": {"untrusted": "nested"}}, is_sufficient=False)
+
+
+@pytest.mark.parametrize("query,ticker,expected", [
+    ("Analyse RELIANCE.NS stock revenue Research horizon: 3 years.", "RELIANCE.NS", "complete"),
+    ("Analyze MSFT", "AAPL", "needs_clarification"),
+    ("Analyze AAPL and MSFT", "AAPL", "needs_clarification"),
+    ("Analyze Apple", None, "needs_clarification"),
+    ("Please buy 10 shares of AAPL now", "AAPL", "unsupported"),
+])
+def test_malformed_clarifier_recovery_is_conservative(query, ticker, expected):
+    result, _ = clarify_request(
+        ResearchRequest(query=query, ticker=ticker), settings=_cfg(agent_fallback_model=""),
+        llm_factory=lambda _: _FakeLLM(structured=lambda s, m: RuntimeError("json_validate_failed")),
+    )
+    assert result.status == expected
+    if expected == "complete":
+        assert result.investment_horizon == "3 years" and result.companies == [ticker]
+    elif expected == "needs_clarification":
+        assert result.questions and not result.is_sufficient
+
+
 def test_provider_failure_malformed_output_and_fallback():
     cfg = _cfg()
 
@@ -580,7 +632,7 @@ def test_provider_failure_malformed_output_and_fallback():
         )
 
     clar, usage = clarify_request(
-        ResearchRequest(query="Analyze AAPL"),
+        ResearchRequest(query="Analyze AAPL revenue"),
         settings=cfg,
         llm_factory=rate_limit_then_ok,
     )
@@ -601,7 +653,7 @@ def test_provider_failure_malformed_output_and_fallback():
         return _FakeLLM(structured=lambda s, m: TimeoutError("timed out"))
 
     clar_fail, usage_fail = clarify_request(
-        ResearchRequest(query="Analyze AAPL"),
+        ResearchRequest(query="Analyze AAPL revenue"),
         settings=cfg,
         llm_factory=malformed_then_fail,
     )
@@ -641,7 +693,8 @@ def test_hardened_clarifier_and_guardrails_behaviors():
             )
         ),
     )
-    assert clar_q.status == "complete"
+    assert clar_q.status == "needs_clarification"
+    assert "investment_amount" in clar_q.questions
 
     # Synonym key conflict detection (timeframe vs horizon)
     prev = Clarification(
@@ -652,7 +705,7 @@ def test_hardened_clarifier_and_guardrails_behaviors():
         is_sufficient=False,
     )
     conflict_clar, _ = clarify_request(
-        ResearchRequest(query="Analyze AAPL"),
+        ResearchRequest(query="Analyze AAPL revenue"),
         previous=prev,
         new_answers={"timeframe": "5 years"},
         settings=cfg,
@@ -754,7 +807,7 @@ def test_end_to_end_clarification_to_briefing_harness():
     assert [u.agent for u in final_state["usage"]] == ["clarifier", "clarifier", "briefing"]
 
 
-def test_briefing_token_budget_exhaustion():
+def test_briefing_continues_after_old_token_limit():
     cfg = _cfg(agent_token_budget=100)
     turn = {"i": 0}
 
@@ -779,8 +832,8 @@ def test_briefing_token_budget_exhaustion():
             _mock_tool("market_data", lambda ticker: _aapl_market_payload()),
         ],
     )
-    assert brief.status == "failed"
-    assert any(e.code == "budget_exhausted" for e in brief.errors)
+    assert brief.status == "complete" and brief.ticker == "AAPL"
+    assert not any(e.code == "budget_exhausted" for e in brief.errors)
     assert usage.usage.total_tokens >= 100
 
 

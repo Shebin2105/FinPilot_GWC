@@ -1,0 +1,421 @@
+{
+  "label": "reconstructed-from-PDF, partial",
+  "source": "RELIANCE.NS-original.pdf",
+  "ticker": "RELIANCE.NS",
+  "company": "Reliance Industries Limited",
+  "exchange": "NSE",
+  "currency": "INR",
+  "as_of": "2026-12-24",
+  "investment_horizon": "Next 12 months",
+  "evidence": {
+    "1": {
+      "observation": "RELIANCE.NS quote and profile, cap in currency units, volume in shares",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z"
+    },
+    "2": {
+      "observation": "RELIANCE.NS annual financial statements",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2026-03-31"
+    },
+    "3": {
+      "observation": "RELIANCE.NS annual financial statements",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2025-03-31"
+    },
+    "4": {
+      "observation": "RELIANCE.NS quarterly financial statements",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2026-09-30"
+    },
+    "5": {
+      "observation": "RELIANCE.NS quarterly financial statements",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2026-06-30"
+    },
+    "6": {
+      "observation": "RELIANCE.NS quarterly financial statements",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2026-03-31"
+    },
+    "7": {
+      "observation": "RELIANCE.NS quarterly financial statements",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2025-12-31"
+    },
+    "8": {
+      "observation": "RELIANCE.NS quarterly financial statements",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2025-09-30"
+    },
+    "9": {
+      "observation": "RELIANCE.NS quarterly financial statements",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2025-06-30"
+    },
+    "10": {
+      "observation": "Who Is Anant Ambani? Meet the Executive Director of Reliance Industries - BBN Times",
+      "publisher": "bbntimes.com",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "published_on": "2026-11-26"
+    },
+    "11": {
+      "observation": "Repsol, Reliance, ONGC Target 210,000 Bpd at Venezuela's Carabobo",
+      "publisher": "Rigzone.com",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "published_on": "2026-12-18"
+    },
+    "12": {
+      "observation": "Reliance joins ONGC and Repsol in deal to boost Venezuelan oil output",
+      "publisher": "Offshore Technology",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "published_on": "2026-12-17"
+    },
+    "13": {
+      "observation": "RELIANCE.NS daily OHLCV",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2026-12-22"
+    },
+    "14": {
+      "observation": "RELIANCE.NS daily technical indicators",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2026-12-22"
+    },
+    "15": {
+      "observation": "RELIANCE.NS annual financial statements",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2024-03-31"
+    },
+    "16": {
+      "observation": "RELIANCE.NS annual financial statements",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2023-03-31"
+    },
+    "17": {
+      "observation": "RELIANCE.NS quarterly financial statements",
+      "publisher": "Yahoo Finance",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "end": "2025-03-31"
+    },
+    "18": {
+      "observation": "Reliance Industries Stock And 2 Oil Producers Facing China Demand Peak",
+      "publisher": "Simply Wall St.",
+      "retrieved_at": "2026-12-23T19:23Z",
+      "published_on": "2026-12-15"
+    },
+    "19": {
+      "observation": "roa",
+      "publisher": "FinPilot calculator",
+      "retrieved_at": "2026-12-23T19:24Z",
+      "end": "2026-03-31"
+    },
+    "20": {
+      "observation": "roe",
+      "publisher": "FinPilot calculator",
+      "retrieved_at": "2026-12-23T19:24Z",
+      "end": "2026-03-31"
+    },
+    "21": {
+      "observation": "pe",
+      "publisher": "FinPilot calculator",
+      "retrieved_at": "2026-12-23T19:24Z",
+      "end": "2026-12-23"
+    }
+  },
+  "tables": [
+    {
+      "pages": [
+        4,
+        6,
+        7
+      ],
+      "period": "annual",
+      "columns": [
+        [
+          "3",
+          "2025-03-31"
+        ],
+        [
+          "2",
+          "2026-03-31"
+        ]
+      ],
+      "metrics": {
+        "Revenue": [
+          "lakh crore",
+          "9.80",
+          "10.76"
+        ],
+        "Net income": [
+          "crore",
+          "69648",
+          "80775"
+        ],
+        "Operating income": [
+          "lakh crore",
+          "1.12",
+          "1.21"
+        ],
+        "Gross profit": [
+          "lakh crore",
+          "2.42",
+          "2.70"
+        ],
+        "Gross margin": [
+          "%",
+          "24.69",
+          "25.14"
+        ],
+        "Operating margin": [
+          "%",
+          "11.47",
+          "11.28"
+        ],
+        "Net margin": [
+          "%",
+          "7.11",
+          "7.51"
+        ],
+        "Diluted EPS": [
+          "INR/share",
+          "51.47",
+          "59.69"
+        ],
+        "Operating cash flow": [
+          "lakh crore",
+          "1.79",
+          "1.92"
+        ],
+        "Capital expenditure": [
+          "lakh crore",
+          "-1.40",
+          "-1.23"
+        ],
+        "Free cash flow": [
+          "crore",
+          "38736",
+          "69197"
+        ],
+        "Total debt": [
+          "lakh crore",
+          "3.70",
+          "3.98"
+        ],
+        "Cash and equivalents": [
+          "lakh crore",
+          "1.01",
+          "1.37"
+        ],
+        "Net debt": [
+          "lakh crore",
+          "2.69",
+          "2.61"
+        ],
+        "Stockholders equity": [
+          "lakh crore",
+          "8.43",
+          "9.04"
+        ],
+        "Interest coverage": [
+          "x",
+          "5.79",
+          "6.12"
+        ],
+        "EBIT": [
+          "lakh crore",
+          "1.28",
+          "1.47"
+        ],
+        "Interest expense": [
+          "crore",
+          "22121",
+          "24056"
+        ]
+      }
+    },
+    {
+      "pages": [
+        5
+      ],
+      "period": "quarterly",
+      "columns": [
+        [
+          "8",
+          "2025-09-30"
+        ],
+        [
+          "7",
+          "2025-12-31"
+        ],
+        [
+          "6",
+          "2026-03-31"
+        ],
+        [
+          "5",
+          "2026-06-30"
+        ],
+        [
+          "4",
+          "2026-09-30"
+        ]
+      ],
+      "metrics": {
+        "Revenue": [
+          "lakh crore",
+          "2.59",
+          "2.69",
+          "2.99",
+          "3.12",
+          "3.33"
+        ],
+        "Diluted EPS": [
+          "INR/share",
+          "13.42",
+          "13.78",
+          "12.54",
+          "15.48",
+          "18.88"
+        ],
+        "Net income": [
+          "crore",
+          null,
+          "18645",
+          "16971",
+          "20946",
+          "25548"
+        ]
+      }
+    },
+    {
+      "pages": [
+        6
+      ],
+      "period": "quarterly",
+      "columns": [
+        [
+          "6",
+          "2026-03-31"
+        ],
+        [
+          "4",
+          "2026-09-30"
+        ]
+      ],
+      "metrics": {
+        "Total debt": [
+          "lakh crore",
+          "3.98",
+          "4.05"
+        ],
+        "Cash and equivalents": [
+          "lakh crore",
+          "1.37",
+          "1.82"
+        ],
+        "Net debt": [
+          "lakh crore",
+          "2.61",
+          "2.24"
+        ]
+      }
+    },
+    {
+      "pages": [
+        8,
+        9
+      ],
+      "period": "quote date",
+      "columns": [
+        [
+          "1",
+          "2026-12-23"
+        ]
+      ],
+      "metrics": {
+        "Quote price": [
+          "INR",
+          "1235.00"
+        ],
+        "Market capitalization": [
+          "lakh crore",
+          "16.71"
+        ],
+        "Enterprise value": [
+          "lakh crore",
+          "21.01"
+        ],
+        "Trailing P/E": [
+          "x",
+          "20.35"
+        ],
+        "Trailing P/S": [
+          "x",
+          "1.39"
+        ],
+        "Price / book": [
+          "x",
+          "1.77"
+        ],
+        "EV/EBITDA": [
+          "x",
+          "11.24"
+        ]
+      }
+    },
+    {
+      "pages": [
+        1,
+        9
+      ],
+      "period": "daily",
+      "columns": [
+        [
+          "13",
+          "2025-12-24"
+        ],
+        [
+          "13",
+          "2026-12-22"
+        ]
+      ],
+      "metrics": {
+        "Unadjusted closing price": [
+          "INR",
+          "1558.20",
+          "1235.00"
+        ]
+      }
+    },
+    {
+      "pages": [
+        10
+      ],
+      "period": "daily",
+      "columns": [
+        [
+          "14",
+          "2026-12-22"
+        ]
+      ],
+      "metrics": {
+        "14-session RSI": [
+          "0–100",
+          "31.3"
+        ]
+      }
+    }
+  ]
+}

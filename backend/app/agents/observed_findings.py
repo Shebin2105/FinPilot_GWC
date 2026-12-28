@@ -1,5 +1,6 @@
 """Render limited, sourced observations when specialist synthesis fails."""
 
+from decimal import Decimal, InvalidOperation
 from math import isfinite
 import re
 from typing import Any
@@ -41,7 +42,15 @@ def _statement_observation(row: dict[str, Any], specialist: Specialist) -> str:
         if value is None and key in _STATEMENT_FIELDS:
             statement, field = _STATEMENT_FIELDS[key]
             value = (row.get("key_lines") or {}).get(statement, {}).get(field)
-        if _numeric(value) and (key in _RATIOS or row.get("currency")):
+        # Filing adapters serialize exact Decimal values as strings.
+        if isinstance(value, str):
+            try:
+                value = Decimal(value)
+            except InvalidOperation:
+                continue
+        if isinstance(value, Decimal) and (not value.is_finite() or abs(value.adjusted()) > 50):
+            continue
+        if (_numeric(value) or isinstance(value, Decimal)) and (key in _RATIOS or row.get("currency")):
             rendered = f"{value:.2f}x" if key in _RATIOS else f"{value:,.2f} {row['currency']}"
             values.append(f"{name} {rendered}")
     frequency = row.get("frequency")
@@ -81,9 +90,9 @@ def observed_findings(
     preferred_tools = {
         "fundamental": ("financial_data",),
         "valuation": ("market_data", "financial_data"),
-        "risk": ("financial_data", "historical_prices"),
+        "risk": ("financial_data", "technical_indicators", "historical_prices"),
         "technical": ("technical_indicators", "historical_prices"),
-        "news": ("news_search",),
+        "news": ("tavily_search", "news_search"),
     }
     claims: list[Claim] = []
     seen: set[str] = set()
@@ -97,8 +106,14 @@ def observed_findings(
             if tool == "financial_data":
                 statement = _statement_observation(row, specialist)
             elif tool == "technical_indicators":
-                statement = _indicator_observation(row, item)
-            elif tool == "news_search":
+                if specialist == "risk":
+                    values = [f"{p.metric} {p.value:.2%}" for p in item.observations
+                              if p.metric in {"Maximum drawdown", "Annualized volatility",
+                                              "Annualized downside deviation"} and p.unit == "fraction"]
+                    statement = f"Risk through {item.period.end}: " + ", ".join(values) if values and item.period else ""
+                else:
+                    statement = _indicator_observation(row, item)
+            elif tool in {"news_search", "tavily_search"}:
                 headline = row.get("headline")
                 published = item.source.published_at
                 statement = (
@@ -116,6 +131,6 @@ def observed_findings(
                     evidence_ids=[item.evidence_id],
                 ))
                 added += 1
-                if added == (2 if tool in {"financial_data", "news_search"} else 1):
+                if added == (2 if tool in {"financial_data", "news_search", "tavily_search"} else 1):
                     break
     return claims

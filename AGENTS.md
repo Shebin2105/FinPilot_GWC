@@ -160,3 +160,15 @@ Keep requests, configuration and existing functionality stable across phases.
 Update PROGRESS.md after meaningful changes with actual results, not assumed completion.
 
 After each phase, report changed files, tests, remaining issues and next steps concisely. Wait for approval before starting the next phase.
+
+## Persistent Project Context
+
+- Read FINPILOT_CONTEXT.md for project architecture,
+  objectives, requirements and development decisions.
+- Read PROGRESS.md for current implementation status.
+- Prioritize current source code and verified test
+  results over historical project context.
+- Inspect only files relevant to the current task.
+- Update PROGRESS.md after significant implementations.
+- Update FINPILOT_CONTEXT.md when long-term architectural
+  decisions or project requirements change.

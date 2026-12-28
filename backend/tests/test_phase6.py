@@ -22,7 +22,7 @@ from app.models.schemas import Claim, EvidenceConflict, FinalReport, ResearchBri
 from app.tools.contracts import as_tool, dcf
 from app.workflow.aggregation import AggregatedResearch, aggregate_research
 from test_phase4 import AS_OF, _cfg, _mock_tools
-from test_phase5 import _replace_tool, _request, _workflow
+from test_phase5 import _replace_tool, _request, _session_days, _with_quote, _with_sessions, _workflow
 
 CUTOFF = date(2025, 12, 31)
 STAMP = datetime(2026, 1, 15, tzinfo=timezone.utc)
@@ -31,7 +31,8 @@ STAMP = datetime(2026, 1, 15, tzinfo=timezone.utc)
 def _record(eid, *, value="125000000", year=2025):
     period = FinancialPeriod(end=date(year, 9, 30), label="annual")
     return Evidence(
-        evidence_id=eid, source=Source(name="Example filings", url="https://example.org/filing", retrieved_at=STAMP),
+        evidence_id=eid, source=Source(name="Example filings", url="https://example.org/filing", retrieved_at=STAMP,
+                                      published_on=date(year, 11, 5)),
         observation="Filed results", period=period,
         observations=[FinancialObservation(metric="Revenue", value=value, unit="USD", period=period)],
     )
@@ -153,37 +154,25 @@ def _news_findings(schema):
     ])
 
 
-def example_workflow():
+def example_workflow(*, capture_prompts=None):
     tools = _mock_tools()
     originals = {tool.name: tool for tool in tools}
-    end_session = AS_OF - timedelta(days=1)
-    while end_session.weekday() >= 5:
-        end_session -= timedelta(days=1)
+    days = _session_days()
+    latest_year = AS_OF.year if AS_OF > date(AS_OF.year, 11, 15) else AS_OF.year - 1
 
     def market_data(ticker: str):
-        result = originals["market_data"].invoke({"ticker": ticker})
-        row = result["data"][0]
-        timestamp = datetime.combine(end_session, datetime.min.time(), tzinfo=timezone.utc)
-        row.update(price=212, market_cap=325_000_000, as_of=timestamp.isoformat(), timing="historical")
-        period = FinancialPeriod(end=timestamp.date(), label="quote date")
-        record = Evidence.model_validate(result["evidence"][0])
-        record.observations = [
-            FinancialObservation(metric=metric, value=value, unit="USD", period=period, as_of=timestamp,
-                                 price_basis="session_close" if metric == "Quote price" else None)
-            for metric, value in (("Quote price", 212), ("Market capitalization", 325_000_000))
-        ]
-        result["evidence"] = [record.model_dump(mode="json")]
-        return result
+        return _with_quote(originals["market_data"].invoke({"ticker": ticker}))
 
     def financial_data(ticker: str, frequency: str = "annual"):
         result = originals["financial_data"].invoke({"ticker": ticker, "frequency": frequency})
         original = Evidence.model_validate(result["evidence"][0])
         row = result["data"][0]
         for index, (year, revenue, margin, cash, debt, liquidity) in enumerate((
-            (2025, 125, ".22", 27, 56, "1.15"), (2024, 100, ".18", 19, 61, "1.05"),
+            (latest_year, 125, ".22", 27, 56, "1.15"), (latest_year - 1, 100, ".18", 19, 61, "1.05"),
         )):
             eid = original.evidence_id if index == 0 else f"{original.evidence_id}-prior"
             period = FinancialPeriod(end=date(year, 9, 30), label=frequency)
+            profit = int(revenue * 1_000_000 * Decimal(margin))
             observations = [
                 FinancialObservation(
                     metric=metric, value=value, unit=unit, period=period,
@@ -191,27 +180,33 @@ def example_workflow():
                 )
                 for metric, value, unit in (
                     ("Revenue", revenue * 1_000_000, "USD"), ("Net margin", margin, "fraction"),
+                    ("Net income", profit, "USD"),
                     ("Operating cash flow", cash * 1_000_000, "USD"), ("Total debt", debt * 1_000_000, "USD"),
                     ("Current ratio", liquidity, "x"), ("Free cash flow", (cash - 6) * 1_000_000, "USD"),
                 )
             ]
-            record = original.model_copy(update={"evidence_id": eid, "period": period, "observations": observations})
+            source = original.source.model_copy(update={"published_on": date(year, 11, 15)})
+            record = original.model_copy(update={"evidence_id": eid, "period": period,
+                                                 "source": source, "observations": observations})
             if index == 0:
                 result["data"].clear()
                 result["evidence"].clear()
-            result["data"].append({**row, "end": period.end.isoformat(), "evidence_id": eid})
+            result["data"].append({**row, "end": period.end.isoformat(), "evidence_id": eid,
+                                   "statements": {"income": {"Total Revenue": revenue * 1_000_000,
+                                                             "Net Income": profit}}})
             result["evidence"].append(record.model_dump(mode="json"))
         return result
 
     def technical_indicators(ticker: str, start: str, end: str):
         result = originals["technical_indicators"].invoke({"ticker": ticker, "start": start, "end": end})
         record = Evidence.model_validate(result["evidence"][0])
-        record.period = FinancialPeriod(start=end_session - timedelta(days=90), end=end_session)
+        record.period = FinancialPeriod(start=days[0], end=days[-1])
+        result["data"][0]["metrics"] = {"rsi14": 53.43578, "histogram": -1.67705, "volume_change": .12}
         record.observations = [
             FinancialObservation(metric=metric, value=value, unit=unit, period=record.period,
                                  method=f"{metric} calculated from daily unadjusted OHLCV")
             for metric, value, unit in (
-                ("14-session RSI", 45, "0–100"), ("MACD histogram", "-1.2", "USD"),
+                ("14-session RSI", 53.43578, "0–100"), ("MACD histogram", "-1.67705", "USD"),
                 ("Recent versus prior 20-session average volume", ".12", "fraction"),
             )
         ]
@@ -219,21 +214,7 @@ def example_workflow():
         return result
 
     def historical_prices(ticker: str, start: str, end: str):
-        result = originals["historical_prices"].invoke({"ticker": ticker, "start": start, "end": end})
-        record = Evidence.model_validate(result["evidence"][0])
-        bars = result["data"][0]["bars"]
-        prior = end_session - timedelta(days=140)
-        bars[0]["date"], bars[-1]["date"] = prior.isoformat(), end_session.isoformat()
-        for offset, bar in enumerate(bars[1:-1], start=1):
-            bar["date"] = (prior + timedelta(weeks=offset)).isoformat()
-        record.period = FinancialPeriod(start=prior, end=end_session)
-        record.observations = [
-            FinancialObservation(metric="Unadjusted closing price", value=bar["close"], unit="USD",
-                                 period=FinancialPeriod(end=bar["date"], label="daily"), price_basis="session_close")
-            for bar in (result["data"][0]["bars"][0], result["data"][0]["bars"][-1])
-        ]
-        result["evidence"] = [record.model_dump(mode="json")]
-        return result
+        return _with_sessions(originals["historical_prices"].invoke({"ticker": ticker, "start": start, "end": end}))
 
     tools = _replace_tool(tools, "financial_data", financial_data)
     tools = _replace_tool(tools, "market_data", market_data)
@@ -242,8 +223,10 @@ def example_workflow():
     tools = [as_tool(dcf) if tool.name == "dcf" else tool for tool in tools]
 
     def use_scenario(role, messages):
+        if capture_prompts is not None:
+            capture_prompts[role, "tools"] = messages[0].content
         if role == "valuation" and len(messages) == 2:
-            return AIMessage(content="", tool_calls=[{
+            return AIMessage(content="", usage_metadata={"input_tokens": 1680, "output_tokens": 85, "total_tokens": 1765}, tool_calls=[{
                 "name": "dcf", "id": "synthetic-scenario",
                 "args": {"cash_flows": [21_000_000, 23_000_000, 25_000_000], "discount_rate": 0.10,
                          "terminal_growth": 0.02, "unit": "USD", "cash_flow_basis": "fcff"},
@@ -251,6 +234,8 @@ def example_workflow():
         return None
 
     def select(role, model, schema, messages, calls):
+        if capture_prompts is not None:
+            capture_prompts[role, schema.__name__] = messages[0].content
         if schema is ReportDraft:
             findings = _exposed(messages)
             ids = {role: item["id"] for item in reversed(findings) for role in item["roles"]}
@@ -263,7 +248,10 @@ def example_workflow():
                      "The filings do not isolate how much pricing and sales mix each contributed"),
                     ("technical", ["technical"], "Soft near-term momentum tempers the longer price advance",
                      "The indicator window does not establish that the longer trend has reversed"),
-                    ("news", ["news"], "The product launch could support demand if customers adopt it",
+                    ("news", ["news"], "The company announced a product launch. Its contribution to sales depends "
+                     "on whether customers adopt the product and whether purchases add to existing demand. "
+                     "The announcement alone cannot establish how much new business the launch will generate "
+                     "or when customers might place orders.",
                      "The announcement gives no sales guidance"),
                     ("valuation", ["valuation"], "The cash flow scenario illustrates how much the valuation depends on future growth and discounting",
                      "Projected cash flows are assumptions, and the scenario does not establish an earnings multiple"),
@@ -306,6 +294,38 @@ def example_workflow():
     return _workflow(structured_hook=select, bound_hook=use_scenario, tools=tools)
 
 
+def test_output_depth_covers_all_roles_without_expanding_tool_calls():
+    from app.agents.prompts import REPORT_GENERATOR_PROMPT
+
+    prompts = {}
+    workflow, _ = example_workflow(capture_prompts=prompts)
+    report = workflow.session().start(_request())["report"]
+    assert report.generation_mode == "model_assisted"
+    for role in ("fundamental", "technical", "valuation", "risk", "news"):
+        prompt = prompts[role, "SpecialistDraft"]
+        assert "up to six distinct findings" in prompt
+        assert "Return fewer when evidence is thin" in prompt
+        assert "Never add filler" in prompt
+        assert "Cite exact evidence_id" in prompt
+    assert "cash conversion, reinvestment" in prompts["fundamental", "SpecialistDraft"]
+    assert "short-term momentum" in prompts["technical", "SpecialistDraft"]
+    assert "benchmark fit" in prompts["valuation", "SpecialistDraft"]
+    for role in ("clarifier", "supervisor"):
+        assert any("Use available output tokens" in prompt for (agent, _), prompt in prompts.items()
+                   if agent == role), role
+    assert "Merge syndicated coverage" in prompts["news", "SpecialistDraft"]
+    assert "monitoring indicator" in prompts["risk", "SpecialistDraft"]
+    assert "under forty words" not in prompts["report_generator", "ReportDraft"]
+    for key, prompt in prompts.items():
+        assert (REPORT_GENERATOR_PROMPT in prompt) == (key == ("report_generator", "ReportDraft"))
+        if key[1] == "tools":
+            assert "up to six distinct findings" not in prompt
+    news = [item for item in report.analysis if item.scope == "news"]
+    assert len(news) == 1 and news[0].references
+    assert len(news[0].interpretation.split()) > 40
+    assert "whether customers adopt the product" in render_markdown(report)
+
+
 def test_full_query_to_report_with_all_five_specialists():
     workflow, calls = example_workflow()
     state = workflow.session().start(_request(), research_id="phase6-demo")
@@ -329,7 +349,9 @@ def test_full_query_to_report_with_all_five_specialists():
     assert text.count("Projected annual cash flows in order") == 1
     assert [item.topic for item in report.executive_summary[:2]] == ["Overall takeaway", "Business performance"]
     assert report.coverage.risk_categories["regulatory"] == "unassessed"
-    assert any(claim.severity == "moderate" for claim in report.claims)
+    # Keep the supported exposure while discarding the model's unmeasured risk label.
+    assert any(c.risk_category == "financial" and c.implication for c in report.claims)
+    assert all(c.severity is None for c in report.claims)
     fallback = _report(state["aggregation"])
     assert {item.scope for item in fallback.analysis} >= {"technical", "news", "synthesis"}
     assert "Operating cash flow rose while total debt fell" in render_markdown(fallback)
@@ -481,11 +503,18 @@ def test_rejected_provider_call_leaves_token_reservation_for_report():
 
     with execution.active():
         with pytest.raises(RuntimeError):
-            execution.model(limited, agent="risk", model="model-a", reserve=9000, timeout=1)
+            execution.model(limited, agent="risk", model="model-a", reserve=7500, estimated_input=3000, timeout=1)
         assert execution.usage().charged_tokens == 0
-        with pytest.raises(ExecutionLimit, match="reservation"):
-            execution.model(lambda: None, agent="risk", model="model-b", reserve=9001, timeout=1)
-        execution.model(lambda: None, agent="report_generator", model="model-b", reserve=9001, timeout=1)
+        assert execution.role_remaining("risk") == 7500
+        with pytest.raises(ExecutionLimit, match="Role allocation"):
+            execution.model(lambda: None, agent="risk", model="model-b", reserve=7501, timeout=1)
+        execution.model(lambda: None, agent="report_generator", model="model-b", reserve=6500,
+                        estimated_input=5499, timeout=1)
+        assert execution.usage().bucket_tokens["report_generator"] == execution.usage().charged_tokens == 6500
+        assert "emergency" not in execution.usage().bucket_tokens
+        with pytest.raises(ExecutionLimit, match="Workflow token reservation"):
+            execution.model(lambda: pytest.fail("overspend"), agent="risk", model="model-b", reserve=3501, timeout=1)
+        assert execution.role_remaining("risk") == 7500
     assert calls == ["limited"]
     assert execution.usage().llm_calls == 2
 

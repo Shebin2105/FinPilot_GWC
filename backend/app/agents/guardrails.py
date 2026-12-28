@@ -5,17 +5,20 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import json
 import logging
+import random
 import re
 import time
 import unicodedata
 from typing import Any, Literal, TypeVar
 
 from langchain_core.messages import BaseMessage, HumanMessage
+from langchain_core.runnables import RunnableLambda
 from pydantic import BaseModel, ValidationError
 
-from app.core.config import Settings
-from app.core.llm import AgentRole, extract_token_usage, get_role_llm, role_models
-from app.core.execution import ExecutionLimit, execution_context
+from app.core.config import INTAKE_ROLES, Settings
+from app.core.llm import AgentRole, ProviderFailure, extract_token_usage, get_role_llm, role_models, wire_messages
+from app.core.execution import ExecutionLimit, ProviderGate, execution_context
+from app.core.telemetry import Invocation, emit, retry_index, usage_fields
 from app.models.evidence import Evidence
 from app.models.schemas import AgentUsageRecord, ResearchError, TokenUsage
 
@@ -101,9 +104,12 @@ def redact_secrets(text: str, config: Settings | None = None) -> str:
     redacted = text
     if config is not None:
         for secret in (
+            config.sarvam_api_key.get_secret_value(),
+            config.deepseek_api_key.get_secret_value(),
             config.groq_api_key.get_secret_value(),
             config.openai_api_key.get_secret_value(),
             config.finnhub_api_key.get_secret_value(),
+            config.tavily_api_key.get_secret_value(),
         ):
             if secret and len(secret) >= 4:
                 redacted = redacted.replace(secret, "[REDACTED]")
@@ -203,6 +209,8 @@ def make_error(
 
 def classify_provider_error(exc: Exception) -> tuple[str, bool]:
     """Map provider/parsing exceptions to stable (code, retryable) pairs."""
+    if isinstance(exc, ProviderFailure):
+        return exc.code, exc.code in {"rate_limit", "timeout", "connection_error", "provider_error"}
     if isinstance(exc, ExecutionLimit):
         return exc.code, exc.code == "timeout"
     if isinstance(exc, TimeoutError):
@@ -244,6 +252,7 @@ class AgentBudget:
     llm_calls: int = 0
     llm_attempts: int = 0
     tool_calls: int = 0
+    estimated_input: int | None = None
     models_used: list[str] = field(default_factory=list)
     seen_calls: set[str] = field(default_factory=set)
     research_id: str | None = None  # logging/tracing only
@@ -263,7 +272,7 @@ class AgentBudget:
         return self.remaining_seconds() <= 0
 
     def is_token_exhausted(self) -> bool:
-        return self.total_tokens >= self.token_budget
+        return self.agent not in INTAKE_ROLES and self.total_tokens >= self.token_budget
 
     def record_model(self, model: str) -> None:
         if model and model not in self.models_used:
@@ -327,34 +336,62 @@ def log_agent_event(
     logger.info("agent=%s event=%s %s", agent, event, json.dumps(safe_fields, default=str))
 
 
-_STOP_MODEL_CODES = {"auth_error", "budget_exhausted", "llm_limit_reached"}
+_STOP_MODEL_CODES = {"cancelled", "invalid_request", "live_budget", "auth_error", "budget_exhausted", "llm_limit_reached"}
 
 
 def stop_model_attempts(code: str, budget: AgentBudget) -> bool:
     return code in _STOP_MODEL_CODES or budget.is_timed_out()
 
 
-def model_prompt_cost(messages: list[BaseMessage], schema: Any) -> tuple[int, int]:
-    """Estimate local input tokens and compute a conservative workflow reservation."""
-    payload = [message.model_dump(mode="json", exclude_none=True) for message in messages]
-    encoded = json.dumps([payload, schema], ensure_ascii=False, separators=(",", ":"), default=str)
-    byte_count = len(encoded.encode("utf-8"))
-    framing = 256 + 32 * len(messages)
-    return (byte_count + 2) // 3 + framing // 4, byte_count + framing
+def model_prompt_cost(messages: list[BaseMessage], schema: Any) -> int:
+    """Estimate model input once, including schemas, tool history and framing.
+
+    This is a preflight estimate, never a measured count. Use the same message
+    representation as the provider, excluding LangChain's local metadata.
+    """
+    encoded = json.dumps([wire_messages(messages), schema], ensure_ascii=False,
+                         separators=(",", ":"), default=str)
+    estimate = (len(encoded.encode("utf-8")) + 2) // 3 + 64 + 8 * len(messages)
+    execution = execution_context.get()
+    if execution and execution.config.managed_chat:
+        estimate += max(64, (estimate + 9) // 10)
+    return estimate
+
+
+def role_capacity(budget: AgentBudget) -> int:
+    """The current attempt and every earlier attempt draw on the same role."""
+    remaining = budget.remaining_tokens()
+    execution = execution_context.get()
+    if execution and budget.agent not in INTAKE_ROLES:
+        remaining = min(remaining, execution.role_remaining(budget.agent))
+    return remaining
 
 
 def model_call_limits(
     messages: list[BaseMessage], schema: Any, budget: AgentBudget, output_limit: int,
     *, keep_tokens: int = 0,
-) -> tuple[int, int]:
-    """Cap a reply while leaving any requested reserve for the final specialist draft."""
-    if execution_context.get() is None and not keep_tokens:
-        return min(output_limit, budget.remaining_tokens()), 0
-    estimated, reservation = model_prompt_cost(messages, schema) if execution_context.get() else (0, 0)
-    max_tokens = min(output_limit, budget.remaining_tokens() - estimated - keep_tokens)
-    if max_tokens < MIN_REPLY_TOKENS:
-        raise ExecutionLimit("budget_exhausted", "Agent token allowance has insufficient room for prompt and reply")
-    return max_tokens, reservation + max_tokens if reservation else 0
+) -> tuple[int | None, int]:
+    """Size a request from its own role balance, with optional space for its final draft."""
+    budget.estimated_input = None
+    if budget.agent in INTAKE_ROLES:
+        return None, 0
+    if keep_tokens < 0:
+        raise ValueError("Negative draft allowance")
+    if execution_context.get() is None:
+        available = budget.remaining_tokens() - keep_tokens
+        return min(output_limit, max(0, available)), 0
+    estimated = model_prompt_cost(messages, schema)
+    remaining = role_capacity(budget)
+    reply = min(output_limit, remaining - estimated - keep_tokens)
+    if reply < MIN_REPLY_TOKENS:
+        raise ExecutionLimit(
+            "budget_exhausted",
+            f"Agent token allowance has insufficient room for prompt and reply "
+            f"(remaining={remaining}, estimated_input={estimated}, held_for_draft={keep_tokens}, "
+            f"minimum_reply={MIN_REPLY_TOKENS})",
+        )
+    budget.estimated_input = estimated
+    return reply, estimated + reply
 
 
 def invoke_research_model(
@@ -366,29 +403,82 @@ def invoke_research_model(
     *,
     reservation: int,
 ) -> Any:
-    """Route Phase 5 model attempts through shared admission and count actual responses."""
+    """One application retry loop. Every sent attempt passes admission and accounting."""
     execution = execution_context.get()
-    if execution is not None and budget.llm_attempts >= config.agent_llm_limit:
-        raise ExecutionLimit("llm_limit_reached")
-    budget.llm_attempts += 1
-    try:
-        if execution is None:
-            response = runnable.invoke(messages)
-        else:
-            response = execution.model(
-                lambda: runnable.invoke(messages),
-                agent=budget.agent, model=model, reserve=reservation,
-                timeout=min(budget.remaining_seconds(), config.llm_timeout_seconds),
+    managed = config.managed_chat
+    repair = config.active_stage in {"repair", "supervisor_repair"} or (
+        budget.agent == "answering" and budget.llm_attempts > 0
+    )
+    retries = config.llm_max_retries if managed and not repair else 0
+
+    def send():
+        token = retry_index.set(attempt_number)
+        started = time.monotonic()
+        result = None
+        failure = None
+        try:
+            result = runnable.invoke(messages)
+            return result
+        except Exception as exc:
+            failure, _ = classify_provider_error(exc)
+            raise
+        finally:
+            retry_index.reset(token)
+            if not managed:
+                raw = result.get("raw") if isinstance(result, dict) else result
+                usage = extract_token_usage(raw)
+                metadata = getattr(raw, "response_metadata", {}) or {}
+                details = metadata.get("token_usage") or {}
+                if not details and usage["total_tokens"]:
+                    details = dict(prompt_tokens=usage["input_tokens"], completion_tokens=usage["output_tokens"])
+                if isinstance(result, dict) and result.get("parsing_error"):
+                    failure = "malformed_output"
+                if budget.agent in INTAKE_ROLES and metadata.get("finish_reason") == "length":
+                    failure = "output_truncated"
+                effort = "high" if budget.agent == "supervisor" else "low"
+                emit(Invocation(agent=budget.agent, model=model, provider=config.llm_provider,
+                                reasoning_effort=effort if model.startswith("openai/gpt-oss-") else None,
+                                retry_count=attempt_number, latency_ms=(time.monotonic()-started)*1000,
+                                finish_reason=metadata.get("finish_reason"), success=failure is None,
+                                error_code=failure, tool_calls=len(getattr(raw, "tool_calls", [])),
+                                **usage_fields(config, details)))
+
+    for retry in range(retries + 1):
+        attempt_number = retry + int(repair)
+        if budget.llm_attempts >= config.agent_llm_limit:
+            raise ExecutionLimit("llm_limit_reached")
+        if budget.is_timed_out():
+            raise ExecutionLimit("timeout")
+        budget.llm_attempts += 1
+        try:
+            response = send() if execution is None else execution.model(
+                send, agent=budget.agent, model=model, reserve=reservation, estimated_input=budget.estimated_input,
+                timeout=budget.remaining_seconds(),
             )
-    except ExecutionLimit:
-        raise
-    except Exception:
-        if execution is not None:
-            budget.record_usage({}, model=model)
-        raise
-    raw = response.get("raw") if isinstance(response, dict) else response
-    budget.record_usage(extract_token_usage(raw), model=model)
-    return response
+        except ExecutionLimit:
+            raise
+        except Exception as exc:
+            if execution is not None or managed:
+                budget.record_usage({}, model=model)
+            code, transient = classify_provider_error(exc)
+            if (not transient or retry == retries or code == "malformed_output"
+                    or budget.llm_attempts >= config.agent_llm_limit):
+                raise
+            delay = 0.4 * 2**retry + random.uniform(0, 0.25)
+            if getattr(exc, "retry_after", None) is not None:
+                delay = max(delay, ProviderGate._retry_seconds(exc))
+            if delay >= budget.remaining_seconds():
+                raise
+            if execution is None:
+                time.sleep(delay)
+            elif execution.cancelled.wait(delay):
+                raise ExecutionLimit("cancelled")
+            continue
+        raw = response.get("raw") if isinstance(response, dict) else response
+        budget.record_usage(extract_token_usage(raw), model=model)
+        if (managed or budget.agent in INTAKE_ROLES) and getattr(raw, "response_metadata", {}).get("finish_reason") == "length":
+            raise ExecutionLimit("output_truncated", "Completion limit reached before a usable answer")
+        return response
 
 
 def _failure_hint(source: Any, config: Settings) -> str:
@@ -417,6 +507,7 @@ def _try_model(
     json_repair: bool,
     structured_method: Literal["function_calling", "json_schema"],
     provider_schema: dict[str, Any] | None,
+    repair_messages: list[BaseMessage] | None,
 ) -> tuple[T | None, bool]:
     """Run one model with a bounded same-model retry on malformed output.
 
@@ -426,7 +517,9 @@ def _try_model(
     structured: Any = None
     attempt_messages = messages
     schema_definition = provider_schema if provider_schema is not None else schema.model_json_schema()
-    for attempt in range(MAX_MALFORMED_RETRIES + 1):
+    # Answering owns its single correction because it can preserve valid fields.
+    attempts = 1 if role == "answering" else MAX_MALFORMED_RETRIES + 1
+    for attempt in range(attempts):
         if budget.is_timed_out():
             errors.append(
                 make_error(role, "timeout", "Agent execution timeout reached", config=config)
@@ -437,8 +530,12 @@ def _try_model(
                 make_error(role, "budget_exhausted", "Token budget exhausted", config=config)
             )
             return None, True
+        if attempt and config.managed_chat:
+            config = config.for_stage("supervisor_repair" if role == "supervisor" else "repair")
+        elif attempt and role in INTAKE_ROLES:
+            config = config.model_copy(update={"active_stage": "repair"})
         max_tokens: int | None = None
-        if llm_factory is None:
+        if llm_factory is None and role not in INTAKE_ROLES:
             # Injected factories keep their own settings; real models get a capped reply.
             max_tokens = min(config.agent_output_tokens, budget.remaining_tokens())
             if max_tokens < MIN_REPLY_TOKENS:
@@ -459,13 +556,19 @@ def _try_model(
                 attempt_messages, schema_definition if method != "json_mode" else {},
                 budget, config.agent_output_tokens,
             )
-            if structured is None or llm_factory is None or method == "json_mode":
+            if structured is None or llm_factory is None or method == "json_mode" or role in INTAKE_ROLES:
                 llm = (
                     llm_factory(model_name)
                     if llm_factory is not None
                     else get_role_llm(role, config, model=model_name, max_tokens=capped_reply)
                 )
-                if method == "json_schema" and provider_schema is not None and llm_factory is None:
+                if role in INTAKE_ROLES and llm_factory is None:
+                    structured = _groq_intake_runnable(llm, schema, schema_definition)
+                elif config.managed_chat and provider_schema is not None and llm_factory is None:
+                    structured = llm.with_structured_output(
+                        schema, method=method, include_raw=True, provider_schema=provider_schema,
+                    )
+                elif method == "json_schema" and provider_schema is not None and llm_factory is None:
                     structured = llm.with_structured_output(
                         provider_schema, method=method, include_raw=True, strict=True,
                     )
@@ -478,6 +581,8 @@ def _try_model(
         except Exception as exc:  # noqa: BLE001 - isolate provider errors cleanly
             code, retryable = classify_provider_error(exc)
             detail = exc.detail if isinstance(exc, ExecutionLimit) else ""
+            if isinstance(exc, ProviderFailure) and exc.schema_keyword:
+                detail = f"HTTP 400: unsupported JSON schema keyword {exc.schema_keyword}"
             errors.append(
                 make_error(
                     role,
@@ -496,9 +601,10 @@ def _try_model(
                 code=code,
                 retryable=retryable,
             )
-            if code != "malformed_output" or structured is None:
+            if code not in {"malformed_output", "output_truncated"} or structured is None:
                 return None, stop_model_attempts(code, budget)
-            failure = "the structured tool call could not be parsed"
+            failure = ("the reply was truncated, return only essential fields" if code == "output_truncated"
+                       else "the structured tool call could not be parsed")
         else:
             parsed: Any = None
             if isinstance(response, dict) and "raw" in response:
@@ -557,7 +663,9 @@ def _try_model(
                     )
                     return validated, False
 
-        if attempt < MAX_MALFORMED_RETRIES:
+        if attempt + 1 < attempts:
+            if role == "supervisor" and config.managed_chat and config.active_stage == "supervisor_repair":
+                return None, True
             log_agent_event(
                 role,
                 "malformed_retry",
@@ -565,7 +673,17 @@ def _try_model(
                 research_id=budget.research_id,
                 model=model_name,
             )
-            repair_request = "Reply again using only the required structured output, matching the schema exactly."
+            if role in {"supervisor", "valuation"} and config.managed_chat and repair_messages:
+                # The caller supplies a smaller, independently grounded request.
+                # Never replay partial JSON or spend the final report admission.
+                runtime = execution_context.get()
+                if runtime and runtime.usage().remaining_llm_calls < 2:
+                    return None, True
+                if role_capacity(budget) < model_prompt_cost(repair_messages, schema_definition) + 512:
+                    return None, True
+                attempt_messages = repair_messages
+                continue
+            repair_request = "Return one JSON object matching the required schema exactly."
             if json_repair:
                 repair_request = "Return one JSON object matching this schema: " + json.dumps(
                     schema_definition, ensure_ascii=False, separators=(",", ":"),
@@ -583,6 +701,47 @@ def _try_model(
     return None, False
 
 
+def _groq_intake_runnable(llm, schema: type[BaseModel], definition: dict[str, Any]):
+    """Parse the complete response before accounting, without partial JSON recovery."""
+    response_format = {
+        "type": "json_schema",
+        "json_schema": {"name": schema.__name__, "schema": definition, "strict": True},
+    }
+
+    def parse(raw):
+        try:
+            data = json.loads(raw.content)
+            if not isinstance(data, dict) or data.keys() != schema.model_fields.keys():
+                raise ValueError("Unexpected or missing intake fields")
+            parsed = schema.model_validate(data, strict=True, context={"provider": "groq"})
+        except (TypeError, ValueError) as exc:
+            return {"raw": raw, "parsed": None, "parsing_error": exc}
+        return {"raw": raw, "parsed": parsed, "parsing_error": None}
+
+    return llm.bind(response_format=response_format) | RunnableLambda(parse)
+
+
+def _groq_intake_schema(schema: type[BaseModel]) -> dict[str, Any]:
+    """Close every object for Groq strict mode. Enforce length bounds locally."""
+    definition = schema.model_json_schema()
+
+    def close(node):
+        if isinstance(node, list):
+            for item in node:
+                close(item)
+        elif isinstance(node, dict):
+            for key in ("default", "minLength", "maxLength", "minItems", "maxItems"):
+                node.pop(key, None)
+            if node.get("type") == "object":
+                node["required"] = list(node["properties"])
+                node["additionalProperties"] = False
+            for value in node.values():
+                close(value)
+
+    close(definition)
+    return definition
+
+
 def invoke_structured_with_fallback(
     role: AgentRole,
     schema: type[T],
@@ -594,9 +753,18 @@ def invoke_structured_with_fallback(
     json_repair: bool = False,
     structured_method: Literal["function_calling", "json_schema"] = "function_calling",
     provider_schema: dict[str, Any] | None = None,
+    repair_messages: list[BaseMessage] | None = None,
 ) -> tuple[T | None, list[ResearchError]]:
     """Invoke role models in order with structured output validation and fallback."""
     errors: list[ResearchError] = []
+    if role in INTAKE_ROLES:
+        config = config.for_stage(role)
+        if llm_factory is None and not config.groq_api_key.get_secret_value().strip():
+            return None, [make_error(role, "config_error", "Set GROQ_API_KEY in backend/.env", config=config)]
+        structured_method = "json_schema"
+        provider_schema = _groq_intake_schema(schema)
+        # Keep the same closed contract on repair instead of downgrading to JSON mode.
+        json_repair = False
     try:
         models = role_models(role, config)
     except ValueError as exc:
@@ -614,7 +782,7 @@ def invoke_structured_with_fallback(
     for model_name in models:
         validated, stop_all = _try_model(
             role, schema, messages, config, budget, model_name, llm_factory, errors,
-            json_repair, structured_method, provider_schema,
+            json_repair, structured_method, provider_schema, repair_messages,
         )
         if validated is not None:
             return validated, errors

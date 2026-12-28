@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from typing import Any
 
+from app.agents.prompts import ROLES
 from app.agents.specialist_base import (
     SpecialistSpec,
     ToolCache,
@@ -18,22 +19,15 @@ from app.workflow.state import ResearchState
 def _prefetch(brief: ResearchBrief) -> list[tuple[str, dict[str, Any]]]:
     start, end = history_window(brief)
     return [
-        ("market_data", {"ticker": brief.ticker}),
         ("historical_prices", {"ticker": brief.ticker, "start": start, "end": end}),
         ("technical_indicators", {"ticker": brief.ticker, "start": start, "end": end}),
+        ("market_data", {"ticker": brief.ticker}),
     ]
 
 
 TECHNICAL_SPEC = SpecialistSpec(
     name="technical",
-    allowed_tools=frozenset(
-        {"market_data", "historical_prices", "technical_indicators", "financial_metric"}
-    ),
-    system_prompt=(
-        "You are FinPilot's Technical Analyst. Evaluate price trend, support/resistance context, "
-        "volume behavior, and indicators (SMA, EMA, RSI, MACD) strictly from tool outputs. "
-        "Use `financial_metric` for return/CAGR if needed. Never invent price levels or signals."
-    ),
+    allowed_tools=ROLES["technical"].tools,
     prefetch_fn=_prefetch,
     max_followup_turns=1,
 )

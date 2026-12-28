@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from typing import Any
 
+from app.agents.prompts import ROLES
 from app.agents.specialist_base import (
     SpecialistSpec,
     ToolCache,
@@ -19,27 +20,27 @@ from app.workflow.state import ResearchState
 def _prefetch(brief: ResearchBrief) -> list[tuple[str, dict[str, Any]]]:
     h_start, h_end = history_window(brief)
     n_start, n_end = news_window(brief, days=30)
+    requirements = [r for r in brief.checklist if r.owner == "risk"]
+    market = any(r.frequency == "daily" for r in requirements)
+    frequencies = list(dict.fromkeys(r.frequency for r in requirements if r.frequency in {"annual", "quarterly"}))
+    statements = [("financial_data", {"ticker": brief.ticker, "frequency": f}) for f in frequencies or ["annual"]]
+    if frequencies and all(r.frequency in frequencies and r.owner == "risk" for r in brief.checklist):
+        return statements
+    window = {"ticker": brief.ticker, "start": h_start, "end": h_end}
+    if market and all(r.owner == "risk" and r.frequency == "daily" for r in brief.checklist):
+        return [("historical_prices", window), ("technical_indicators", window)]
     return [
         ("market_data", {"ticker": brief.ticker}),
-        ("financial_data", {"ticker": brief.ticker, "frequency": "annual"}),
-        ("historical_prices", {"ticker": brief.ticker, "start": h_start, "end": h_end}),
+        *statements,
+        ("historical_prices", window),
+        *([("technical_indicators", window)] if market else []),
         ("news_search", {"ticker": brief.ticker, "start": n_start, "end": n_end}),
     ]
 
 
 RISK_SPEC = SpecialistSpec(
     name="risk",
-    allowed_tools=frozenset(
-        {"market_data", "financial_data", "historical_prices", "news_search", "financial_metric"}
-    ),
-    system_prompt=(
-        "You are FinPilot's Risk Analyst. Identify financial (leverage, liquidity, coverage), "
-        "market (volatility, drawdown), business (demand, competition and concentration), operational "
-        "(delivery, supply chain and continuity), and regulatory risks grounded strictly in "
-        "retrieved statements, price range/history, and recent news. Set risk_category on specific findings. "
-        "Mark unevidenced categories as unavailable. Use `financial_metric` for "
-        "leverage/coverage ratios if needed. Document missing disclosures clearly."
-    ),
+    allowed_tools=ROLES["risk"].tools,
     prefetch_fn=_prefetch,
     max_followup_turns=1,
 )

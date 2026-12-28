@@ -1,0 +1,38 @@
+.edition .source-bundle{display:inline-block;position:relative;vertical-align:baseline;line-height:1}
+.edition .source-bundle .citation{
+  display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;
+  padding:0 3px;border:none;background:transparent;color:var(--accent);font-weight:700;
+  font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;vertical-align:middle
+}
+.source-bundle .citation sup{font-size:11px;position:relative;top:-.36em;letter-spacing:.03em}
+.edition .source-bundle .citation:is(:hover,:focus-visible){background:var(--highlight);text-decoration:underline}
+.edition .section-citations .citation{font-size:13px;gap:5px;padding:5px 8px;min-height:32px;border:var(--rule);border-radius:8px}
+.edition .source-peek{
+  position:absolute;z-index:15;display:grid;padding:10px 14px;gap:8px;
+  width:min(314px,calc(100vw - 32px));border:var(--rule);border-radius:10px;
+  box-shadow:0 6px 24px #0002;background:var(--surface);color:var(--text);
+  font:500 13px/1.37 var(--numerals);text-align:left;white-space:normal;overflow-wrap:anywhere
+}
+.source-bundle:has(.source-peek){z-index:9}
+.edition .source-peek[data-above=true]{transform:translateY(-100%)}
+.edition .source-peek b,.edition .source-peek small{display:block;font-size:inherit;color:inherit}
+.edition .source-peek small{color:var(--muted);font-size:12px}
+@media(pointer:coarse){.edition .source-bundle .citation{min-height:32px;min-width:32px}}
+@media print{.source-peek,.section-citations{display:none!important}}
+
+.edition .section-attribution{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.edition .dossier-heading:has(.section-attribution){flex-wrap:wrap;gap:10px}
+.edition .evidence-drawer .source-jump{display:grid;gap:6px;margin:12px 0 18px;color:var(--muted);font-size:14px}
+.edition .source-jump select{width:100%;min-width:0;min-height:44px;text-overflow:ellipsis;font-size:16px}
+.edition .evidence-drawer .notice .input-source{margin-inline-end:16px}
+.edition .evidence-drawer .exact-values dd small{font-size:12px;color:var(--muted);margin-top:4px}
+@media(max-width:400px){.edition .evidence-drawer .inspector-inputs{grid-template-columns:1fr}}
+
+.edition .calculation-index{border-block:var(--rule);padding:12px 0;margin-bottom:18px}
+.calculation-index summary{font-weight:650;color:var(--accent)}
+.calculation-index ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}
+.calculation-index button{display:flex;align-items:center;gap:10px;border:var(--rule);background:var(--surface);width:100%;text-align:left;padding:12px 16px;border-radius:10px}
+.calculation-index button:hover{border-color:var(--accent)}
+.calculation-index small{display:block;color:var(--muted);margin-top:4px}
+.calculation-index strong{margin-left:auto;font-variant-numeric:tabular-nums}
+.calculation-index svg{flex-shrink:0;color:var(--accent)}

@@ -1,0 +1,70 @@
+.research-close {
+  --close-warning: #894410;
+  overflow-wrap: anywhere;
+  line-height: 1.58;
+  color: var(--text);
+}
+[data-reading="charcoal"] .research-close { --close-warning: #ffc17d }
+.research-close h3 { margin: 0 0 .55em; font-size: 1.05em; break-after: avoid }
+.research-close p { max-width: 78ch; margin: .35em 0; text-wrap: pretty }
+.research-close a[href^="#"]:not([href^="#paper-source-"]) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  font-size: .9em;
+  font-weight: 650;
+}
+.research-close :is(a,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.research-close :is(.close-request,.close-note,.close-change small,dt) { color: var(--muted); font-size: .9em }
+.research-close .close-request strong { color: var(--accent) }
+.research-close .close-assessment { margin-block: 1.15em }
+.research-close .close-assessment p { font: 1.2em/1.5 var(--editorial,serif); max-width: 68ch }
+.research-close .close-balance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr));
+  align-items: start;
+  gap: 1.25em;
+}
+.research-close .close-balance > div {
+  border-top: 2px solid var(--accent);
+  padding: .95em 1em;
+  background: var(--surface);
+  margin-bottom: 1em;
+}
+.research-close .close-balance .close-caution { border-color: var(--close-warning) }
+.research-close .close-support h3 { color: var(--accent) }
+.research-close .close-caution h3 { color: var(--close-warning) }
+.research-close .close-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15em .6em;
+  margin-block: .65em;
+  font-variant-numeric: tabular-nums;
+}
+.research-close .close-change strong { margin-inline-start: auto }
+.research-close .close-change small { width: 100%; font-size: .8em }
+.research-close details { border-top: 1px solid var(--line) }
+.research-close summary { font-weight: 600; padding-block: .72em; cursor: pointer; break-after: avoid }
+.research-close details[open] { padding-bottom: .75em }
+.research-close :is(.close-links,.close-outlook,.close-monitor,.close-limits) { margin-top: 1.35em }
+.research-close .close-outlook dl,.research-close .close-origins {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .45em 1.3em;
+  margin: .5em 0 .85em;
+}
+.research-close .close-outlook dd { font-weight: 650; margin: 0 }
+.research-close .close-finding { margin-block: .7em; break-inside: avoid }
+.research-close .close-finding p { margin-top: .15em }
+.research-close .close-limits ul { padding-left: 1.2em; margin: 0 }
+.research-close .close-limits li { margin-bottom: .55em; max-width: 82ch; font-size: .92em }
+.paper-report .research-close { color: #161b19; --muted: #444b47; --accent: #14523e; --surface: white; --line: #bdc8c4 }
+.paper-report .research-close .close-balance { display: block }
+.paper-report .research-close .close-balance > div { margin-bottom: .5em; padding: .55em 0 }
+.paper-report .research-close .close-change { margin: .25em 0; break-inside: avoid }
+.paper-report .research-close .close-change small { width: auto; margin-left: .6em }
+.paper-report .research-close .close-assessment p { font-size: 1.08em }
+.paper-report .research-close summary { list-style: none; padding: .35em 0; cursor: default }
+.paper-report .research-close :is(.close-request,.close-origins,.close-assessment,li) { break-inside: avoid }

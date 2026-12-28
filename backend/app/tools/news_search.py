@@ -1,11 +1,17 @@
 """Company news from Yahoo and optional Finnhub feeds."""
 
 from datetime import date, datetime, timezone
+from ipaddress import ip_address
+import re
+from urllib.parse import urlsplit
+
+from app.agents.guardrails import detect_prompt_injection
 
 from pydantic import ValidationError
 
 from app.core.config import get_settings
 from app.models.evidence import Source
+from app.tools.news_events import attach_event
 from app.tools.market_data import Result, fetch, finnhub, finnhub_symbol, now, symbol, timestamp, yf
 
 
@@ -30,9 +36,12 @@ def news_search(ticker: str, start: date, end: date) -> Result:
                 **{"from": start.isoformat(), "to": end.isoformat()},
             ),
         )
-    seen = set()
+    seen, headlines = set(), set()
     for provider, articles in feeds.items():
-        for article in articles or []:
+        if not isinstance(articles, list):
+            result.missing(provider, "No article list in response")
+            continue
+        for article in articles[:500]:
             try:
                 item = article.get("content") or article
                 headline = (item.get("headline") or item.get("title") or "").strip()
@@ -54,6 +63,17 @@ def news_search(ticker: str, start: date, end: date) -> Result:
                     published = datetime.fromisoformat(item["pubDate"])
                 if not published or not published.tzinfo or not headline or not url:
                     raise ValueError("Incomplete article")
+                host = urlsplit(url)
+                if (host.scheme not in {"https", "http"} or not host.hostname or host.username is not None
+                        or "." not in host.hostname or host.hostname.endswith((".local", ".localhost", ".internal"))
+                        or detect_prompt_injection(headline) or len(headline) > 600):
+                    raise ValueError("Unsafe article")
+                try:
+                    address = ip_address(host.hostname)
+                except ValueError:
+                    address = None
+                if address and not address.is_global:
+                    raise ValueError("Private URL")
                 published = published.astimezone(timezone.utc)
                 if not start <= published.date() <= end:
                     continue
@@ -62,15 +82,17 @@ def news_search(ticker: str, start: date, end: date) -> Result:
                     url=url,
                     retrieved_at=now(),
                     published_at=published,
-                    reference=provider,
+                    reference=provider, listing=ticker,
                 )
             except (ValueError, TypeError, AttributeError, ValidationError):
                 result.missing(provider, "Malformed or incomplete article")
                 continue
             key = str(source.url).split("#")[0]
-            if key in seen:
+            signature = " ".join(re.findall(r"\w+", headline.casefold()))
+            if key in seen or not signature or signature in headlines:
                 continue
             seen.add(key)
+            headlines.add(signature)
             result.record(
                 {
                     "ticker": ticker,
@@ -85,6 +107,7 @@ def news_search(ticker: str, start: date, end: date) -> Result:
                 source,
                 headline,
             )
+            attach_event(result, summary=item.get("summary"))
     if not result.data:
         result.missing("news", "No matching articles in available feeds")
     result.data.sort(key=lambda row: row["published_at"], reverse=True)

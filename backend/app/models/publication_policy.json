@@ -1,0 +1,14 @@
+{
+  "deny": [
+    "\\b[a-z][a-z0-9]*_[a-z0-9_]+\\b",
+    "\\b(?:renderer|deterministic evidence checks|contextual review|eligible|provider returned|tool excluded|tool call|structured summary|model synthesis|model response|specialist failed|verify missing evidence|no usable findings|research handoff|unverified numerical statement|further context|individual findings by research area|analyst interpretation:|the available evidence leaves fair value undetermined|profit per unit of sales|first close of the long window|peer findings|no financial figures|cannot offset that risk)\\b",
+    "\\d{4}-\\d{2}-\\d{2} (?:balance|debt|revenue|cash flow)\\b",
+    "\\b(?:assess|identify and rank|evaluate) .{0,100}(?:following|latest reported financial|segment mix|versus history|downside risks)",
+    "\\b(?:elevated volatility|low severity|high severity|moderate severity|commodity or regulatory shocks|may potentially|risks left unassessed include|unverified catalyst terms)\\b"
+  ],
+  "similarity": 0.8,
+  "percentDecimals": 2,
+  "multipleDecimals": 1,
+  "crore": 10000000,
+  "lakhCrore": 1000000000000
+}

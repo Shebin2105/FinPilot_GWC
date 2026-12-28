@@ -26,6 +26,10 @@ export function useJob(id: string) {
           setJob(undefined)
           return
         }
+        if(failures>=5){
+          setError('Connection lost. Reconnect to check this job.')
+          return
+        }
         setError('Connection interrupted. Reconnecting to this job…')
         timer = window.setTimeout(poll, Math.min(15000, 2000 * ++failures))
       }

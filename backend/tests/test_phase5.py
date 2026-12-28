@@ -1,7 +1,7 @@
 """Integration coverage for real Phase 5 routing with mocked external calls."""
 
 from collections import Counter
-from datetime import timedelta
+from datetime import datetime, time, timedelta, timezone
 from decimal import Decimal
 from threading import Barrier, Event
 from types import SimpleNamespace
@@ -13,7 +13,7 @@ from pydantic import ValidationError
 
 from app.agents.clarifier import ClarifierQuestion
 from app.agents.specialist_base import DraftClaim
-from app.models.evidence import FinancialPeriod
+from app.models.evidence import DailyBar, Evidence, FinancialObservation, FinancialPeriod
 from app.models.orchestration import PlannedTask, ResearchPlan, ReviewDecision
 from app.models.schemas import ResearchRequest
 from app.workflow.graph import ResearchWorkflow
@@ -71,13 +71,62 @@ def _workflow(*, structured_hook=None, bound_hook=None, tools=None, config=None)
     ), calls
 
 
-def _request(query="Analyze AAPL", *, ticker="AAPL"):
+def _request(query="Analyze AAPL financial statements, technicals, news, valuation and risks", *, ticker="AAPL"):
     return ResearchRequest(query=query, ticker=ticker)
 
 
 def _replace_tool(tools, name, function):
     replacement = StructuredTool.from_function(func=function, name=name, description=f"Mock {name}")
     return [replacement if tool.name == name else tool for tool in tools]
+
+
+def _session_days():
+    """Synthetic weekday-only trading calendar, ending before the research date."""
+    days = []
+    day = AS_OF
+    while len(days) < 40:
+        day -= timedelta(days=1)
+        if day.weekday() < 5:
+            days.append(day)
+    return list(reversed(days))
+
+
+def _with_quote(payload):
+    day = _session_days()[-1]
+    stamp = datetime.combine(day, time(21), tzinfo=timezone.utc)
+    payload["data"][0].update(price=212, market_cap=325_000_000, trailing_pe=16,
+                              as_of=stamp.isoformat(), timing="historical")
+    record = Evidence.model_validate(payload["evidence"][0])
+    record.observations = [
+        FinancialObservation(metric=metric, value=value, unit=unit, as_of=stamp,
+                             period=FinancialPeriod(end=day, label="quote date"),
+                             price_basis="session_close" if metric == "Quote price" else None)
+        for metric, value, unit in (
+            ("Quote price", 212, "USD"), ("Market capitalization", 325_000_000, "USD"), ("Trailing P/E", 16, "x"),
+        )
+    ]
+    payload["evidence"] = [record.model_dump(mode="json")]
+    return payload
+
+
+def _with_sessions(payload):
+    days = _session_days()
+    bars = []
+    for i, day in enumerate(days):
+        close = 190 + i if i < 31 else 251 - i
+        bars.append(dict(date=day.isoformat(), open=close, high=close+2, low=close-1, close=close,
+                         volume=1000 if i < 20 else 1120))
+    record = Evidence.model_validate(payload["evidence"][0])
+    record.period = FinancialPeriod(start=days[0], end=days[-1])
+    record.price_bars = [DailyBar.model_validate(bar) for bar in bars]
+    record.observations = [
+        FinancialObservation(metric="Unadjusted closing price", value=bar.close, unit="USD",
+                             period=FinancialPeriod(end=bar.date, label="daily"), price_basis="session_close")
+        for bar in (record.price_bars[0], record.price_bars[-1])
+    ]
+    payload["data"][0]["bars"] = bars
+    payload["evidence"] = [record.model_dump(mode="json")]
+    return payload
 
 
 def test_all_specialists_overlap_and_merge_without_repeating_identity_fetch():
@@ -88,12 +137,26 @@ def test_all_specialists_overlap_and_merge_without_repeating_identity_fetch():
 
     def financial_data(ticker: str, frequency: str = "annual"):
         rendezvous.wait()
-        return originals["financial_data"].invoke({"ticker": ticker, "frequency": frequency})
+        payload = originals["financial_data"].invoke({"ticker": ticker, "frequency": frequency})
+        row = payload["data"][0]
+        record = Evidence.model_validate(payload["evidence"][0])
+        record.period = FinancialPeriod(end=row["end"], label=frequency)
+        record.source.published_on = AS_OF - timedelta(days=5)
+        record.observations = [
+            FinancialObservation(metric=metric, value=row["statements"]["income"][key], unit="USD", period=record.period)
+            for metric, key in (("Revenue", "Total Revenue"), ("Net income", "Net Income"))
+        ]
+        payload["evidence"] = [record.model_dump(mode="json")]
+        return payload
 
     def historical_prices(ticker: str, start: str, end: str):
         rendezvous.wait()
-        return originals["historical_prices"].invoke({"ticker": ticker, "start": start, "end": end})
+        return _with_sessions(originals["historical_prices"].invoke({"ticker": ticker, "start": start, "end": end}))
 
+    def market_data(ticker: str):
+        return _with_quote(originals["market_data"].invoke({"ticker": ticker}))
+
+    tools = _replace_tool(tools, "market_data", market_data)
     tools = _replace_tool(tools, "financial_data", financial_data)
     tools = _replace_tool(tools, "historical_prices", historical_prices)
     workflow, calls = _workflow(tools=tools, config={"workflow_concurrency": 5})
@@ -129,7 +192,8 @@ def test_specialist_observes_new_tool_evidence_and_cannot_repeat_the_call():
         if role != "fundamental":
             return None
         contexts.append(messages[-1].content)
-        return AIMessage(content="", tool_calls=[{
+        return AIMessage(content="", usage_metadata={"input_tokens": 680, "output_tokens": 45, "total_tokens": 725},
+                         tool_calls=[{
             "name": "financial_data", "args": {"ticker": "AAPL", "frequency": "quarterly"},
             "id": f"quarterly-{len(contexts)}",
         }])
@@ -275,7 +339,20 @@ def test_failed_specialist_does_not_erase_other_useful_findings():
             return error
         return None
 
-    workflow, calls = _workflow(structured_hook=failed_news)
+    tools = _mock_tools()
+    original = next(tool for tool in tools if tool.name == "financial_data")
+
+    def financial_data(ticker: str, frequency: str = "annual"):
+        payload = original.invoke({"ticker": ticker, "frequency": frequency})
+        row = payload["data"][0]
+        payload["evidence"][0].update(
+            observations=[dict(metric="Revenue", value=row["statements"]["income"]["Total Revenue"],
+                               unit="USD", period=dict(end=row["end"], label=frequency))]
+        )
+        return payload
+
+    workflow, calls = _workflow(structured_hook=failed_news,
+                                tools=_replace_tool(tools, "financial_data", financial_data))
     state = workflow.session().start(_request("Research AAPL revenue and news"))
     assert state["status"] == "partial"
     assert {out.specialist: out.status for out in state["research"].findings} == {
@@ -362,11 +439,11 @@ def test_shared_budgets_stop_parallel_work_and_expose_usage():
     assert any(error.code in {"llm_limit_reached", "tool_limit_reached"} for error in state["errors"])
 
 
-def test_tiny_global_token_budget_denies_outbound_calls_before_work_begins():
+def test_tiny_research_budget_allows_intake_and_denies_research_models():
     workflow, calls = _workflow(config={"workflow_token_budget": 100})
     state = workflow.session().start(_request())
-    assert state["status"] == "failed"
-    assert state["workflow_usage"].llm_calls == 0
-    assert state["workflow_usage"].tool_calls == 0
-    assert not calls
-    assert {error.code for error in state["errors"]} == {"budget_exhausted"}
+    assert state["status"] == "partial"
+    assert state["brief"].ticker == "AAPL"
+    assert state["workflow_usage"].charged_tokens == 0
+    assert {role for role, _ in calls} <= {"clarifier", "briefing"}
+    assert "budget_exhausted" in {error.code for error in state["errors"]}

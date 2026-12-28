@@ -1,0 +1,78 @@
+.executive-brief { container-type: inline-size; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+.executive-brief h2 { margin: 0 0 10px }
+.edition .executive-brief .brief-lead { max-width: 65ch; margin: 0; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; text-wrap: pretty; }
+.executive-brief a, .executive-brief summary { color: var(--accent); text-underline-offset: 3px; }
+.executive-brief a { text-decoration: underline }
+.executive-brief summary { cursor: pointer; font-size: 14px; font-weight: 600; padding: 6px 0; }
+.executive-brief .brief-more p { margin: 6px 0; font-size: 15px }
+.executive-brief .brief-financials { background: var(--surface); margin: 18px 0 0; border: var(--rule); border-radius: 12px; padding: 0 16px; break-inside: avoid; }
+.executive-brief .brief-financials table { font-size: 14px; line-height: 1.4; margin: 0; }
+.executive-brief .brief-financials caption { font-size: 16px; font-weight: 650; color: var(--text); padding: 15px 0 10px; }
+.brief-financials caption span { font-size: 13px; font-weight: 500; color: var(--muted); float: right; }
+.executive-brief .brief-financials :is(th, td) { padding: 7px 6px; text-align: right; white-space: normal; background: transparent; vertical-align: middle; }
+.executive-brief .brief-financials th:first-child { text-align: left; padding-left: 0 }
+.executive-brief .brief-financials :is(th, td):last-child { padding-right: 0 }
+.executive-brief .brief-financials thead th { color: var(--muted); font-size: 13px; font-weight: 550; }
+.executive-brief .brief-financials tbody th { font-weight: 550; color: var(--text) }
+.brief-financials td small { display: block; color: var(--muted) }
+.brief-financials .brief-figure { padding: 2px 0; min-height: 28px; border: 0; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-decoration: underline dotted var(--muted); text-underline-offset: 4px; background: transparent; max-width: 100%; overflow-wrap: anywhere; }
+.brief-financials .brief-figure:is(:hover, :focus-visible) { text-decoration: underline; color: var(--accent); }
+.brief-latest { font-weight: 700 }
+.brief-financials .brief-rise { color: var(--accent) }
+.brief-financials .brief-fall { color: var(--danger) }
+.executive-brief .brief-key { border-top: var(--rule); display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 13px; color: var(--muted); padding: 9px 0 11px; }
+.brief-key:empty, .brief-observations:empty { display: none }
+.executive-brief .brief-observations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px 26px; margin: 20px 0; break-inside: avoid; }
+.brief-observations dt { font-size: 15px; font-weight: 650 }
+.brief-observations dd { font-size: 15px; line-height: 1.5; margin: 6px 0 0 }
+.brief-coverage { padding: 18px 0 8px; border-top: var(--rule); margin-top: 18px }
+.executive-brief .brief-coverage h3 { margin: 0; font-size: 16px }
+.executive-brief .brief-coverage :is(p, li) { font-size: 14px; line-height: 1.5 }
+.executive-brief .brief-coverage p { margin: 6px 0 }
+.brief-coverage .brief-areas { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; list-style: none; margin: 10px 0 12px; }
+.executive-brief .brief-areas li { display: flex; gap: 6px; background: var(--surface); border: var(--rule); border-radius: 6px; font-size: 13px; padding: 4px 8px; }
+.brief-areas li span { font-weight: 600; color: var(--gold) }
+.brief-areas li[data-status="complete"] span { color: var(--accent) }
+.brief-areas li[data-status="failed"] span { color: var(--danger) }
+.brief-coverage details ul { padding-left: 18px; margin: 4px 0 }
+.brief-coverage details li + li { margin-top: 6px }
+.brief-coverage .brief-objectives { margin-top: 6px; border-block: var(--rule) }
+.brief-coverage .brief-objectives summary { padding-block: 10px; font-variant-numeric: tabular-nums }
+.brief-objectives summary span { color: var(--danger) }
+.brief-coverage .brief-objectives ul { list-style: none; padding: 0 }
+.brief-objectives li { display: grid; grid-template-columns: 8em minmax(0,1fr); gap: 0 12px; border-top: var(--rule); padding: 8px 0; break-inside: avoid }
+.brief-objectives li > strong { color: var(--gold) }
+.brief-objectives li[data-status="supported"] > strong { color: var(--accent) }
+.brief-objectives li[data-status="disputed"] > strong { color: var(--danger) }
+.brief-objectives small { display: block; margin-top: 2px; color: var(--muted) }
+@container (max-width: 460px) {
+  .brief-objectives li { grid-template-columns: minmax(0,1fr); row-gap: 4px }
+}
+
+@container (width < 510px) {
+  .executive-brief .brief-financials { padding: 0 12px }
+  .brief-financials caption span { float: none; display: block; margin-top: 2px }
+  .executive-brief .brief-financials table, .brief-financials tbody, .brief-financials caption { display: block }
+  .brief-financials thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .brief-financials tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 10px 0; border-top: var(--rule); }
+  .brief-financials tbody tr:has(td:only-of-type) { grid-template-columns: 1fr 1fr; align-items: center }
+  .brief-financials tbody th:not(:has(~ td:only-of-type)) { grid-column: 1/-1 }
+  .executive-brief .brief-financials tbody :is(th, td) { border: 0; padding: 0; text-align: left }
+  .executive-brief .brief-financials tbody td { font-size: 13px }
+  .executive-brief .brief-financials tbody td:last-child { text-align: right }
+  .brief-financials td::before { content: attr(data-period); display: block; color: var(--muted); font-size: 12px; font-weight: 500; min-height: 2.8em; }
+  .brief-financials td strong { display: inline-block; padding-top: 5px }
+}
+
+.paper-report .executive-brief { container-type: normal }
+.paper-report .executive-brief .brief-financials { padding: 0 8px; border-radius: 0; margin-top: 8px }
+.paper-report .executive-brief .brief-financials :is(th, td, caption) { padding: 4px; font-size: 12px }
+.paper-report .executive-brief .brief-key { font-size: 11px; padding: 3px }
+.paper-report .executive-brief .brief-observations { margin: 10px 0 }
+.paper-report .executive-brief :is(dt, dd, li, p, summary) { font-size: 13px; line-height: 1.4 }
+.paper-report .executive-brief .brief-coverage { margin: 8px 0 0; padding: 6px 0; break-inside: avoid }
+.paper-report .executive-brief .brief-coverage:has(.brief-objectives) { break-inside: auto }
+.paper-report .brief-objectives summary { break-after: avoid }
+.paper-report .brief-coverage .brief-objectives li { padding: 4px 0; margin: 0 }
+.paper-report .executive-brief .brief-areas { margin: 5px 0 }
+.paper-report .executive-brief .brief-areas li { padding: 1px 5px; font-size: 11px }

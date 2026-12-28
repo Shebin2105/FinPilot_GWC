@@ -26,6 +26,14 @@ class Source(BaseModel):
     reference: Text | None = None
     retrieved_at: AwareDatetime
     published_at: AwareDatetime | None = None
+    published_on: date | None = None
+    listing: Text | None = None
+    issuer_id: Text | None = None
+    accession: Text | None = None
+    form: Text | None = None
+    fiscal_year: Text | None = None
+    fiscal_quarter: Text | None = None
+    reporting_basis: Text | None = None
     related_urls: dict[Text, HttpUrl] = Field(default_factory=dict)
 
     @model_validator(mode="after")
@@ -51,6 +59,9 @@ class FinancialObservation(BaseModel):
     value: Decimal = Field(allow_inf_nan=False)
     unit: Text
     period: FinancialPeriod | None = None
+    original_label: Text | None = None
+    original_unit: Text | None = None
+    original_value: Text | None = None
     method: Text | None = None
     price_basis: Literal["session_close", "snapshot"] | None = None
     as_of: AwareDatetime | None = None
@@ -70,6 +81,10 @@ class FinancialObservation(BaseModel):
             "Debt-to-equity": ("debt", "stockholders’ equity"),
             "Current ratio": ("current assets", "current liabilities"),
             "Net debt / EBITDA": ("net debt", "EBITDA"),
+            "Free cash flow margin": ("free cash flow", "revenue"),
+            "Cash conversion": ("operating cash flow", "net income"),
+            "Interest coverage": ("EBIT", "interest expense"),
+            "Quick ratio": ("quick assets", "current liabilities"),
         }
         if self.operands and self.metric in ratio_fields:
             numerator, denominator = (self.operands.get(field) for field in ratio_fields[self.metric])
@@ -78,6 +93,12 @@ class FinancialObservation(BaseModel):
             expected = numerator / denominator
             if abs(self.value - expected) > Decimal("1e-12") * max(1, abs(expected)):
                 raise ValueError("Derived ratio disagrees with its input values")
+        if self.metric == "Free cash flow" and self.operands:
+            if set(self.operands) != {"operating cash flow", "capital expenditure"} or self.operands["capital expenditure"] < 0:
+                raise ValueError("Calculated free cash flow requires cash flow and nonnegative capital spending")
+            expected = self.operands["operating cash flow"] - self.operands["capital expenditure"]
+            if abs(self.value - expected) > Decimal("1e-12") * max(1, abs(expected)):
+                raise ValueError("Free cash flow disagrees with its inputs")
         if self.metric == "Net debt" and self.operands:
             if set(self.operands) != {"total debt", "cash and equivalents"}:
                 raise ValueError("Net debt requires debt and cash inputs")
@@ -87,7 +108,16 @@ class FinancialObservation(BaseModel):
         return self
 
 
+class NewsEvent(BaseModel):
+    category: Text
+    authority: Literal["disclosure", "article", "summary", "headline", "commentary", "speculation"]
+    excerpt: str | None = Field(default=None, max_length=420)
+    event_date: date | None = None
+    publisher_host: Text
+
+
 class Evidence(BaseModel):
+    event: NewsEvent | None = None
     evidence_id: Text
     source: Source
     observation: Text
@@ -101,6 +131,11 @@ class Evidence(BaseModel):
     def available_by(self, cutoff: date) -> bool:
         return (
             (self.period is None or self.period.end <= cutoff)
+            and (self.source.published_on is None or self.source.published_on < cutoff)
+            and not (self.period and self.period.label in {"annual", "quarterly"}
+                     and self.source.retrieved_at.date() > cutoff
+                     and not self.source.published_at and not self.source.published_on
+                     and self.source.name != "FinPilot calculator")
             and (self.source.published_at is None or self.source.published_at.astimezone(timezone.utc).date() <= cutoff)
         )
 

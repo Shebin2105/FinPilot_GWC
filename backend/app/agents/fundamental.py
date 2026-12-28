@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from typing import Any
 
+from app.agents.prompts import ROLES
 from app.agents.specialist_base import (
     SpecialistSpec,
     ToolCache,
@@ -15,21 +16,20 @@ from app.workflow.state import ResearchState
 
 
 def _prefetch(brief: ResearchBrief) -> list[tuple[str, dict[str, Any]]]:
+    periods = list(dict.fromkeys(
+        item.frequency for item in brief.checklist
+        if item.owner == "fundamental" and item.frequency in {"annual", "quarterly"}
+    ))
     return [
-        ("market_data", {"ticker": brief.ticker}),
-        ("financial_data", {"ticker": brief.ticker, "frequency": "annual"}),
+        # The verified brief already supplies identity. Quote gaps do not block statement work.
+        *([] if periods and brief.exchange and brief.currency else [("market_data", {"ticker": brief.ticker})]),
+        *(("financial_data", {"ticker": brief.ticker, "frequency": freq}) for freq in periods or ["annual"]),
     ]
 
 
 FUNDAMENTAL_SPEC = SpecialistSpec(
     name="fundamental",
-    allowed_tools=frozenset({"market_data", "financial_data", "financial_metric"}),
-    system_prompt=(
-        "You are FinPilot's Fundamental Analyst. Assess financial statements, revenue/earnings growth, "
-        "profitability margins, ROE/ROA, cash flow quality, and balance-sheet strength. "
-        "Use `financial_metric` for any derived ratio/growth figure or `financial_data` (quarterly) "
-        "only if needed. Never invent financial figures or periods."
-    ),
+    allowed_tools=ROLES["fundamental"].tools,
     prefetch_fn=_prefetch,
     max_followup_turns=2,
 )

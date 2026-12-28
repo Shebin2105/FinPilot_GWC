@@ -1,9 +1,11 @@
 """Contracts for Phase 5 planning, handoffs, progress and reviewed findings."""
 
+from math import fsum
 from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, Field, model_validator
 
+from app.core.telemetry import Invocation
 from app.models.evidence import Evidence, Text
 from app.models.schemas import (
     Claim, EvidenceConflict, ResearchBrief, ResearchError, Specialist, SpecialistOutput,
@@ -98,7 +100,53 @@ class ResearchEvent(BaseModel):
     code: Text | None = None
 
 
+class ProviderTotals(BaseModel):
+    """Sum transport attempts, never reservations. Latency is cumulative across branches."""
+
+    invocation_count: int = 0
+    failed_calls: int = 0
+    retry_count: int = 0
+    input_tokens: int = 0
+    cached_input_tokens: int = 0
+    output_tokens: int = 0
+    reasoning_tokens: int = 0
+    visible_output_tokens: int | None = 0
+    tool_calls: int = 0
+    latency_ms: float = 0
+    known_cost_inr: float = 0
+    estimated_cost_inr: float | None = 0
+
+    @classmethod
+    def from_calls(cls, calls: list[Invocation]) -> "ProviderTotals":
+        costs = [call.estimated_cost_inr for call in calls if call.estimated_cost_inr is not None]
+        visible = [call.visible_output_tokens for call in calls if call.visible_output_tokens is not None]
+        return cls(
+            invocation_count=len(calls),
+            failed_calls=sum(not call.success for call in calls),
+            retry_count=sum(call.retry_count > 0 for call in calls),
+            input_tokens=sum(call.input_tokens for call in calls),
+            cached_input_tokens=sum(call.cached_input_tokens for call in calls),
+            output_tokens=sum(call.output_tokens for call in calls),
+            reasoning_tokens=sum(call.reasoning_tokens for call in calls),
+            visible_output_tokens=sum(visible) if len(visible) == len(calls) else None,
+            tool_calls=sum(call.tool_calls for call in calls),
+            latency_ms=fsum(call.latency_ms for call in calls),
+            known_cost_inr=fsum(costs),
+            estimated_cost_inr=fsum(costs) if len(costs) == len(calls) else None,
+        )
+
+
 class WorkflowUsage(BaseModel):
+    token_limit: int | None = None
+    bucket_limits: dict[str, int] = Field(default_factory=dict)
+    bucket_tokens: dict[str, int] = Field(default_factory=dict)
+    released_tokens_by_bucket: dict[str, int] = Field(default_factory=dict)
+    reallocated_tokens_by_agent: dict[str, int] = Field(default_factory=dict)
+    emergency_tokens_by_agent: dict[str, int] = Field(default_factory=dict)
+    bucket_overruns: dict[str, int] = Field(default_factory=dict)
+    data_requests: int = Field(default=0, ge=0)
+    source_requests: dict[str, int] = Field(default_factory=dict)
+    cache_hits: int = Field(default=0, ge=0)
     llm_calls: int
     tool_calls: int
     measured_tokens: int
@@ -107,6 +155,10 @@ class WorkflowUsage(BaseModel):
     remaining_tool_calls: int
     remaining_tokens: int
     remaining_seconds: float
+    elapsed_seconds: float = 0
+    invocations: list[Invocation] = Field(default_factory=list)
+    totals: ProviderTotals = Field(default_factory=ProviderTotals)
+    by_agent: dict[str, ProviderTotals] = Field(default_factory=dict)
 
 
 class ReviewedResearch(BaseModel):

@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from typing import Any
 
+from app.agents.prompts import ROLES
 from app.agents.specialist_base import (
     SpecialistSpec,
     ToolCache,
@@ -25,16 +26,9 @@ def _prefetch(brief: ResearchBrief) -> list[tuple[str, dict[str, Any]]]:
 
 NEWS_SPEC = SpecialistSpec(
     name="news",
-    allowed_tools=frozenset({"market_data", "news_search"}),
-    system_prompt=(
-        "You are FinPilot's News & Catalyst Analyst. Summarize recent verified developments, "
-        "directional sentiment, and near-term catalysts/headwinds strictly from retrieved news items. "
-        "Flag coverage gaps clearly if few or no recent items were returned. Never invent headlines or URLs."
-    ),
+    allowed_tools=ROLES["news"].tools,
     prefetch_fn=_prefetch,
-    # Both permitted tools are prefetched deterministically to conserve free-tier tokens.
-    allow_followup_tools=False,
-    max_followup_turns=0,
+    max_followup_turns=1,
 )
 
 

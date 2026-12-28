@@ -5,6 +5,9 @@ from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
+from app.models.assessment import InvestmentAssessment
+from app.models.relative_valuation import ValuationAssessment, ValuationV2, assess_price, evaluate
+from app.tools.price_models import EquityRange, EarningsVariation, earnings_variation, ranges
 from app.models.evidence import Evidence, FinancialObservation, FinancialPeriod, Text
 
 Specialist = Literal["fundamental", "technical", "news", "valuation", "risk"]
@@ -75,7 +78,38 @@ class Clarification(BaseModel):
     errors: list["ResearchError"] = Field(default_factory=list)
 
 
+class EvidenceRequirement(BaseModel):
+    owner: Specialist
+    objective: Text
+    ticker: Text
+    cutoff: date
+    frequency: Literal["annual", "quarterly", "daily", "event", "snapshot", "scenario"]
+    metrics: list[Text] = Field(default_factory=list)
+    essential: bool = True
+    minimum_periods: int = Field(default=1, ge=1)
+    comparison: Literal["prior_year", "prior_quarter"] | None = None
+
+    @property
+    def comparison_days(self) -> tuple[int, int]:
+        return (80, 105) if self.comparison == "prior_quarter" else (350, 380)
+
+    basis: Text
+    source_types: list[Text]
+
+
+class ObjectiveResult(BaseModel):
+    requirement: EvidenceRequirement
+    status: Literal["supported", "partial", "unavailable", "disputed", "inapplicable"]
+    reason: Text
+    evidence_ids: list[Text] = Field(default_factory=list)
+
+
 class ResearchBrief(BaseModel):
+    sector: str | None = None
+    industry: str | None = None
+    issuer_sites: list[str] = Field(default_factory=list, max_length=3)
+    supervisor_brief: str | None = None
+    checklist: list[EvidenceRequirement] = Field(default_factory=list)
     company: Text
     ticker: Text
     objectives: list[Text] = Field(min_length=1)
@@ -107,6 +141,9 @@ class Claim(BaseModel):
     uncertainty: Text | None = None
     severity: Literal["low", "moderate", "high"] | None = None
     risk_category: RiskCategory | None = None
+    likelihood: Literal["low", "moderate", "high", "unknown"] | None = None
+    mitigation: str | None = Field(default=None, max_length=180)
+    monitoring_indicator: str | None = Field(default=None, max_length=180)
     kind: Literal["interpretation", "source_observation"] = "interpretation"
 
 
@@ -256,6 +293,7 @@ class ReportLimitation(UnavailableData):
 
 
 class ReportCoverage(BaseModel):
+    objectives: list[ObjectiveResult] = Field(default_factory=list)
     requested_objectives: list[Text]
     requested_areas: list[Specialist]
     covered_areas: list[Specialist]
@@ -274,7 +312,49 @@ class ExecutiveFinding(BaseModel):
     references: list[Text] = Field(default_factory=list)
 
 
+class DerivedInsight(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: Text
+    topic: Literal["fundamental", "technical", "risk", "valuation", "news", "synthesis"]
+    title: Text
+    text: Text
+    references: list[Text] = Field(min_length=1)
+    priority: int = Field(ge=0)
+    value: Decimal | None = Field(default=None, allow_inf_nan=False)
+    unit: Text | None = None
+    caveats: list[Text] = Field(default_factory=list)
+    basis: Literal["calculated", "observed"] = "calculated"
+
+
+class CoverageRow(BaseModel):
+    label: Text
+    status: Literal["supported", "partial", "unavailable"]
+    reason: Text
+    area: Text
+
+
+class Publication(BaseModel):
+    version: Literal[1, 2, 3, 4] = 1  # Existing exports predate versioned deterministic calculations.
+    thesisReferences: list[Text]
+    thesis: Text
+    findings: list[DerivedInsight]
+    risks: list[DerivedInsight]
+    monitors: list[Text]
+    conditions: list[Text]
+    limitations: list[Text]
+    assumptions: list[Text]
+    coverage: list[CoverageRow]
+    caveat: Text
+    sections: list[DerivedInsight]
+
+
 class FinalReport(BaseModel):
+    investment_assessment: InvestmentAssessment | None = None
+    publication: Publication | None = None
+    valuation_v2: ValuationV2 | None = None
+    valuation_assessment: ValuationAssessment | None = None
+    equity_ranges: list[EquityRange] = Field(default_factory=list)
+    earnings_variation: EarningsVariation | None = None
     report_id: Text
     research_id: Text
     brief: ResearchBrief
@@ -306,12 +386,20 @@ class FinalReport(BaseModel):
     @model_validator(mode="after")
     def check_report(self):
         ids = validate_references(self.claims, self.evidence)
+        if self.equity_ranges and self.equity_ranges != ranges(self.brief, self.evidence, self.conflicts, self.metrics):
+            raise ValueError("Per-share scenarios do not reconcile to annual statements")
+        if self.earnings_variation and self.earnings_variation != earnings_variation(
+            self.brief, self.evidence, self.conflicts, self.metrics
+        ):
+            raise ValueError("Earnings variability disagrees with the statements")
         items = {item.evidence_id: item for item in self.evidence}
         if any(alias in ids or target not in ids for alias, target in self.evidence_aliases.items()):
             raise ValueError("Report contains an invalid evidence alias")
         for conflict in self.conflicts:
             if not ids.issuperset(conflict.evidence_ids):
                 raise ValueError("Conflict references unknown evidence")
+        if self.coverage and any(not ids.issuperset(o.evidence_ids) for o in self.coverage.objectives):
+            raise ValueError("Objective references unknown evidence")
         if any(not ids.issuperset(item.evidence_ids) for item in self.limitations):
             raise ValueError("Report limitation references unknown evidence")
         metrics = {point.metric_id: point for point in self.metrics}
@@ -360,13 +448,36 @@ class FinalReport(BaseModel):
                 assumption.partition("=")[0] for assumption in point.assumptions
             }:
                 raise ValueError("Scenario metrics require explicit assumptions")
+        if self.valuation_v2:
+            expected = evaluate(
+                self.brief, self.evidence, self.conflicts, self.metrics, self.limitations,
+                version=self.valuation_v2.version,
+            )
+            # Early V4 bank snapshots serialized an unordered collection of input IDs.
+            # Preserve their citation order only when every ID and multiplicity matches.
+            if (expected.version == 4 and expected.primary_method == "Residual income"
+                    and sorted(expected.references) == sorted(self.valuation_v2.references)):
+                expected = expected.model_copy(update={"references": self.valuation_v2.references})
+            if self.equity_ranges or self.valuation_v2 != expected:
+                raise ValueError("Valuation V2 does not reconcile with snapshot inputs")
+        if self.valuation_assessment and self.valuation_assessment != assess_price(self):
+            raise ValueError("Valuation assessment disagrees with its evidence")
         references = claims | set(metrics)
+        if self.publication:
+            from app.agents.publication import publish
+            if self.publication != publish(self, version=self.publication.version):
+                raise ValueError("Publication differs from the underlying report")
+            for insight in [*self.publication.findings, *self.publication.risks, *self.publication.sections]:
+                if not references.issuperset(insight.references):
+                    raise ValueError("Unresolved publication reference")
+            if not references.issuperset(self.publication.thesisReferences):
+                raise ValueError("Unresolved thesis reference")
         if any(not items[eid].available_by(self.brief.as_of) for claim in self.claims for eid in claim.evidence_ids):
             raise ValueError("Report claim uses out-of-scope evidence")
         for claim in self.claims:
             if claim.kind == "source_observation" and (
                 len(claim.evidence_ids) != 1
-                or not items[claim.evidence_ids[0]].source.published_at
+                or not (items[claim.evidence_ids[0]].source.published_at or items[claim.evidence_ids[0]].source.published_on)
                 or items[claim.evidence_ids[0]].observation != claim.statement
             ):
                 raise ValueError("Attributed source text must match a dated evidence record")
@@ -395,4 +506,7 @@ class FinalReport(BaseModel):
             dates = [point.period.end for point in points]
             if dates != sorted(set(dates)):
                 raise ValueError("Chart series dates must be strictly increasing")
+        if self.investment_assessment:
+            from app.agents.answering import verify_answer
+            verify_answer(self)
         return self

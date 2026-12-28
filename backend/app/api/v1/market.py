@@ -15,6 +15,7 @@ from app.tools.calculator import discounted_cash_flow
 from app.tools.financial_data import financial_data
 from app.tools.market_data import MARKET_INDICES, exchange_date, historical_prices, market_data, now, resolve_company, symbol
 from app.tools.news_search import news_search
+from app.tools.sessions import session_for
 from app.tools.technical_indicators import bollinger_bands, macd, ema, rsi, sma
 
 router = APIRouter(prefix="/api/v1/market", tags=["market"])
@@ -108,6 +109,17 @@ def _history(ticker: str, bucket: int) -> PriceHistory | None:
     return chart_history(ticker, result.data[0]["currency"], record.source, record.price_bars)
 
 
+def _prior_session(points: list[ChartPoint], day: date, venue: str | None) -> float | None:
+    """Never label a multi-session move as the change since the prior close."""
+    previous = next((p for p in reversed(points) if p.day < day), None)
+    if previous is None or (day - previous.day).days > 7:
+        return None
+    for distance in range(1, (day - previous.day).days):
+        if session_for(venue, day - timedelta(days=distance)).status != "closed":
+            return None
+    return previous.close
+
+
 @lru_cache(maxsize=100)
 def _quote(ticker: str, bucket: int) -> MarketQuote:
     result = market_data(ticker)
@@ -120,18 +132,20 @@ def _quote(ticker: str, bucket: int) -> MarketQuote:
     if row:
         data, record = row
         day = exchange_date(data["as_of"], data.get("exchange_timezone"))
-        previous = [p for p in history.points if p.day < day] if history and history.currency == data["currency"] else []
-        baseline = previous[-1].close if previous and (day - previous[-1].day).days <= 7 else None
+        baseline = result.previous_close if record.source.name == "Yahoo Finance" else None
+        if baseline is None and history and history.currency == data["currency"]:
+            baseline = _prior_session(history.points, day, data.get("exchange") or profile.get("exchange"))
         fields = {k: v for k, v in data.items() if k in MarketQuote.model_fields and v is not None}
         return MarketQuote(**(metadata | fields), source=record.source,
             multiples={obs.metric: float(obs.value) for obs in record.observations if obs.unit == "x"},
             change_percent=(data["price"] / baseline - 1) * 100 if baseline else None, sparkline=sparkline)
     if history and history.points:
         last = history.points[-1]
+        baseline = _prior_session(history.points, last.day, profile.get("exchange"))
         return MarketQuote(ticker=ticker, price=last.close, currency=history.currency, **metadata,
                            timing="historical", source=history.source, sparkline=sparkline,
                            as_of=datetime.fromisoformat(str(last.day) + "T00:00:00+00:00"),
-                           change_percent=(last.close / sparkline[-2] - 1) * 100 if len(sparkline) > 1 else None)
+                           change_percent=(last.close / baseline - 1) * 100 if baseline else None)
     return MarketQuote(ticker=ticker, **metadata)
 
 

@@ -33,6 +33,8 @@ def metric_label(point: ReportMetric) -> str:
         return f"DCF scenario · {point.value_basis}"
     if point.metric == "Quote price" and point.price_basis == "snapshot":
         return "Quote snapshot (regular-session close unconfirmed)"
+    if point.metric == "pe" and point.evidence_id.startswith("annual-pe:"):
+        return "Price divided by the latest fiscal year's diluted EPS"
     return {"pe": "Price-to-earnings", "ev_multiple": "Enterprise-value multiple"}.get(point.metric, point.metric)
 
 
@@ -49,12 +51,21 @@ def _latest(points: list[ReportMetric]) -> dict[str, ReportMetric]:
 
 
 def _change(report: FinalReport, metrics: dict, name: str):
-    """Latest validated comparison for a measure, preferring annual over quarterly."""
-    for label in ("annual", "quarterly"):
+    """Honor explicit interim objectives and skip comparisons with disputed inputs."""
+    interim = re.search(r"\b(?:quarters?|quarterly|qoq|q[1-4])\b", " ".join(report.brief.objectives), re.I)
+    request = " ".join(report.brief.objectives)
+    yoy = bool(re.search(r"\b(?:yoy|year.over.year|prior.year)\b", request, re.I))
+    qoq = bool(re.search(r"\b(?:qoq|quarter.over.quarter|prior.quarter)\b", request, re.I))
+    for label in (("quarterly",) if interim or qoq else ("annual", "quarterly")):
         found = []
         for delta in report.comparisons:
+            if not all(ref in metrics for ref in delta.references):
+                continue
             first, last = (metrics[ref] for ref in delta.references)
             if last.metric == name and last.period.label == label:
+                year_apart = (last.period.end - first.period.end).days >= 350
+                if label == "quarterly" and ((yoy and not year_apart) or (qoq and year_apart)):
+                    continue
                 found.append((first, last, delta))
         if found:
             return max(found, key=lambda row: row[1].period.end)
@@ -110,7 +121,9 @@ def _business(report, metrics):
         text.append(_describe(first, last, delta))
         refs += delta.references
     if not rows:
-        for name, point in _latest([p for p in metrics.values() if p.metric in
+        interim = re.search(r"\b(?:quarters?|quarterly|qoq|q[1-4])\b", " ".join(report.brief.objectives), re.I)
+        for name, point in _latest([p for p in metrics.values()
+                                    if (not interim or (p.period and p.period.label == "quarterly")) and p.metric in
                                     {"Revenue", "Net margin", "Operating cash flow"}]).items():
             text.append(f"{name} was {format_value(point.value, point.unit)}{_as_of(point)}; "
                         "no comparable earlier period is available.")
@@ -124,11 +137,23 @@ def _business(report, metrics):
         signs = [rows[n][2].difference for n in ("Revenue", "Net margin", "Operating cash flow")]
         if all(s > 0 for s in signs):
             headline = "Sales, profit per unit of sales and operating cash flow all improved over the same period."
-            text.append("The company sold more, kept a larger share of sales as profit and generated more cash.")
+            text.append("The company earned more revenue, kept a larger share of sales as profit and generated more cash.")
         elif all(s < 0 for s in signs):
             headline = "Sales, net margin and operating cash flow all weakened over the same period."
+        elif signs[0] > 0 and signs[1] < 0 and signs[2] < 0:
+            headline = "Revenue grew, but the company earned less per unit of sales and generated less operating cash."
+            text.append("Check cost pressures and working capital before treating sales growth as stronger performance.")
+        elif signs[0] > 0 and signs[2] < 0:
+            headline = "Sales grew while operating cash flow fell, weakening the cash backing for growth."
+            text.append("Check receivables, inventory and payment timing to assess whether this gap could persist.")
         else:
             headline = "Sales, net margin and operating cash flow did not all move in the same direction."
+    if not headline and "Revenue" in rows and "Operating cash flow" in rows and len(windows) == 1 and same_money:
+        sales, cash = (rows[name][2].difference for name in ("Revenue", "Operating cash flow"))
+        if sales > 0 and cash == 0:
+            headline = "Higher sales did not translate into more operating cash over the same period."
+        elif sales > 0 and cash < 0:
+            headline = "Sales increased while operating cash flow fell. Check the timing of collections and payments."
     if rows:
         text.append("These figures alone do not show why the changes happened or whether they will last.")
     return " ".join(text), refs, headline or (text[0] if text else "")
@@ -169,13 +194,22 @@ def _trading(report, metrics):
     return " ".join(text), refs, headline
 
 
-def _news(report):
+def _news(report, excluded: set[str]):
     sources = {e.evidence_id: e.source for e in report.evidence}
-    dated = [(sources[c.evidence_ids[0]].published_at, c) for c in report.claims
-             if c.kind == "source_observation" and sources[c.evidence_ids[0]].published_at
-             and mentions_company(c.statement, report.brief.company, report.brief.ticker)]
+    events = {e.evidence_id: e.event for e in report.evidence}
+    dated = []
+    for claim in report.claims:
+        if claim.kind != "source_observation" or claim.claim_id in excluded:
+            continue
+        eid = claim.evidence_ids[0]
+        source, event = sources[eid], events[eid]
+        if event and event.authority in {"speculation", "commentary"}:
+            continue
+        day = source.published_at.date() if source.published_at else source.published_on
+        if day and mentions_company(claim.statement, report.brief.company, report.brief.ticker):
+            dated.append((day, claim))
     dated.sort(key=lambda row: row[0], reverse=True)
-    text = [f"Reported on {day.date()}: “{claim.statement.rstrip('.')}”." for day, claim in dated[:2]]
+    text = [f"Reported on {day}: “{claim.statement.rstrip('.')}”." for day, claim in dated[:2]]
     if text:
         text.append("A headline alone does not establish any effect on revenue, earnings or the share price.")
     return " ".join(text), [claim.claim_id for _, claim in dated[:2]]
@@ -192,11 +226,12 @@ def _valuation(report, metrics):
         if any(g.item in {"Price discrepancy", "Stale quote"} and cap.evidence_id in g.evidence_ids
                for g in report.limitations):
             text.append("Its underlying quote is flagged for reconciliation.")
-    for name in ("pe", "ev_multiple"):
-        if point := latest.get(name):
-            text.append(f"{metric_label(point)} was {format_value(point.value, point.unit)}{_as_of(point)}; "
-                        "a multiple on its own does not show whether the shares are cheap or expensive.")
-            refs.append(point.metric_id)
+    multiples = [latest[name] for name in ("Trailing P/E", "Forward P/E", "PEG", "pe", "Trailing P/S", "Price / book", "EV/EBITDA", "ev_multiple") if name in latest]
+    for point in multiples:
+        text.append(f"{metric_label(point)} was {format_value(point.value, point.unit)}{_as_of(point)}.")
+        refs.append(point.metric_id)
+    if multiples and not report.valuation_assessment:
+        text.append("A multiple alone cannot establish whether the shares are cheap or expensive.")
     meaning = {
         "enterprise value": "It covers debt and equity, so it cannot be compared with market capitalization "
                             "or a share price without a supported bridge.",
@@ -210,7 +245,32 @@ def _valuation(report, metrics):
         refs.append(point.metric_id)
     headline = ("The DCF result depends on its assumptions and is not an established fair value." if scenarios
                 else "The available evidence leaves fair value undetermined.")
-    if not text:
+    if report.equity_ranges:
+        headline = "These are sensitivity estimates. A lower required return increases the modeled price."
+        for band in report.equity_ranges:
+            low, fair, high = [format_value(v, band.currency + "/share") for v in (band.low, band.fair, band.high)]
+            text.append(f"The illustrative {band.method} fair value is {fair}, with estimates from {low} to {high}.")
+            refs.extend(band.references)
+    if assessment := report.valuation_assessment:
+        headline = f"{assessment.verdict}. {assessment.explanation}"
+        refs.extend(assessment.references)
+        if assessment.comparisons:
+            comp = assessment.comparisons[0]
+            target = metrics[comp.benchmark]
+            text.append(f"The stock trades at {comp.premium:+.1%} versus {target.metric} of {target.value:.2f}×.")
+    if v := getattr(report, "valuation_v2", None):
+        if v.primary:
+            price = format_value(v.fair, v.currency + "/share")
+            headline = f"{v.primary.method} estimates fair value at {price}."
+            if v.quote_ref in metrics and not v.quote_reason:
+                headline += f" The quote is {metrics[v.quote_ref].value / v.fair - 1:+.1%} relative to that estimate."
+            if v.disagreement:
+                headline += " The independent check differs by more than 25%."
+            refs.extend(v.references)
+        else:
+            from app.agents.reader import price_constraint
+            headline = price_constraint(report)
+    if not text and not report.valuation_assessment and not refs:
         return "", [], headline
     text.append(headline)
     return " ".join(text), refs, headline
@@ -225,7 +285,8 @@ def _risks(report, metrics):
     elif point := latest.get("Total debt"):
         text.append(f"Total debt was {format_value(point.value, point.unit)}{_as_of(point)}.")
         refs.append(point.metric_id)
-    for name in ("Current ratio", "Maximum drawdown", "Annualized volatility"):
+    for name in ("Current ratio", "Interest coverage", "Maximum drawdown", "Annualized volatility",
+                 "Annualized downside deviation"):
         if not (point := latest.get(name)):
             continue
         value = format_value(point.value, point.unit)
@@ -233,6 +294,12 @@ def _risks(report, metrics):
         if name == "Current ratio":
             cover = "exceeded" if point.value > 1 else "were below" if point.value < 1 else "equalled"
             text.append(f"Current ratio was {value}{since}: near-term assets {cover} near-term liabilities.")
+        elif name == "Interest coverage":
+            text.append(f"Interest coverage was {value}{since}. This compares earnings before interest and taxes "
+                        "with interest expense. It does not measure cash available for principal repayments.")
+        elif name == "Annualized downside deviation":
+            text.append(f"Annualized downside deviation was {value}{since}. It measures the size of negative daily "
+                        "returns relative to zero and does not set a limit on future losses.")
         elif name == "Maximum drawdown":
             text.append(f"Maximum drawdown, the largest past peak-to-trough fall, was {value}{since}.")
         else:
@@ -247,17 +314,21 @@ def _risks(report, metrics):
 
 def executive_summary(report: FinalReport) -> list[ExecutiveFinding]:
     """Overall takeaway first, then one plain-language finding per area."""
-    metrics = {point.metric_id: point for point in report.metrics}
+    disputed = {eid for conflict in report.conflicts for eid in conflict.evidence_ids}
+    excluded = {p.metric_id for p in report.metrics if disputed.intersection([p.evidence_id, *p.input_evidence_ids])}
+    excluded.update(c.claim_id for c in report.claims if disputed.intersection(c.evidence_ids))
+    metrics = {point.metric_id: point for point in report.metrics if point.metric_id not in excluded}
     business, business_refs, business_line = _business(report, metrics)
     trading, trading_refs, trading_line = _trading(report, metrics)
-    news, news_refs = _news(report)
+    news, news_refs = _news(report, excluded)
     valuation, valuation_refs, valuation_line = _valuation(report, metrics)
     risks, risk_refs = _risks(report, metrics)
     bodies = {"fundamental": (business, business_refs), "technical": (trading, trading_refs),
               "news": (news, news_refs), "valuation": (valuation, valuation_refs), "risk": (risks, risk_refs)}
     requested = {section.specialist for section in report.sections}
     # Deterministic filler paragraphs would only repeat the figures above.
-    analysis = {a.scope: a for a in report.analysis} if report.generation_mode == "model_assisted" else {}
+    analysis = {a.scope: a for a in report.analysis if excluded.isdisjoint(a.references)
+                and report.generation_mode == "model_assisted"}
 
     def commentary(item):
         return f"Analyst interpretation: {item.interpretation.rstrip('.')}. {item.uncertainty.rstrip('.')}."
@@ -274,14 +345,20 @@ def executive_summary(report: FinalReport) -> list[ExecutiveFinding]:
 
     lead = [line for line in (business_line, trading_line) if line]
     refs = [*(business_refs if business_line else []), *(trading_refs[:2] if trading_line else [])]
-    if metrics:
+    if valuation or "valuation" in requested:
         lead.append(valuation_line)
         refs += valuation_refs
-    else:
+    if not metrics:
         lead.append("No validated figures are available for an overall financial conclusion.")
+    if disputed:
+        lead.append("Conflicting evidence was excluded from this summary. Review the disputed sources before drawing conclusions.")
     if item := analysis.get("outlook") or analysis.get("synthesis"):
         lead.append(commentary(item))
         refs += item.references
+    if report.brief.investment_horizon and "outlook" not in analysis:
+        lead.append("The historical observations alone cannot establish a forecast for the requested horizon.")
+    if not lead:
+        lead.append("The available figures describe individual exposures without establishing an overall trend.")
     if report.status != "complete":
         coverage = report.coverage
         areas = [*coverage.incomplete_areas, *coverage.failed_areas] if coverage else []

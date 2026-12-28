@@ -1,0 +1,70 @@
+{
+  "IDFCFIRSTB.NS": {
+    "currency": "INR",
+    "basis": "standalone",
+    "name": "IDFC FIRST Bank",
+    "start": "2026-04-01",
+    "end": "2026-09-30",
+    "published": "2026-10-24",
+    "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/announcements/Investor-Presentation-Q2FY27.pdf",
+    "reference": "Q2 FY27 investor presentation pp. 55, 61. H1 return on equity and September book value per share. NSE financial results in INR lakh.",
+    "roe": "0.0872",
+    "book": "57.34",
+    "q1_end": "2026-06-30",
+    "q1": "107496",
+    "q2": "104460",
+    "half": "211956",
+    "dividends_paid": "21553",
+    "june": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_BANKING_178279_25072026163346_iXBRL_WEB.html",
+    "september": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_BANKING_203963_24102026183931_iXBRL_WEB.html",
+    "peers": [
+      [
+        "BANDHANBNK.NS",
+        "153854_28042026202816",
+        "205726_28102026183753",
+        "161097.23",
+        "2396392.46",
+        "161114.73",
+        "2485923.30",
+        "112341.92"
+      ],
+      [
+        "YESBANK.NS",
+        "151454_18042026192639",
+        "202172_17102026211804",
+        "627595",
+        "4478606",
+        "627781",
+        "4698974",
+        "215099"
+      ],
+      [
+        "KARURVYSYA.NS",
+        "156081_07052026185729",
+        "201545_15102026190618",
+        "19333",
+        "1391454",
+        "19334",
+        "1519956",
+        "154339"
+      ]
+    ],
+    "listing": "IDFCFIRSTB.NS"
+  },
+  "MSFT": {
+    "currency": "USD",
+    "basis": "consolidated",
+    "name": "Microsoft",
+    "start": "2026-07-01",
+    "end": "2026-09-30",
+    "published": "2026-10-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+    "reference": "FY27 Q1 Form 10-Q, cash flows and diluted shares in USD millions and million shares. Financing lists debt repayments only.",
+    "annual": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "operating": "58000",
+    "capex": "39367",
+    "net_borrowing": "-4850",
+    "diluted": "7446",
+    "listing": "MSFT"
+  }
+}

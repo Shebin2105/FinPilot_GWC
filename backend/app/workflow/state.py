@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from typing_extensions import NotRequired, TypedDict
 
 from app.agents.report_generator import ReportDraft, ReportMaterial
+from app.models.assessment import AnswerPlan
 from app.models.evidence import Evidence
 from app.models.orchestration import (
     DecisionSummary, ResearchAssignment, ResearchEvent, ResearchGap, ResearchPlan,
@@ -60,6 +61,7 @@ class ResearchState(TypedDict):
     research: NotRequired[ReviewedResearch]
     aggregation: NotRequired[AggregatedResearch]
     report_material: NotRequired[ReportMaterial]
+    answer_plan: NotRequired[AnswerPlan]
     report_draft: NotRequired[ReportDraft | None]
     report_exposed: NotRequired[list[str]]
     report_feedback: NotRequired[list[str]]
@@ -76,7 +78,7 @@ class ResearchCheckpointSerializer(JsonPlusSerializer):
             ResearchRequest, Clarification, ResearchBrief, ResearchPlan, ResearchAssignment,
             SpecialistOutput, Evidence, ResearchError, ResearchEvent, WorkflowUsage, AgentUsageRecord,
             ResearchGap, EvidenceConflict, ReviewDecision, DecisionSummary, ReviewedResearch,
-            AggregatedResearch, ReportMaterial, ReportDraft, FinalReport,
+            AggregatedResearch, ReportMaterial, AnswerPlan, ReportDraft, FinalReport,
         )}
 
     def dumps_typed(self, value):

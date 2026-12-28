@@ -1,0 +1,544 @@
+.paper-report[data-reading="light"] {
+  --plot-1: #155c5b;
+  --plot-2: #a75b20;
+  --plot-3: #5565a1;
+  --rule: 1px solid var(--line);
+  color-scheme: light;
+  counter-reset: chapter;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.paper-report > section { counter-increment: chapter }
+.paper-report :is(section > h2, #overview h2)::before {
+  content: counter(chapter, decimal-leading-zero);
+  font: 600 .65em/1.2 var(--numerals, sans-serif);
+  margin-right: 10px;
+  color: var(--accent);
+}
+.paper-report :is(section > h2, #overview h2) {
+  font: 600 22px/1.18 "DM Sans",sans-serif;
+  letter-spacing: -.02em;
+  margin: 15px 0 6px;
+}
+.paper-report[data-reading] p { margin: .3em 0; text-wrap: pretty }
+.paper-report[data-reading] ul { margin: .4em 0; padding-inline-start: 1.4em }
+.paper-report .paper-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.paper-brand strong { font: 700 21px/1.2 "DM Sans",sans-serif }
+.paper-brand span:last-child { margin-left: auto }
+.paper-report .paper-masthead { border-bottom: var(--rule); padding-bottom: 9px }
+.paper-report .paper-masthead h1 {
+  margin: 12px 0 0;
+  font: 600 36px/1.08 "DM Sans",sans-serif;
+  letter-spacing: -.025em;
+}
+.paper-report .paper-listing { color: var(--muted); font-weight: 600 }
+.paper-report .paper-masthead .paper-question {
+  font: 600 17px/1.35 "DM Sans",sans-serif;
+  margin-top: 10px;
+}
+.paper-report :is(.paper-masthead, .paper-scenario) dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 24px;
+  margin: 8px 0 0;
+}
+.paper-report :is(.paper-masthead, .paper-scenario) dt { font-size: 11px; color: var(--muted) }
+.paper-report :is(.paper-masthead, .paper-scenario) dd { margin: 0; font-weight: 600 }
+.paper-report .paper-objective { color: var(--muted); break-after: avoid }
+.paper-report .paper-citations a { white-space: nowrap; text-decoration: none }
+.paper-report :is(.paper-history, .paper-risk, .paper-scenario) { break-inside: avoid }
+.paper-report .paper-history p { margin-top: 0; font-size: 11px }
+.paper-report .paper-risk ul { display: flex; flex-wrap: wrap; gap: 3px 20px }
+.paper-report .paper-scenario { padding: 4px 0 10px; border-block: var(--rule) }
+.paper-report .paper-sources { margin: .5em 0; padding-inline-start: 2.2em }
+.paper-report .paper-sources li { margin: 0 0 6px; padding-left: .25em }
+.paper-report .paper-sources li::marker { content: "[" counter(list-item) "] "; font-weight: bold }
+.paper-report .paper-sources li > div { color: var(--muted); font-size: 11px }
+.paper-report .paper-methods { font-size: 12px; margin: 7px 0 }
+.paper-report .paper-methods > div {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 12px;
+  padding-block: 4px;
+  border-top: var(--rule);
+  break-inside: avoid;
+}
+.paper-methods dt { font-weight: 600 }
+.paper-methods dd { margin: 0 }
+.paper-report[data-reading] footer { margin-top: 12px; break-before: avoid }
+.paper-report :is(.paper-statement, .paper-observations) { table-layout: fixed; line-height: 1.35 }
+.paper-report :is(.paper-statement, .paper-observations) :is(th, td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 5px 4px;
+  vertical-align: top;
+}
+.paper-report :is(.paper-statement, .paper-observations) caption { font-size: 13px }
+.paper-report .paper-statement { break-inside: avoid }
+.paper-report .paper-statement :is(th, td):not(:first-child) { text-align: right }
+.paper-report .paper-statement th:first-child { width: 24% }
+.paper-report .paper-statement small { display: block; font-size: 10px }
+.paper-report .paper-observations :is(th, td):nth-child(2) { text-align: right; width: 20% }
+.paper-report .paper-observations th:nth-child(3) { width: 30% }
+.paper-report :is(.comparison-window, .comparison-data, .comparison-key input, .recharts-tooltip-wrapper) {
+  display: none !important;
+}
+.paper-report .comparison-key label { min-height: 0; font-size: 12px; cursor: default }
+.paper-report .finance-figure { pointer-events: none; border-radius: 0 }
+.paper-report .finance-figure .dossier-chart { height: 175px }
+.paper-report .finance-figure figcaption { font-size: 11px }
+.paper-report .finance-figure h3 { margin: 0 }
+.paper-report .research-close .close-request { display: none }
+.paper-report .research-close .close-assessment { margin-top: 0 }
+
+@media screen and (max-width: 600px) {
+  .paper-report .paper-brand { gap: 6px; font-size: 10px }
+  .paper-report .paper-masthead h1 { font-size: 28px }
+  .paper-report :is(.paper-statement, .paper-observations) :is(th, td) { padding-inline: 1px; font-size: 9px }
+}
+
+@media print {
+  .paper-report :is(h1, h2, h3, summary, caption, thead, .specialist-note > strong, .paper-brand) { break-after: avoid }
+  .paper-report :is(tr, .paper-masthead dl, .close-origins, .source-measures, .specialist-note) { break-inside: avoid }
+  .paper-report .paper-observations tbody tr:first-child { break-before: avoid }
+  .paper-report .paper-observations tbody tr:last-child { break-before: avoid }
+  .paper-report .specialist-copy .specialist-row { break-inside: auto }
+  .paper-report .specialist-row > div > div { break-inside: avoid }
+  .paper-report [open] > summary { list-style: none; cursor: default }
+  .paper-report .research-close :is(.close-links, .close-limits, .close-monitor, .close-outlook) { margin-top: .65em }
+  .paper-report .research-close details[open] { padding-bottom: .35em }
+  .paper-report .paper-citations a { color: #145d79 !important }
+  .paper-report .paper-brand strong, .paper-report section h2 { color: #164b45 !important }
+  .paper-report .paper-sources a { color: #145d79 !important }
+  .paper-report table thead th { background: #edf2f1 !important }
+}
+
+/* Common research-note hierarchy. Scope typography away from the untouched plots. */
+.edition .note-brief,
+.edition .note-closing,
+.edition .note-appendix,
+.edition .note-findings,
+.edition .note-table-wrap {
+  min-width: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.edition .publication-request .request-subject h2 {
+  max-width: 72ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 500;
+  margin: .4em 0;
+}
+.edition .note-brief {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: minmax(0,1fr);
+}
+.edition .note-brief h2 { margin: 0; font: 600 1.12rem/1.3 var(--numerals) }
+.edition .note-brief .note-thesis {
+  font: 500 clamp(1.28rem,2vw,1.85rem)/1.44 var(--numerals);
+  max-width: 64ch;
+  margin: 0;
+  letter-spacing: -.02em;
+}
+.edition .note-columns {
+  display: grid;
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+  gap: clamp(18px,3vw,50px);
+}
+.edition .note-columns .note-findings:only-child { grid-column: 1 / -1 }
+.edition .note-findings h3,
+.edition .note-conditions h3,
+.edition .note-appendix h3,
+.edition .note-closing h3 {
+  font-size: 1.15rem;
+  margin: 0 0 .6rem;
+  font-weight: 700;
+}
+.edition .note-line { border-top: var(--rule); padding-block: .9rem; max-width: 75ch }
+.edition .note-line p { margin: 0; font-size: 1.025rem; line-height: 1.65 }
+.edition .note-line small { color: var(--muted); display: block; margin-top: .5rem }
+.edition .note-jump {
+  display: inline-block;
+  margin-left: .55em;
+  font-weight: 600;
+  font-size: .85rem;
+}
+.edition .note-jump::after { content: " ↗" }
+.edition .note-conditions {
+  border-left: 3px solid var(--accent);
+  padding: 1.1rem 1.3rem;
+  background: color-mix(in srgb,var(--accent) 6%,transparent);
+}
+.edition .note-conditions ul,
+.edition .note-closing ul { margin: 0; padding-inline-start: 1.15rem; max-width: 78ch }
+.edition .note-conditions li,
+.edition .note-closing li { margin: .3em 0 }
+.edition .note-caveat { font-size: .98rem; max-width: 75ch }
+.edition :is(.note-kpis,.note-multiples,.note-appendix table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.edition :is(.note-kpis,.note-multiples,.note-appendix) :is(td,th) {
+  white-space: normal;
+  padding: .8em;
+  border-bottom: var(--rule);
+  vertical-align: top;
+  height: auto;
+  text-align: left;
+}
+.edition :is(.note-kpis,.note-multiples,.note-appendix) caption {
+  text-align: left;
+  font-size: .94rem;
+  font-weight: 700;
+  padding-bottom: .5em;
+}
+.edition .note-kpis :is(th,td):nth-child(n+3) { text-align: right }
+.edition .note-kpis .datum { font-size: inherit; white-space: normal; display: inline; font-weight: 700 }
+.edition :is(.note-brief,.note-findings,.note-closing) :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.edition .note-appendix { margin-bottom: 2.2rem; scroll-margin-block-start: 9rem }
+.edition .note-appendix table { margin-block: 1rem 1.7rem }
+.edition .note-appendix p { max-width: 80ch }
+@media screen and (max-width: 760px) {
+  .edition .note-columns { grid-template-columns: minmax(0,1fr) }
+  .edition :is(.note-kpis,.note-multiples,.note-appendix table) {
+    table-layout: fixed;
+    font-size: .85rem;
+  }
+  .edition :is(.note-kpis,.note-multiples,.note-appendix) :is(td,th) {
+    overflow-wrap: anywhere;
+    padding: .52rem .22rem;
+  }
+  .edition .note-appendix :is(th,td):last-child { width: 44% }
+  .edition .note-kpis .datum { max-width: 100%; padding: 0; overflow-wrap: anywhere }
+}
+.paper-report[data-reading] {
+  font-family: "DM Sans",sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.38;
+  font-variant-numeric: tabular-nums;
+}
+.paper-report[data-reading] :is(p,li) {
+  font-size: 10.5pt;
+  line-height: 1.4;
+  max-width: 72ch;
+  orphans: 3;
+  widows: 3;
+}
+.paper-report[data-reading] :is(h2,section > h2,#overview h2) {
+  font-size: 18pt;
+  font-weight: 700;
+  margin: 15pt 0 6pt;
+}
+.paper-report[data-reading] h3 { font-size: 12pt; font-weight: 700; margin: 9pt 0 3pt }
+.paper-report[data-reading] .paper-masthead h1 { font-size: 22pt }
+.paper-report[data-reading] .paper-masthead p { font: 400 9.25pt/1.35 "DM Sans",sans-serif }
+.paper-report[data-reading] .paper-focus { color: var(--muted) }
+.paper-report[data-reading] .paper-masthead :is(dt,dd) { font-size: 9pt }
+.paper-report[data-reading] .note-thesis {
+  border-inline-start: 2pt solid var(--accent);
+  padding-inline-start: 10pt;
+  font: 600 11.5pt/1.38 "DM Sans",sans-serif;
+  margin: 5pt 0;
+}
+.paper-report .note-line { margin: 4pt 0 }
+.paper-report .note-line small { display: block; font-size: 9pt; color: var(--muted) }
+.paper-report .note-jump,
+.paper-report .note-revisit { display: none }
+.paper-report .note-caveat {
+  display: block;
+  margin-top: 8pt;
+  font-size: 9pt;
+}
+.paper-report[data-reading] .paper-citations {
+  white-space: nowrap;
+  font-size: 8pt;
+  line-height: 0;
+  margin-inline-start: 1pt;
+}
+.paper-report[data-reading] .paper-citations a { padding: 0 1px }
+.paper-report[data-reading] table { font-size: 9.25pt; margin: 7pt 0 }
+.paper-report[data-reading] :is(th,td) { padding: 3pt 4pt; line-height: 1.25 }
+.paper-report[data-reading] table caption { font-size: 10pt }
+.paper-report[data-reading] .paper-statement { table-layout: auto }
+.paper-report[data-reading] .paper-statement td { white-space: nowrap; padding-inline: 2pt }
+.paper-report[data-reading] .paper-statement th:first-child { width: auto; max-width: 36mm }
+.paper-report[data-reading] .paper-statement thead th { white-space: normal }
+.paper-report[data-reading] :is(.note-kpis,.note-multiples) tbody td:not(:last-child) { white-space: nowrap }
+.paper-report .paper-sources li { max-width: none; margin: 4pt 0; font-size: 9.25pt }
+.paper-report .paper-sources li > div { font-size: 8.5pt }
+.paper-report .paper-methods th:first-child { width: 30% }
+.paper-report .paper-methods :is(td,th) { vertical-align: top }
+.paper-report .note-findings p { max-width: 77ch }
+@media screen {
+  .paper-report .note-table-wrap { max-width: 100%; overflow-x: auto }
+  .paper-report .paper-statement { min-width: 590px }
+}
+@page {
+  @bottom-left { font: 9pt "DM Sans",sans-serif }
+  @bottom-right { font: 9pt "DM Sans",sans-serif }
+}
+@media print {
+  .paper-report[data-reading] :is(h1,h2,h3,h4,caption,thead) { break-after: avoid-page }
+  .paper-report[data-reading] :is(.note-line,.note-conditions,.note-kpis,.paper-risk,.paper-scenario,.paper-statement,.finance-figure,tr,li,p) {
+    break-inside: avoid-page;
+  }
+  .paper-report[data-reading] .paper-masthead { break-inside: avoid; break-after: avoid }
+  .paper-report[data-reading] .paper-sources { break-before: avoid }
+  .paper-report[data-reading] :is(h1,h2,h3,h4,caption,th,td,strong,small) { font-family: "DM Sans", sans-serif !important }
+  .paper-report[data-reading] .editorial-stories :is(header,article) { break-inside: avoid }
+  .paper-report[data-reading] :is(.note-kpis,.note-appendix) th { color: #183b38 !important }
+  .paper-report[data-reading] .note-table-wrap { overflow: visible }
+  .paper-report[data-reading] .paper-statement tr:first-child { break-before: avoid-page }
+}
+
+/* Keep financial context adjacent to the signal it qualifies. */
+:is(.edition,.paper-report) .reader-context {
+  margin: 0 0 1.25rem;
+  font-size: .91em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.edition .reader-reading {
+  max-width: 78ch;
+  margin-block: 1.45rem;
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 1.2rem;
+}
+.edition .reader-reading p {
+  margin: 0 0 .4rem;
+  line-height: 1.7;
+}
+.edition .reader-reading small {
+  display: block;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.edition .reader-horizon {
+  margin-block: 1.7rem;
+  max-width: 74ch;
+}
+.edition .reader-watch,
+.edition .reader-disputes {
+  margin-top: 2rem;
+  padding-block-start: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+:is(.edition,.paper-report) .reader-watch ol,
+:is(.edition,.paper-report) .reader-dispute ul {
+  margin: 0;
+  list-style: none;
+  padding: 0;
+}
+.edition .reader-watch li,
+.edition .reader-dispute li {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  align-items: baseline;
+  padding: 1rem 0;
+}
+.edition .reader-watch li + li,
+.edition .reader-dispute li + li {
+  border-block-start: 1px solid var(--line);
+}
+.edition .reader-watch li p {
+  margin: .35rem 0 0;
+  max-width: 62ch;
+}
+.edition .reader-watch li strong {
+  color: var(--accent);
+  letter-spacing: .01em;
+}
+.edition .reader-anchor {
+  flex: 0 0 35%;
+  display: grid;
+  text-align: end;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+  gap: .4rem;
+}
+.edition .reader-anchor small {
+  color: var(--muted);
+}
+.edition .reader-dispute {
+  margin-block: 1.2rem;
+  border-inline-start: 2px solid var(--warning, #c69341);
+  padding-inline: 1rem;
+  overflow-wrap: anywhere;
+}
+.edition .reader-dispute p {
+  margin: .4rem 0 1rem;
+}
+.edition .reader-dispute h4 {
+  margin: .65rem 0 0;
+  font-size: .95rem;
+}
+.edition .reader-dispute li {
+  padding-block: .55rem;
+}
+.edition .reader-limits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.6rem;
+  margin: 1rem 0 2rem;
+  scroll-margin-top: 10rem;
+}
+.edition .reader-limits :is(ul, h3) {
+  margin-block: .5rem;
+}
+.edition .reader-limits ul {
+  padding-inline-start: 1.1rem;
+  max-width: 75ch;
+}
+.edition .reader-limits li {
+  line-height: 1.55;
+  margin-bottom: .55rem;
+}
+.edition .reader-history {
+  margin-block: 1rem;
+  border-block: 1px solid var(--line);
+  padding-block: .85rem;
+}
+.edition .reader-history summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.edition .reader-history dl {
+  max-width: 56rem;
+  margin-block: .75rem;
+}
+.edition .reader-history dl > div,
+.edition .reader-history dd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.edition .reader-history dl > div {
+  padding-block: .55rem;
+  border-block-start: 1px solid var(--line);
+}
+.edition .reader-history dd {
+  flex: 0 0 50%;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.edition .reader-history time {
+  color: var(--muted);
+  font-size: .9em;
+}
+@media screen and (max-width: 660px) {
+  .edition .reader-watch li,
+  .edition .reader-history dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .6rem;
+  }
+  .edition .reader-anchor {
+    text-align: start;
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    align-items: baseline;
+  }
+  .edition .reader-history dd,
+  .edition .reader-dispute li,
+  .edition .reader-anchor {
+    flex-wrap: wrap;
+    gap: .5rem;
+    overflow-wrap: anywhere;
+  }
+  .edition .reader-dispute {
+    padding-inline-end: 0;
+  }
+  .edition .reader-reading {
+    padding-inline-start: .8rem;
+  }
+}
+
+@media print {
+  .paper-report[data-reading] :is(.reader-reading, .reader-dispute, .reader-watch li) {
+    break-inside: avoid;
+    margin: 6pt 0;
+  }
+  .paper-report[data-reading] .reader-reading small,
+  .paper-report[data-reading] .reader-anchor {
+    display: block;
+    font-size: 9pt;
+    color: #354e49 !important;
+  }
+  .paper-report[data-reading] .reader-watch li p {
+    margin: 2pt 0;
+  }
+  .paper-report[data-reading] .reader-anchor small {
+    margin-right: 5pt;
+  }
+  .paper-report[data-reading] .reader-dispute ul li {
+    display: flex;
+    justify-content: space-between;
+    border-block-end: .5pt solid #c7d6d3;
+  }
+  .paper-report[data-reading] .value-desk :is(.value-ladder,.value-range,.value-table,.value-prices) {
+    overflow: visible;
+    break-inside: avoid;
+  }
+  .paper-report[data-reading] .value-desk :is(.value-track,.value-track *,td[data-heat]) {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .paper-report[data-reading] .value-desk .value-track {
+    height: 7pt;
+    background: #dae4e3 !important;
+    outline: .5pt solid #829a95;
+  }
+  .paper-report[data-reading] .value-desk .value-track span {
+    background: #227360 !important;
+  }
+  .paper-report[data-reading] .value-desk .value-track .value-premium {
+    background: #b97228 !important;
+  }
+  .paper-report[data-reading] .value-desk .value-track i {
+    background: #fff !important;
+    border: 1.5pt solid #14231e !important;
+  }
+  .paper-report[data-reading] .value-desk .value-track b {
+    background: #2b5581 !important;
+    border: 1pt solid #fff !important;
+  }
+  .paper-report[data-reading] .value-table td[data-heat="lowest"] {
+    background: #f1d1af !important;
+  }
+  .paper-report[data-reading] .value-table td[data-heat="lower"] {
+    background: #f8e8d6 !important;
+  }
+  .paper-report[data-reading] .value-table td[data-heat="base"] {
+    background: #e9efee !important;
+  }
+  .paper-report[data-reading] .value-table td[data-heat="higher"] {
+    background: #cceae0 !important;
+  }
+  .paper-report[data-reading] .value-table td[data-heat="highest"] {
+    background: #93d1bf !important;
+  }
+  .paper-report[data-reading] .value-table td[data-base="true"] {
+    outline: 1.5pt solid #1d433b !important;
+    outline-offset: -2pt;
+    font-weight: 750;
+  }
+}

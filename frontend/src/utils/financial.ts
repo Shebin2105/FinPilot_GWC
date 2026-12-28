@@ -23,7 +23,7 @@ export function signed(n: number | undefined, unit = '%') {
   return (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n)) + (unit === 'pp' ? ' pp' : '%')
 }
 export function frequencyData(metrics: Metric[], names: readonly string[], frequency: string, unit?: string) {
-  const selected = metrics.filter(p => names.includes(p.metric) && p.period?.label === frequency && (unit == null || p.unit === unit))
+  const selected = metrics.filter(p => p.value!=null && String(p.value).trim() && Number.isFinite(Number(p.value)) && names.includes(p.metric) && p.period?.label === frequency && (unit == null || p.unit === unit))
   const groups = new Map<string, Metric[]>()
   for (const point of selected) {
     const key = point.metric + ':' + point.period!.end
@@ -33,8 +33,13 @@ export function frequencyData(metrics: Metric[], names: readonly string[], frequ
     .map(points => points[0]).sort((a,b) => a.period!.end.localeCompare(b.period!.end))
 }
 export function yearlyChange(report: Report, point: Metric) {
-  if (!point.period || !['annual','quarterly'].includes(point.period.label ?? '')) return undefined
-  const candidates = report.metrics.filter(p => p.metric === point.metric && p.unit === point.unit && p.kind === point.kind &&
+  const valid=(p:Metric)=>p.value!=null && !!String(p.value).trim() && Number.isFinite(Number(p.value))
+  if (!valid(point) || point.kind==='scenario' || !point.period || !['annual','quarterly'].includes(point.period.label ?? '')) return undefined
+  const conflict=report.metrics.some(p=>p.metric===point.metric && p.unit===point.unit && p.period?.end===point.period?.end &&
+    p.period?.label===point.period?.label && p.kind===point.kind && p.method===point.method &&
+    valid(p) && Number(p.value)!==Number(point.value))
+  if(conflict)return undefined
+  const candidates = report.metrics.filter(p => valid(p) && p.metric === point.metric && p.unit === point.unit && p.kind === point.kind &&
     p.method === point.method && p.period?.label === point.period?.label && p.period?.end && p.period.end < point.period!.end &&
     Boolean(p.period.start) === Boolean(point.period!.start) && (() => {
       const days = (Date.parse(point.period!.end) - Date.parse(p.period.end)) / 86400000
@@ -50,8 +55,27 @@ export function yearlyChange(report: Report, point: Metric) {
   const baseline = Number(prior.value)
   if (point.unit === 'fraction' || point.unit === '%') return {amount:(current-baseline)*(point.unit === 'fraction' ? 100 : 1), unit:'pp', prior}
   if (baseline <= 0) return undefined
-  const checked = report.comparisons.find(c => c.references[0] === prior.metric_id && c.references[1] === point.metric_id)
+  const checked = report.comparisons?.find(c => c.references[0] === prior.metric_id && c.references[1] === point.metric_id)
   return {amount:checked?.percent_change != null ? Number(checked.percent_change) : (current-baseline)/baseline*100, unit:'%', prior}
 }
-export const refs = (point: Metric) => [...new Set([point.evidence_id, ...point.input_evidence_ids])]
+export const refs = (point: Metric) => [...new Set([point.evidence_id, ...(point.input_evidence_ids??[])])]
 export const periodName = (raw: string, frequency: string) => frequency === 'annual' ? 'FY' + raw.slice(0,4) : raw
+
+// Every view uses the snapshot's original evidence order, including filtered source lists.
+export function referenceIndex(report:Report) {
+  const numbers=new Map((report.evidence??[]).map((record,index)=>[record.evidence_id,index+1]))
+  const byReference=new Map<string,string[]>()
+  for(const metric of report.metrics??[])byReference.set(metric.metric_id,refs(metric))
+  for(const claim of report.claims??[])byReference.set(claim.claim_id,claim.evidence_ids??[])
+  function resolve(references:string[]){
+    const result=new Set<string>()
+    for(const ref of references){
+      for(const id of byReference.get(ref)??[ref]){
+        const canonical=report.evidence_aliases?.[id]??id
+        if(numbers.has(canonical))result.add(canonical)
+      }
+    }
+    return [...result].sort((a,b)=>numbers.get(a)!-numbers.get(b)!)
+  }
+  return {numbers,resolve}
+}

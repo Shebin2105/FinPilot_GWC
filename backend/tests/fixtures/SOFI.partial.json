@@ -1,0 +1,174 @@
+{
+  "label": "reconstructed-from-PDF, partial",
+  "source": "SOFI-original.pdf",
+  "ticker": "SOFI",
+  "company": "SoFi Technologies, Inc.",
+  "exchange": "NASDAQGS",
+  "currency": "USD",
+  "as_of": "2026-12-22",
+  "investment_horizon": "6 months",
+  "evidence": {
+    "01": {
+      "observation": "SOFI quote and profile, cap in currency units, volume in shares",
+      "publisher": "Yahoo Finance",
+      "retrieved_on": "2026-12-21"
+    },
+    "02": {
+      "observation": "SOFI annual financial statements",
+      "publisher": "Yahoo Finance",
+      "end": "2025-12-31"
+    },
+    "03": {
+      "observation": "SOFI annual financial statements",
+      "publisher": "Yahoo Finance",
+      "end": "2024-12-31"
+    },
+    "04": {
+      "observation": "SOFI annual financial statements",
+      "publisher": "Yahoo Finance",
+      "end": "2023-12-31"
+    },
+    "05": {
+      "observation": "Should You Buy SoFi Stock at Its Lowest Price Since April 2025?",
+      "publisher": "Motley Fool",
+      "published_on": "2026-12-21"
+    },
+    "06": {
+      "observation": "What's Going On With SoFi Stock Monday?",
+      "publisher": "Benzinga",
+      "published_on": "2026-12-21"
+    },
+    "07": {
+      "observation": "SOFI daily OHLCV",
+      "publisher": "Yahoo Finance",
+      "end": "2026-12-18"
+    },
+    "08": {
+      "observation": "SOFI daily technical indicators",
+      "publisher": "Yahoo Finance",
+      "end": "2026-12-18"
+    },
+    "09": {
+      "observation": "SOFI annual financial statements",
+      "publisher": "Yahoo Finance",
+      "end": "2022-12-31"
+    },
+    "10": {
+      "observation": "pe",
+      "publisher": "FinPilot calculator",
+      "end": "2026-12-21"
+    }
+  },
+  "tables": [
+    {
+      "pages": [
+        3,
+        4
+      ],
+      "period": "annual",
+      "columns": [
+        [
+          "03",
+          "2024-12-31"
+        ],
+        [
+          "02",
+          "2025-12-31"
+        ]
+      ],
+      "metrics": {
+        "Revenue": [
+          "B",
+          "2.67",
+          "3.61"
+        ],
+        "Net income": [
+          "M",
+          "498.67",
+          "481.32"
+        ],
+        "Diluted EPS": [
+          "USD/share",
+          "0.39",
+          "0.39"
+        ],
+        "Free cash flow": [
+          "B",
+          "-1.28",
+          "-3.99"
+        ],
+        "Operating cash flow": [
+          "B",
+          "-1.12",
+          "-3.74"
+        ],
+        "Cash and equivalents": [
+          "B",
+          "2.54",
+          "4.93"
+        ],
+        "Total debt": [
+          "B",
+          "3.20",
+          "1.93"
+        ]
+      }
+    },
+    {
+      "pages": [
+        1,
+        6,
+        7
+      ],
+      "period": "quote date",
+      "columns": [
+        [
+          "01",
+          "2026-12-21"
+        ]
+      ],
+      "metrics": {
+        "Quote price": [
+          "USD",
+          "13.16"
+        ],
+        "Market capitalization": [
+          "B",
+          "17.07"
+        ],
+        "Trailing P/E": [
+          "x",
+          "23.92"
+        ],
+        "Price / book": [
+          "x",
+          "1.51"
+        ]
+      }
+    },
+    {
+      "pages": [
+        1,
+        5
+      ],
+      "period": "daily",
+      "columns": [
+        [
+          "07",
+          "2026-06-23"
+        ],
+        [
+          "07",
+          "2026-12-18"
+        ]
+      ],
+      "metrics": {
+        "Unadjusted closing price": [
+          "USD",
+          "17.29",
+          "13.13"
+        ]
+      }
+    }
+  ]
+}

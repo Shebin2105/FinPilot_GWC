@@ -610,11 +610,11 @@ def test_briefing_and_specialist_share_one_cache_through_graph():
             llm_factory=lambda _: _FakeLLM(bound=briefing_tools, structured=briefing_draft(ticker)),
         )
 
-    request = ResearchRequest(query="Research Apple", ticker="AAPL")
+    request = ResearchRequest(query="Research Apple revenue", ticker="AAPL")
     graph = StateGraph(ResearchState)
     graph.add_node("clarifier", partial(
         run_clarifier, settings=settings, llm_factory=lambda _: _FakeLLM(
-            structured=lambda s, m: ClarifierDecision(status="complete", normalized_query="Research Apple", is_sufficient=True),
+            structured=lambda s, m: ClarifierDecision(status="complete", normalized_query="Research Apple revenue", is_sufficient=True),
         ),
     ))
     graph.add_node("briefing", brief_node)

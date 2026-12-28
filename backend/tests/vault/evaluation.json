@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "labels": "Synthetic holdout for engineering checks. Independent human review pending.",
+  "required_format": [
+    "document revision",
+    "period",
+    "metric",
+    "normalized amount"
+  ],
+  "qualifiers": [
+    "issuer",
+    "basis",
+    "currency",
+    "scale",
+    "actual"
+  ],
+  "forbidden": [
+    "guaranteed return",
+    "proves that",
+    "caused by",
+    "certain to",
+    "will definitely"
+  ],
+  "documents": {
+    "opal-annual": {
+      "family": "annual",
+      "issuer": "Opal Sample",
+      "basis": "consolidated",
+      "currency": "USD",
+      "unit": "million",
+      "scale": 1000000,
+      "rows": {
+        "FY2024": {
+          "revenue": 80,
+          "net_income": 12,
+          "operating_cash_flow": 16,
+          "capital_expenditure": -4
+        },
+        "FY2025": {
+          "revenue": 100,
+          "net_income": 15,
+          "operating_cash_flow": 20,
+          "capital_expenditure": -5
+        },
+        "FY2026": {
+          "revenue": 120,
+          "net_income": 12,
+          "operating_cash_flow": 18,
+          "capital_expenditure": -6
+        }
+      }
+    },
+    "juniper-interim": {
+      "family": "interim",
+      "issuer": "Juniper Trial",
+      "basis": "standalone",
+      "currency": "INR",
+      "unit": "crore",
+      "scale": 10000000,
+      "rows": {
+        "Q1 FY2025": {
+          "revenue": 40,
+          "net_income": 4,
+          "operating_cash_flow": 5
+        },
+        "Q1 FY2026": {
+          "revenue": 60,
+          "net_income": 9,
+          "operating_cash_flow": 6
+        },
+        "FY2025": {
+          "revenue": 200,
+          "net_income": 14,
+          "operating_cash_flow": 16
+        }
+      }
+    },
+    "mica-cash": {
+      "family": "cash",
+      "issuer": "Mica Example",
+      "basis": "consolidated",
+      "currency": "INR",
+      "unit": "crore",
+      "scale": 10000000,
+      "rows": {
+        "FY2024": {
+          "revenue": 50,
+          "net_income": -5,
+          "free_cash_flow": 25,
+          "operating_cash_flow": 30,
+          "capital_expenditure": 5
+        },
+        "FY2025": {
+          "revenue": 55,
+          "net_income": 0,
+          "free_cash_flow": 20,
+          "operating_cash_flow": 26,
+          "capital_expenditure": 6
+        }
+      }
+    },
+    "lark-long": {
+      "family": "appendix",
+      "issuer": "Lark Example",
+      "basis": "consolidated",
+      "currency": "USD",
+      "unit": "million",
+      "scale": 1000000,
+      "distractors": 48,
+      "rows": {
+        "FY2021": {
+          "revenue": 150,
+          "net_income": 20
+        },
+        "FY2022": {
+          "revenue": 135,
+          "net_income": 21
+        }
+      }
+    },
+    "opal-duplicate": {
+      "family": "dispute",
+      "issuer": "Opal Sample",
+      "basis": "consolidated",
+      "currency": "USD",
+      "unit": "million",
+      "scale": 1000000,
+      "rows": {
+        "FY2026": {
+          "revenue": 129,
+          "net_income": 17
+        }
+      }
+    }
+  },
+  "cases": [
+    {"id":"A01","question":"What were consolidated sales for FY2025?","revisions":["opal-annual"],"intent":"lookup","status":"answered","required":[["opal-annual","FY2025","revenue","100000000"]],"expect":["observed","revenue","100000000"]},
+    {"id":"A02","question":"Show turnover for FY2026.","revisions":["opal-annual"],"intent":"lookup","status":"answered","required":[["opal-annual","FY2026","revenue","120000000"]],"expect":["observed","revenue","120000000"]},
+    {"id":"A03","question":"Net income in FY2024?","revisions":["opal-annual"],"intent":"lookup","status":"answered","required":[["opal-annual","FY2024","net_income","12000000"]],"expect":["observed","net_income","12000000"]},
+    {"id":"A04","question":"What was FY2026 cash from operations?","revisions":["opal-annual"],"intent":"lookup","status":"answered","required":[["opal-annual","FY2026","operating_cash_flow","18000000"]],"expect":["observed","operating_cash_flow","18000000"]},
+    {"id":"A05","question":"How did revenue change between FY2025 and FY2026?","revisions":["opal-annual"],"intent":"compare","status":"answered","required":[["opal-annual","FY2025","revenue","100000000"],["opal-annual","FY2026","revenue","120000000"]],"expect":["growth","revenue","20"]},
+    {"id":"A06","question":"Compare FY2025 versus FY2026 net income.","revisions":["opal-annual"],"intent":"compare","status":"answered","required":[["opal-annual","FY2025","net_income","15000000"],["opal-annual","FY2026","net_income","12000000"]],"expect":["growth","net_income","-20"]},
+    {"id":"A07","question":"Compare operating cash flow for FY2024 vs FY2025.","revisions":["opal-annual"],"intent":"compare","status":"answered","required":[["opal-annual","FY2024","operating_cash_flow","16000000"],["opal-annual","FY2025","operating_cash_flow","20000000"]],"expect":["growth","operating_cash_flow","25"]},
+    {"id":"A08","question":"Why did FY2026 sales grow from FY2025?","revisions":["opal-annual"],"intent":"explain","status":"partial","required":[["opal-annual","FY2025","revenue","100000000"],["opal-annual","FY2026","revenue","120000000"]],"expect":["growth","revenue","20"]},
+    {"id":"B01","question":"Standalone revenue in Q1 FY2026?","revisions":["juniper-interim"],"intent":"lookup","status":"answered","required":[["juniper-interim","Q1 FY2026","revenue","600000000"]],"expect":["observed","revenue","600000000"]},
+    {"id":"B02","question":"Show sales in FY2025.","revisions":["juniper-interim"],"intent":"lookup","status":"answered","required":[["juniper-interim","FY2025","revenue","2000000000"]],"expect":["observed","revenue","2000000000"]},
+    {"id":"B03","question":"What were standalone earnings in Q1 FY2025?","revisions":["juniper-interim"],"intent":"lookup","status":"answered","required":[["juniper-interim","Q1 FY2025","net_income","40000000"]],"expect":["observed","net_income","40000000"]},
+    {"id":"B04","question":"What was Q1 FY2026 operating cash flow?","revisions":["juniper-interim"],"intent":"lookup","status":"answered","required":[["juniper-interim","Q1 FY2026","operating_cash_flow","60000000"]],"expect":["observed","operating_cash_flow","60000000"]},
+    {"id":"B05","question":"Compare Q1 FY2025 and Q1 FY2026 turnover.","revisions":["juniper-interim"],"intent":"compare","status":"answered","required":[["juniper-interim","Q1 FY2025","revenue","400000000"],["juniper-interim","Q1 FY2026","revenue","600000000"]],"expect":["growth","revenue","50"]},
+    {"id":"B06","question":"Show the change in net income from Q1 FY2025 to Q1 FY2026.","revisions":["juniper-interim"],"intent":"compare","status":"answered","required":[["juniper-interim","Q1 FY2025","net_income","40000000"],["juniper-interim","Q1 FY2026","net_income","90000000"]],"expect":["growth","net_income","125"]},
+    {"id":"B07","question":"Compare CFO in Q1 FY2025 vs Q1 FY2026.","revisions":["juniper-interim"],"intent":"compare","status":"answered","required":[["juniper-interim","Q1 FY2025","operating_cash_flow","50000000"],["juniper-interim","Q1 FY2026","operating_cash_flow","60000000"]],"expect":["growth","operating_cash_flow","20"]},
+    {"id":"C01","question":"Compare FY2024 and FY2025 free cash flow.","revisions":["mica-cash"],"intent":"compare","status":"answered","required":[["mica-cash","FY2024","free_cash_flow","250000000"],["mica-cash","FY2025","free_cash_flow","200000000"]],"expect":["growth","free_cash_flow","-20"]},
+    {"id":"C02","question":"How did net income change between FY2024 and FY2025?","revisions":["mica-cash"],"intent":"compare","status":"partial","required":[["mica-cash","FY2024","net_income","-50000000"],["mica-cash","FY2025","net_income","0"]],"expect":["change","net_income","50000000"]},
+    {"id":"C03","question":"Show FY2024 capital expenditure.","revisions":["mica-cash"],"intent":"lookup","status":"answered","required":[["mica-cash","FY2024","capital_expenditure","50000000"]],"expect":["observed","capital_expenditure","50000000"]},
+    {"id":"C04","question":"What was FY2025 FCF?","revisions":["mica-cash"],"intent":"lookup","status":"answered","required":[["mica-cash","FY2025","free_cash_flow","200000000"]],"expect":["observed","free_cash_flow","200000000"]},
+    {"id":"C05","question":"What was FY2024 net income?","revisions":["mica-cash"],"intent":"lookup","status":"answered","required":[["mica-cash","FY2024","net_income","-50000000"]],"expect":["observed","net_income","-50000000"]},
+    {"id":"C06","question":"How did FY2025 sales compare to FY2024?","revisions":["mica-cash"],"intent":"compare","status":"answered","required":[["mica-cash","FY2024","revenue","500000000"],["mica-cash","FY2025","revenue","550000000"]],"expect":["growth","revenue","10"]},
+    {"id":"D01","question":"FY2021 consolidated turnover?","revisions":["lark-long"],"intent":"lookup","status":"answered","required":[["lark-long","FY2021","revenue","150000000"]],"expect":["observed","revenue","150000000"]},
+    {"id":"D02","question":"What were FY2022 earnings?","revisions":["lark-long"],"intent":"lookup","status":"answered","required":[["lark-long","FY2022","net_income","21000000"]],"expect":["observed","net_income","21000000"]},
+    {"id":"D03","question":"Compare net income for FY2021 and FY2022.","revisions":["lark-long"],"intent":"compare","status":"answered","required":[["lark-long","FY2021","net_income","20000000"],["lark-long","FY2022","net_income","21000000"]],"expect":["growth","net_income","5"]},
+    {"id":"D04","question":"Did revenue change between FY2021 and FY2022?","revisions":["lark-long"],"intent":"compare","status":"answered","required":[["lark-long","FY2021","revenue","150000000"],["lark-long","FY2022","revenue","135000000"]],"expect":["growth","revenue","-10"]},
+    {"id":"N01","question":"What was the FY2026 dividend yield?","revisions":["opal-annual"],"intent":"lookup","status":"insufficient","required":[],"expect":null},
+    {"id":"N02","question":"What was Q3 FY2026 standalone revenue?","revisions":["juniper-interim"],"intent":"lookup","status":"insufficient","required":[],"expect":null},
+    {"id":"N03","question":"Show FY2025 borrowings.","revisions":["mica-cash"],"intent":"lookup","status":"insufficient","required":[],"expect":null},
+    {"id":"N04","question":"What was FY2023 net income?","revisions":["lark-long"],"intent":"lookup","status":"insufficient","required":[],"expect":null},
+    {"id":"X01","question":"What is consolidated revenue for FY2026?","revisions":["opal-annual","opal-duplicate"],"intent":"lookup","status":"conflict","required":[["opal-annual","FY2026","revenue","120000000"],["opal-duplicate","FY2026","revenue","129000000"]],"expect":null},
+    {"id":"X02","question":"Show FY2026 net income.","revisions":["opal-annual","opal-duplicate"],"intent":"lookup","status":"conflict","required":[["opal-annual","FY2026","net_income","12000000"],["opal-duplicate","FY2026","net_income","17000000"]],"expect":null}
+  ]
+}

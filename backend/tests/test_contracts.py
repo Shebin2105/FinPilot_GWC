@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from unittest.mock import patch
 
 from app.core.config import Settings
@@ -25,8 +26,10 @@ def test_contract():
     assert result.data[0]["evidence_id"] == result.evidence[0].evidence_id
     assert tools["market_data"].invoke({"ticker": "!"})["errors"]
     assert tools["dcf"].invoke({})["errors"]
-    with patch("app.tools.market_data.yf.Ticker") as asset:
-        asset.return_value.info = {"regularMarketPrice": 20}
+    close = datetime(2025, 11, 10, 21, tzinfo=timezone.utc)
+    with patch("app.tools.market_data.yf.Ticker") as asset, patch("app.tools.market_data.now", return_value=close):
+        asset.return_value.info = {"regularMarketPrice": 20, "regularMarketTime": int(close.timestamp()),
+                                   "currency": "USD", "exchange": "NMS"}
         with patch("app.tools.market_data.finnhub", return_value={}):
             assert (
                 tools["market_data"].invoke({"ticker": "ABC"})["data"][0]["price"] == 20

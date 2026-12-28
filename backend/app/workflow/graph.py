@@ -3,7 +3,7 @@
 from collections.abc import Callable
 import re
 from threading import Lock
-from typing import Any, TypedDict
+from typing import Any, Literal, TypedDict
 from uuid import uuid4
 
 from langgraph.checkpoint.memory import InMemorySaver
@@ -11,8 +11,10 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, Send, interrupt
 from pydantic import ValidationError
 
-from app.agents.briefing import run_briefing
-from app.agents.clarifier import run_clarifier
+from app.agents.answering import attach_answer, plan_answer
+from app.agents.briefing import run_briefing, select_listing
+from app.workflow.requirements import checklist
+from app.agents.clarifier import listing_answer, run_clarifier
 from app.agents.fundamental import run_fundamental
 from app.agents.guardrails import AgentBudget, make_error, sanitize_user_text, utc_now
 from app.agents.report_generator import (
@@ -21,7 +23,7 @@ from app.agents.report_generator import (
 from app.agents.news import run_news
 from app.agents.research_tools import SessionToolCache
 from app.agents.risk import run_risk
-from app.agents.supervisor import latest_findings, plan_research, review_research
+from app.agents.supervisor import conduct_research, latest_findings, plan_research, review_research
 from app.agents.technical import run_technical
 from app.agents.valuation import run_valuation
 from app.core.config import Settings, get_settings
@@ -44,6 +46,10 @@ class SpecialistWork(TypedDict):
     research_id: str
     brief: dict[str, Any]
     assignment: dict[str, Any]
+
+
+def _dispatch_event(task: ResearchAssignment) -> ResearchEvent:
+    return _event("supervisor", "control_tool", task).model_copy(update={"code": "conduct_research"})
 
 
 def _event(stage: str, event: str, assignment: ResearchAssignment | None = None) -> ResearchEvent:
@@ -84,7 +90,9 @@ class ResearchWorkflow:
         briefing_tools: list[Any] | None = None,
         specialist_tools: list[Any] | None = None,
     ):
-        self.settings = (settings or get_settings()).model_copy(update={"llm_max_retries": 0})
+        config = settings or get_settings()
+        # Legacy SDK retries are disabled here. Sarvam retries each pass through admission.
+        self.settings = config if config.managed_chat else config.model_copy(update={"llm_max_retries": 0})
         self.provider_gate = ProviderGate(self.settings)
         self.llm_factory = llm_factory
         self.briefing_tools = briefing_tools
@@ -122,6 +130,10 @@ class ResearchSession:
         """Read completed graph steps and actual calls while the job is running."""
         return self.progress_state()["events"]
 
+    def cancel(self) -> None:
+        """Interrupt queued work without waiting on the graph's active turn lock."""
+        self.execution.cancelled.set()
+
     def progress_state(self) -> ResearchState:
         state = self._graph.get_state(self._config).values
         return {**state, "events": sorted(
@@ -137,15 +149,26 @@ class ResearchSession:
                 raise ValueError("This research session has already started")
             return self._advance({"research_id": research_id or uuid4().hex, "request": request})
 
+    def validate_answers(self, answers: dict[str, str]) -> dict[str, str]:
+        """Validate the pending menu before queuing work or consuming a turn."""
+        if self._state is None or self._state.get("status") != "needs_clarification":
+            raise ValueError("This research session is not waiting for clarification")
+        questions = self._state.get("questions", {})
+        if not isinstance(answers, dict) or not answers or set(answers) - set(questions):
+            raise ValueError("Provide answers using the current clarification question keys")
+        if any(not isinstance(value, str) or not value.strip() or len(value) > 600 for value in answers.values()):
+            raise ValueError("Clarification answers must contain 1–600 characters")
+        if set(questions) == {"ticker_selection"}:
+            brief = self._state.get("brief")
+            choice = select_listing(answers["ticker_selection"], brief.candidate_matches[:5]) if brief else None
+            if not choice:
+                raise ValueError("Copy one exact ticker from the choices, including its exchange suffix.")
+            return {"ticker_selection": choice}
+        return dict(answers)
+
     def resume(self, answers: dict[str, str]) -> ResearchState:
         with self._lock:
-            if self._state is None or self._state.get("status") != "needs_clarification":
-                raise ValueError("This research session is not waiting for clarification")
-            questions = self._state.get("questions", {})
-            if not isinstance(answers, dict) or not answers or set(answers) - set(questions):
-                raise ValueError("Provide answers using the current clarification question keys")
-            if any(not isinstance(value, str) or not value.strip() or len(value) > 600 for value in answers.values()):
-                raise ValueError("Clarification answers must contain 1–600 characters")
+            answers = self.validate_answers(answers)
             self.cache = SessionToolCache()
             return self._advance(Command(resume=answers))
 
@@ -202,41 +225,57 @@ class ResearchSession:
         error = make_error("clarification", "clarification_limit", "Research stopped with unresolved clarification requirements")
         return {"status": "failed", "errors": [error]}
 
-    def _await_answers(self, state: ResearchState) -> dict[str, Any]:
+    def _await_answers(self, state: ResearchState) -> Command[Literal["clarify", "briefing"]]:
         answers = interrupt({"questions": state["questions"]})
         request = state["request"]
-        ticker = str(answers.get("ticker") or answers.get("ticker_selection") or "").strip().upper()
-        if ticker and not re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,19}", ticker) and state.get("brief"):
-            matches = {
-                candidate.ticker for candidate in state["brief"].candidate_matches
-                if re.search(rf"(?<![A-Z0-9.-]){re.escape(candidate.ticker)}(?![A-Z0-9.-])", ticker, re.I)
-            }
-            if len(matches) == 1:
-                ticker = matches.pop()
-        # Briefing's ambiguity question can be resolved with an exact ticker.
-        if re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,19}", ticker):
-            request = request.model_copy(update={"ticker": ticker})
-        return {
-            "request": request, "answers": answers, "questions": {}, "status": "running",
+        brief = state.get("brief")
+        prior = state["clarification"]
+        received = {
             "clarification_turns": state.get("clarification_turns", 0) + 1,
             "events": [_event("clarification", "answers_received")],
         }
+        # Briefing owns its listing menu. A valid selection needs quote verification
+        # only. Keep the previously accepted profile and avoid another model vote.
+        if (brief and brief.status == "needs_clarification" and prior.is_sufficient
+                and set(state["questions"]) == {"ticker_selection"}):
+            ticker = answers["ticker_selection"]
+            confirmed = prior.model_copy(update={
+                "companies": [ticker],
+                "answers": {**prior.answers, "ticker_selection": ticker},
+                "asked_questions": {**prior.asked_questions, **state["questions"]},
+            })
+            return Command(goto="briefing", update={
+                **received, "request": request.model_copy(update={"ticker": ticker}),
+                "clarification": confirmed, "answers": {}, "questions": {}, "status": "running",
+            })
+
+        ticker = listing_answer(answers)
+        if re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,19}", ticker):
+            request = request.model_copy(update={"ticker": ticker})
+        return Command(goto="clarify", update={
+            **received, "request": request, "answers": answers, "questions": {}, "status": "running",
+        })
 
     def _plan(self, state: ResearchState) -> dict[str, Any]:
+        decisions = []
         with self.execution.agent():
             plan, usage, errors = plan_research(
                 state["request"], state["brief"], self.settings, state["research_id"],
-                llm_factory=self._factory("supervisor"),
+                llm_factory=self._factory("supervisor"), decisions=decisions,
             )
-        return {"plan": plan, "usage": [usage], "errors": errors, "events": [_event("supervisor", "planned")]}
+        brief = state["brief"]
+        selected = {task.specialist for task in plan.tasks}
+        requirements = checklist(state["request"].query, brief, selected)
+        return {"decisions": decisions, "plan": plan, "brief": brief.model_copy(update={"checklist": requirements}),
+                "usage": [usage], "errors": errors, "events": [_event("supervisor", "planned")]}
 
     def _schedule(self, state: ResearchState) -> dict[str, Any]:
         previous = {assignment.task.specialist: assignment.task_id for assignment in state.get("assignments", [])}
         finished = {out.task_id for out in state.get("specialist_outputs", [])}
         tasks = sorted(state["plan"].tasks, key=lambda task: _PRIORITY[task.priority])
         wave = [
-            ResearchAssignment(
-                task_id=f"{task.specialist}:1", task=task, attempt=1, iteration=0,
+            conduct_research(
+                task=task, attempt=1, iteration=0,
                 depends_on=[previous[role] for role in task.depends_on],
                 peers=_peers(state, set(task.depends_on), []),
             )
@@ -246,7 +285,8 @@ class ResearchSession:
         usage = self.execution.usage()
         if not usage.remaining_seconds or not usage.remaining_llm_calls or not usage.remaining_tokens:
             wave = []
-        return {"wave": wave, "assignments": wave, "workflow_usage": usage}
+        return {"wave": wave, "assignments": wave, "workflow_usage": usage,
+                "events": [_dispatch_event(task) for task in wave]}
 
     @staticmethod
     def _dispatch(state: ResearchState, empty: str):
@@ -304,20 +344,33 @@ class ResearchSession:
         round_number = state.get("review_round", 0) + 1
         remaining = self.settings.workflow_followup_limit - state.get("followup_count", 0)
         usage_before = self.execution.usage()
-        available = bool(usage_before.remaining_seconds and usage_before.remaining_llm_calls and usage_before.remaining_tokens)
+        available = bool(usage_before.remaining_seconds and usage_before.remaining_llm_calls)
         can_follow_up = available and remaining > 0 and round_number < self.settings.supervisor_review_limit
+        if self.settings.managed_chat:
+            # At minimum leave one model admission each for review and publication.
+            can_follow_up = (can_follow_up and usage_before.remaining_llm_calls >= 3
+                             and usage_before.remaining_tool_calls > 0)
         outputs = state.get("specialist_outputs", [])
         contextual = available and bool(outputs) and (
             len(state["plan"].tasks) > 1 or bool(state["brief"].requirements) or any(out.status != "complete" for out in outputs)
         )
+        if not self.execution.role_remaining("supervisor"):
+            contextual = False  # Deterministic verification still runs.
+        # schedule() clears wave after dispatch. The assignment ledger survives
+        # that transition and includes every parallel task in this iteration.
+        changes = [a for a in state.get("assignments", [])
+                   if a.iteration == state.get("iteration", 0) and a.attempt > 1]
         with self.execution.agent():
             decision, thought, usage, errors = review_research(
                 state["request"], state["brief"], state["plan"], outputs, state.get("evidence", []),
                 self.settings, state["research_id"], can_follow_up=can_follow_up,
                 contextual=contextual, prior_gaps=state.get("gaps"), llm_factory=self._factory("supervisor"),
+                followup_tasks=changes if round_number > 1 else None,
+                prior_conflicts=state.get("conflicts"),
             )
         latest = latest_findings(outputs)
-        attempted = {assignment.task.specialist for assignment in state.get("assignments", []) if assignment.attempt > 1}
+        assignments = state.get("assignments", [])
+        prior = {a.task.specialist: a for a in sorted(assignments, key=lambda a: a.attempt)}
         plans: dict[Specialist, PlannedTask] = {task.specialist: task for task in state["plan"].tasks}
         iteration = state.get("iteration", 0) + 1
         wave = []
@@ -325,9 +378,17 @@ class ResearchSession:
         for followup in decision.followups:
             if len(wave) >= remaining or not current_budget.remaining_llm_calls or not current_budget.remaining_seconds:
                 break
+            # No shared follow-up pool. Skip an underfunded specialist without
+            # blocking other specialists that can still address their own gaps.
+            if self.execution.role_remaining(followup.specialist) < 1800:
+                continue
+            if self.settings.managed_chat and current_budget.remaining_llm_calls <= len(wave) + 2:
+                # Keep model calls for review and publication. Tokens belong to each role.
+                break
             role = followup.specialist
             previous = latest.get(role)
-            if role in attempted or previous is None or not previous.task_id:
+            last = prior.get(role)
+            if last is None or last.attempt >= 3 or previous is None or not previous.task_id:
                 continue
             candidates = [gap for gap in decision.gaps if gap.specialist == role and gap.actionable]
             gap = next((gap for gap in candidates if gap.detail == followup.objective), None)
@@ -336,13 +397,22 @@ class ResearchSession:
             if gap is None:
                 continue
             task = plans[role].model_copy(update={"objective": sanitize_user_text(followup.objective, 240), "priority": "high"})
-            peers = _peers(state, {role, *task.depends_on}, followup.evidence_ids)
-            wave.append(ResearchAssignment(
-                task_id=f"{role}:2", task=task, attempt=2, iteration=iteration,
-                depends_on=list(dict.fromkeys([previous.task_id, *(peer.task_id for peer in peers)])),
+            if any(a.task.specialist == role and a.gap and
+                   a.task.objective.strip().casefold() == task.objective.strip().casefold()
+                   and set(gap.evidence_ids) <= set(a.gap.evidence_ids) for a in assignments):
+                continue
+            peer_roles = {role, *task.depends_on}
+            if role in {"risk", "valuation"}:
+                peer_roles.update({"news", "fundamental", "technical"})
+                peer_roles.discard(role)
+            peers = _peers(state, peer_roles, followup.evidence_ids)
+            wave.append(conduct_research(
+                task=task, attempt=last.attempt + 1, iteration=iteration,
+                depends_on=list(dict.fromkeys([last.task_id, *(peer.task_id for peer in peers)])),
                 gap=gap, peers=peers,
             ))
         events = [_event("supervisor", "reviewed")]
+        events.extend(_dispatch_event(task) for task in wave)
         events.extend(_event("supervisor", "targeted_research", task) for task in wave)
         if not wave and thought.action == "follow_up":
             thought = thought.model_copy(update={"action": "finish_partial", "target": None})
@@ -408,21 +478,58 @@ class ResearchSession:
         except ValueError:
             error = make_error("aggregation", "invalid_reviewed_research", "Reviewed research could not be aggregated")
             return {"status": "failed", "errors": [error], "events": [_event("aggregation", "failed")]}
-        self._report_budget = AgentBudget(
-            "report_generator", self.settings.report_token_budget, 0,
-            self.settings.agent_timeout_seconds, research_id=state["research_id"],
-        )
         return {"aggregation": aggregated, "report_material": material, "events": [_event("aggregation", "completed")]}
 
+    def _answer(self, state: ResearchState) -> dict[str, Any]:
+        current = self.execution.usage()
+        remaining = current.remaining_seconds
+        # Leave the last call and a minimum time window for the report writer.
+        timeout = min(self.settings.answering_timeout_seconds, max(0.1, remaining - 15))
+        available = self.execution.role_remaining("answering")
+        budget = AgentBudget(
+            "answering", available, 0, timeout,
+            research_id=state["research_id"],
+        )
+        admitted = (
+            current.remaining_llm_calls > 1 and remaining > 18
+            and available > 0
+        )
+        clarification = state.get("clarification")
+        answers = {**(clarification.answers if clarification else {}), **state.get("answers", {})}
+        args = (state["request"].query, answers, state["aggregation"], state["report_material"],
+                self.settings, budget, self._factory("answering"))
+        try:
+            with self.execution.agent():
+                plan, errors = plan_answer(*args, admitted=admitted)
+        except Exception:
+            # Contain adapter errors without exposing provider payloads or replaying a call.
+            plan, _ = plan_answer(*args, admitted=False)
+            errors = [make_error("answering", "answer_fallback", "Using the verified findings directly")]
+        event = "drafted" if plan.selection else "deterministic_fallback"
+        usage = budget.to_usage_record("partial" if errors else "complete")
+        # Only validator-generated field diagnostics are safe to include in the event stream.
+        events = [
+            ResearchEvent(stage="answering", event="field_rejected", at=error.occurred_at, code=error.message)
+            for error in errors
+            if error.code in {"invalid_answer_selection", "unsupported_interpretation", "unsupported_condition"}
+        ]
+        events.append(_event("answering", event))
+        return {"answer_plan": plan, "usage": [usage], "errors": errors, "events": events}
+
     def _generate_report(self, state: ResearchState) -> dict[str, Any]:
+        if not state.get("report_attempts"):
+            self._report_budget = AgentBudget(
+                "report_generator", self.settings.report_token_budget, 0,
+                self.settings.agent_timeout_seconds, research_id=state["research_id"],
+            )
         assert self._report_budget is not None
         current = self.execution.usage()
         draft, exposed, errors = None, [], []
-        if current.remaining_seconds and current.remaining_llm_calls and current.remaining_tokens:
+        if current.remaining_seconds and current.remaining_llm_calls and self.execution.role_remaining("report_generator"):
             with self.execution.agent():
                 draft, exposed, errors = draft_report(
                     state["request"].query, state["aggregation"], state["report_material"],
-                    self.settings, self._report_budget, self._factory("report_generator"),
+                    self.settings.for_stage("report_generator"), self._report_budget, self._factory("report_generator"),
                     feedback=state.get("report_feedback"),
                 )
         return {
@@ -445,6 +552,8 @@ class ResearchSession:
                     "Individual paragraphs omitted from: " + ", ".join(rejected),
                 ))
             feedback = validate_draft(draft, state["aggregation"], state["report_material"], state["report_exposed"])
+            if rejected and not draft.analysis:
+                feedback.append("Rebuild the analysis with scoped citations and consistent financial comparisons.")
             if feedback:
                 errors.append(make_error("report_validation", "unsupported_report_draft", " ".join(feedback)))
                 remaining = self.execution.usage()
@@ -452,7 +561,8 @@ class ResearchSession:
                     state["report_attempts"] < REPORT_ATTEMPTS
                     and budget.llm_attempts < min(self.settings.agent_llm_limit, REPORT_ATTEMPTS)
                     and not budget.is_timed_out() and not budget.is_token_exhausted()
-                    and remaining.remaining_llm_calls and remaining.remaining_tokens and remaining.remaining_seconds
+                    and remaining.remaining_llm_calls and remaining.remaining_seconds
+                    and self.execution.role_remaining("report_generator")
                 ):
                     return {
                         "report_draft": None, "report_errors": errors, "report_feedback": feedback,
@@ -468,6 +578,11 @@ class ResearchSession:
                 "status": "failed", "report_feedback": [], "errors": errors,
                 "usage": [usage], "events": [_event("report_validation", "failed")],
             }
+        if plan := state.get("answer_plan"):
+            try:
+                report = attach_answer(report, plan, diagnostics=errors)
+            except Exception:
+                errors.append(make_error("answering", "assessment_rejected", "Assessment could not be verified"))
         return {
             "report": report, "report_feedback": [], "status": report.status, "usage": [usage], "errors": errors,
             "events": [_event("report_validation", "validated"), _event("workflow", report.status)],
@@ -485,19 +600,20 @@ class ResearchSession:
         graph.add_node("review", self._review)
         graph.add_node("finish", self._finish)
         graph.add_node("aggregate", self._aggregate)
+        graph.add_node("answer", self._answer)
         graph.add_node("generate_report", self._generate_report)
         graph.add_node("validate_report", self._validate_report)
         graph.add_edge(START, "clarify")
         graph.add_conditional_edges("clarify", lambda state: self._after_gate(state, "briefing"))
         graph.add_conditional_edges("briefing", lambda state: self._after_gate(state, "plan"))
         graph.add_conditional_edges("clarification_gate", lambda s: "await_answers" if s["status"] == "needs_clarification" else "finish")
-        graph.add_edge("await_answers", "clarify")
         graph.add_edge("plan", "schedule")
         graph.add_conditional_edges("schedule", lambda state: self._dispatch(state, "review"))
         graph.add_edge("research", "schedule")
         graph.add_conditional_edges("review", lambda state: self._dispatch(state, "finish"))
         graph.add_conditional_edges("finish", lambda state: "aggregate" if state.get("research") else END)
-        graph.add_conditional_edges("aggregate", lambda state: "generate_report" if state.get("aggregation") else END)
+        graph.add_conditional_edges("aggregate", lambda state: "answer" if state.get("aggregation") else END)
+        graph.add_edge("answer", "generate_report")
         graph.add_edge("generate_report", "validate_report")
         graph.add_conditional_edges("validate_report", lambda state: "generate_report" if state.get("report_feedback") else END)
         return graph.compile(checkpointer=InMemorySaver(serde=ResearchCheckpointSerializer()))

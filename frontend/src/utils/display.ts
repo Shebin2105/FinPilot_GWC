@@ -6,21 +6,19 @@ export const labels: Record<string,string> = {
 }
 export const title = (key: string) => labels[key] ?? key.replaceAll('_', ' ')
 const metricLabels: Record<string, string> = {
-  'Quote price': 'Observed market price', pe: 'Price / last fiscal-year earnings',
+  'Quote price': 'Market price', pe: 'Price / last fiscal-year earnings',
   ev_multiple: 'Enterprise-value multiple', DCF: 'Discounted cash flow scenario',
   'Recent versus prior 20-session average volume': 'Average volume change vs previous 20 sessions',
 }
 export const metricName = (name: string) => metricLabels[name] ?? name
-export const date = (value?: string) => value ? new Intl.DateTimeFormat('en', {
+export const date = (value?: string) => value && Number.isFinite(Date.parse(value)) ? new Intl.DateTimeFormat('en', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(value)) : '—'
-export function value(amount: string | number, unit: string) {
-  const n = Number(amount)
-  if (!Number.isFinite(n)) return String(amount)
-  if (unit === 'fraction' || unit === '%') return (unit === 'fraction' ? n * 100 : n).toLocaleString('en', {maximumFractionDigits: 2}) + '%'
-  if (unit === 'x') return n.toLocaleString('en', {maximumFractionDigits: 2}) + '×'
-  const compact = Math.abs(n) >= 1e6
-  const result = n.toLocaleString('en', {notation: compact ? 'compact' : 'standard', maximumFractionDigits: 2})
-  return unit === '0–100' || unit === '0-100' ? result + ' / 100' : result + ' ' + unit
+export {financial as value} from './financial'
+export function sourceURL(raw?:string) {
+  if (!raw) return undefined
+  try {
+    const url=new URL(raw)
+    if (['https:','http:'].includes(url.protocol) && !url.username && !url.password) return url.href
+  } catch { return undefined }
 }
-export const sourceURL = (url?: string) => url && /^https?:\/\//i.test(url) ? url : undefined

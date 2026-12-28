@@ -13,10 +13,10 @@ export const reportPath=(id:string)=>'/reports/'+encodeURIComponent(id)
 export const quoteValue=(q:MarketQuote)=>q.ticker.startsWith('^')&&q.price!=null?financial(q.price,'',false)+' pts':financial(q.price,q.currency,false)
 export const quoteFreshness=(q:MarketQuote)=>q.price==null?'Quote unavailable':q.timing==='historical'?'Completed session':
   q.timing==='delayed'?'Delayed'+(q.delay_minutes?' · '+q.delay_minutes+' min':''):
-  q.timing==='live'&&q.market_state==='REGULAR'&&Math.abs(Date.now()-Date.parse(q.as_of??''))<=60000?'Live':'Last available quote'
+  q.timing==='live'&&q.market_state==='REGULAR'&&Date.now()>=Date.parse(q.as_of??'')&&Date.now()-Date.parse(q.as_of??'')<=60000?'Live':'Last available quote'
 export function quoteTime(q:MarketQuote) {
   if(!q.as_of)return ''
-  if(q.timing==='historical'&&/T00:00:00(?:Z|\+00:00)$/.test(q.as_of))return q.as_of.slice(0,10)
+  if(q.timing==='historical'&&/T00:00:00(?:Z|\+00:00)$/.test(q.as_of))return q.as_of.slice(0,10)+' · session date'
   const zone=q.exchange_timezone??'UTC'
   try {return new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short',timeZone:zone}).format(new Date(q.as_of))+' · '+zone}
   catch {return q.as_of}

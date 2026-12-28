@@ -8,11 +8,11 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from app.models.evidence import Evidence, Text
+from app.models.evidence import Evidence, FinancialObservation, Text
 from app.models.orchestration import ResearchGap, ReviewedResearch
 from app.models.schemas import (
     Claim, EvidenceConflict, ResearchBrief, ResearchError, Specialist, SpecialistTask,
-    UnavailableData, validate_references,
+    UnavailableData, comparable_periods, validate_references,
 )
 from app.tools.contracts import financial_metric
 
@@ -60,6 +60,7 @@ def _annual_earnings_multiple(records: dict[str, Evidence], brief: ResearchBrief
     disputed = {eid for conflict in conflicts for eid in conflict.evidence_ids}
     observations = [(eid, obs) for eid, item in records.items()
                     if eid not in disputed and item.available_by(brief.as_of)
+                    and item.source.listing in (None, brief.ticker)
                     for obs in item.observations if obs.period and obs.period.end <= brief.as_of]
 
     def latest(rows):
@@ -73,11 +74,13 @@ def _annual_earnings_multiple(records: dict[str, Evidence], brief: ResearchBrief
     if not quote:
         return None
     price_id, price = quote
+    if brief.currency and price.unit != brief.currency:
+        return None
     if price.value <= 0 or (brief.as_of - price.period.end).days > 7:
         return None
     if any(point.metric == "Unadjusted closing price" and point.unit == price.unit and
            (point.period.end > price.period.end or
-            (price.price_basis == "session_close" and point.period.end == price.period.end
+            (price.price_basis == point.price_basis == "session_close" and point.period.end == price.period.end
              and point.value > 0 and abs(point.value - price.value) / point.value >= Decimal(".01")))
            for _, point in observations):
         return None
@@ -100,6 +103,78 @@ def _annual_earnings_multiple(records: dict[str, Evidence], brief: ResearchBrief
                         f"Observed operand evidence: {eps_id}", f"Numerator source: {price_id} · Quote price",
                         f"Denominator source: {eps_id} · Diluted EPS for fiscal year ended {eps.period.end}"],
     })
+
+
+def annual_returns(records: dict[str, Evidence], brief: ResearchBrief,
+                   conflicts: list[EvidenceConflict]) -> list[Evidence]:
+    """Latest annual income over the mean of two consecutive year-end balances."""
+    disputed = {eid for conflict in conflicts for eid in conflict.evidence_ids}
+    statements = []
+    for item in records.values():
+        source = item.source
+        if not item.period or item.period.label != "annual" or not item.available_by(brief.as_of):
+            continue
+        # Legacy Yahoo snapshots identify the listing in the security URL.
+        if source.listing != brief.ticker and not (
+            not source.listing and source.name == "Yahoo Finance"
+            and str(source.url) == f"https://finance.yahoo.com/quote/{brief.ticker}/financials/"
+        ):
+            continue
+        if source.name == "FinPilot calculator" or not item.observations:
+            continue
+        statements.append(item)
+    if not statements:
+        return []
+    latest = max(item.period.end for item in statements)
+
+    def point(item: Evidence, name: str) -> FinancialObservation | None:
+        matching = [obs for obs in item.observations if obs.metric == name and obs.period
+                    and obs.period.label == "annual" and obs.period.end == item.period.end
+                    and not obs.method and len(obs.unit) == 3 and obs.unit.isalpha()
+                    and obs.unit.isascii() and obs.unit.isupper()]
+        return matching[0] if len(matching) == 1 else None
+
+    candidates = defaultdict(list)
+    for current in statements:
+        if current.period.end != latest or current.evidence_id in disputed:
+            continue
+        income = point(current, "Net income")
+        if not income:
+            continue
+        for prior in statements:
+            if prior.evidence_id in disputed or not comparable_periods(prior.period, current.period):
+                continue
+            if any(getattr(current.source, field) != getattr(prior.source, field)
+                   for field in ("name", "issuer_id", "reporting_basis")):
+                continue
+            if income.period.start and (income.period.start - prior.period.end).days != 1:
+                continue
+            for name, metric in (("Total assets", "roa"), ("Stockholders equity", "roe")):
+                opening, closing = point(prior, name), point(current, name)
+                if not opening or not closing or not opening.unit == closing.unit == income.unit:
+                    continue
+                if min(opening.value, closing.value) <= 0:
+                    continue
+                average = (opening.value + closing.value) / 2
+                try:
+                    result = financial_metric(metric, float(income.value), float(average)).evidence[0]
+                except (ArithmeticError, ValueError):
+                    continue
+                candidates[metric].append(result.model_copy(update={
+                    "evidence_id": f"annual-{metric}:{current.evidence_id}:{prior.evidence_id}",
+                    "period": income.period,
+                    "assumptions": [
+                        *result.assumptions,
+                        f"Observed operand evidence: {current.evidence_id}",
+                        f"Observed operand evidence: {prior.evidence_id}",
+                        f"Numerator source: {current.evidence_id} · Net income for year ended {latest}",
+                        f"Denominator source: {prior.evidence_id} · {name} at {prior.period.end}",
+                        f"Denominator source: {current.evidence_id} · {name} at {latest}",
+                        f"Average {name.lower()} = ({opening.value} + {closing.value}) / 2 in {income.unit}",
+                    ],
+                }))
+    # Do not silently choose among competing versions of the same two periods.
+    return [items[0] for items in candidates.values() if len(items) == 1]
 
 
 def aggregate_research(
@@ -174,12 +249,18 @@ def aggregate_research(
             claims=distinct_claims(output.claims),
         ))
 
+    conflicts = [conflict.model_copy(update={"evidence_ids": references(conflict.evidence_ids)})
+                 for conflict in research.conflicts]
+    fundamental = next((group for group in groups if group.specialist == "fundamental"), None)
+    if fundamental:
+        for derived in annual_returns(evidence, research.brief, conflicts):
+            if derived.evidence_id not in evidence:
+                evidence[derived.evidence_id] = derived
+                fundamental.evidence_ids.append(derived.evidence_id)
+
     valuation = next((group for group in groups if group.specialist == "valuation"), None)
     if valuation and not any(evidence[eid].observation == "pe" for eid in valuation.evidence_ids):
-        multiple = _annual_earnings_multiple(evidence, research.brief, [
-            conflict.model_copy(update={"evidence_ids": references(conflict.evidence_ids)})
-            for conflict in research.conflicts
-        ])
+        multiple = _annual_earnings_multiple(evidence, research.brief, conflicts)
         if multiple:
             evidence[multiple.evidence_id] = multiple
             valuation.evidence_ids.append(multiple.evidence_id)
@@ -192,7 +273,7 @@ def aggregate_research(
     return AggregatedResearch(
         research_id=research.research_id, brief=brief, status=status, groups=groups,
         evidence=list(evidence.values()), evidence_aliases={eid: canonical for eid, canonical in remap.items() if eid != canonical},
-        conflicts=[conflict.model_copy(update={"evidence_ids": references(conflict.evidence_ids)}) for conflict in research.conflicts],
+        conflicts=conflicts,
         gaps=gaps, errors=list({
             error.model_dump_json(): error
             for error in [*research.errors, *(e for output in research.findings for e in output.errors)]

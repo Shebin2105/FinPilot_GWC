@@ -1,0 +1,9 @@
+.account-entry{min-height:100dvh;display:grid;place-items:center;padding:clamp(18px,5vw,72px);background:var(--bg);color:var(--text)}
+.account-entry section{max-width:31rem;padding:clamp(24px,5vw,54px);border-top:3px solid var(--accent)}
+.account-entry h1{font-size:clamp(2.3rem,5vw,3.5rem);line-height:1.06;letter-spacing:-.05em;margin:2.5rem 0 1rem}
+.account-entry p,.account-entry small{color:var(--muted);line-height:1.65}
+.account-entry a.button{display:flex;justify-content:space-between;padding:1rem;margin:2rem 0 1rem}
+.account-entry small{display:flex;gap:.45rem;align-items:center}
+.account-controls{display:grid;gap:.75rem;margin-top:1rem;min-width:0}
+.account-controls input{max-width:100%;margin-block:.75rem}
+.account-controls summary{cursor:pointer}
